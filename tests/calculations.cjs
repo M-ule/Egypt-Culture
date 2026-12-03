@@ -12,6 +12,7 @@ function between(start, end) {
 }
 const runtime = [
   between('const RAW=', 'function stepper('),
+  between('function normalizeLoaded(', 'function syncSettingsInputs('),
   between('function sleepRecipe(', 'function adjustmentRow('),
   between('const CITY_VARIANTS=', '\nfunction fmtPenny('),
   between('const CITY_MAP=', '\nconst legacyNormalize='),
@@ -22,6 +23,7 @@ const runtime = [
 const load = () => new Function(runtime + `
  return {get state(){return app},reset(){app=clone(DEFAULTS);app.city=cityDefault()},
  resourceRequiredHours,resourceOutput,resourceBenchmarkRate,constructionRowCost,cityStats,
+ restore(state){app=normalizeLoaded(state);app.city=cityDefault()},sleepPrepResourceOutput,
  productOrder,resourceOrder,productOutput,productTargetNeed,resourceTargetNeed,
  productAdjustment,resourceAdjustment,wonderTime,sleepResourcePower,configs,configHours,
  infoProduct,infoResource,happyCycleOutput,productBenchmarkRate,productLevels,modesForProduct,
@@ -42,9 +44,9 @@ test('resource completion uses integer demands beyond planned stops and zero hou
  a.state.resourceDetails[n].rows.forEach(r=>r.hours=0);
  near(a.resourceRequiredHours(n,unit*10),unit*7/(2*rate));assert.equal(a.resourceOutput(n),0);
  a.state.resourceDetails[n].enabled=false;
- Object.assign(a.state.resources[n],{lv:6,bldgs:2,hours:1,stock:0});
+ Object.assign(a.state.resources[n],{hourlyRate:2*rate,hours:1,stock:0});
  near(a.resourceRequiredHours(n,unit*3),unit*3/(2*rate));
- a.state.resources[n].bldgs=0;assert.equal(a.resourceRequiredHours(n,unit),null);
+ a.state.resources[n].hourlyRate=0;assert.equal(a.resourceRequiredHours(n,unit),null);
 });
 
 // Costs checked 2026-10-29 at https://forgeofgames.com/buildings/{culture}/{slug}
@@ -214,7 +216,8 @@ test('reach follows reference cycle including mixed per-product cycle inheritanc
 test('displayed inventory reconciles fractional production and conservative per-product consumption', () => {
   const a=load();a.reset();
   a.state.settings.baseH=1/60;
-  Object.assign(a.state.resources['파피루스'],{lv:1,bldgs:1,irrigation:100,stock:100});
+  a.state.resourceDetails['파피루스']={enabled:true,rows:[{lv:1,count:1,irrigation:100,hours:''}]};
+  a.state.resources['파피루스'].stock=100;
   Object.assign(a.state.products['파피루스 두루마리'],{lv:1,bldgs:0.13,irrigation:100,mode:'1분'});
   near(a.resourceOutput('파피루스'),30.7475);
   assert.equal(a.availableQuantity(a.resourceOutput('파피루스')),30);
@@ -252,7 +255,7 @@ test('displayed city budget uses rounded line items without changing financial c
 
 test('rounded shortage and completion agree at the 30.6 versus 31 unit boundary', () => {
  const a=load();a.reset();a.state.settings.baseH=1/60;
- Object.assign(a.state.resources['파피루스'],{lv:1,bldgs:1,irrigation:100});
+ a.state.resourceDetails['파피루스']={enabled:true,rows:[{lv:1,count:1,irrigation:100,hours:''}]};
  Object.assign(a.state.products['파피루스 두루마리'],{lv:1,bldgs:0.51,irrigation:100,mode:'1분'});
  assert.deepEqual(a.resourceQuantityView('파피루스'),{production:30,need:31,remain:-1});
  const h=a.resourceRequiredHours('파피루스',30.6);
@@ -264,4 +267,34 @@ test('rounded shortage and completion agree at the 30.6 versus 31 unit boundary'
  a.state.resources['파피루스'].stock=1;
  assert.equal(a.resourceQuantityView('파피루스').remain,0);
  assert.equal(Math.ceil(a.resourceRequiredHours('파피루스',30.6)*60),1);
+});
+
+test('hourly input respects operating time and sleep cutoff without applying the wonder bonus twice', () => {
+ const a=load();a.reset();
+ const n='금';
+ Object.assign(a.state.settings,{wonder:'호루스의 신전',wLv:50,baseH:8,sleepPrepH:2});
+ Object.assign(a.state.resources[n],{hourlyRate:1200.5,hours:3,stock:200});
+ near(a.resourceOutput(n),3601.5);
+ near(a.sleepPrepResourceOutput(n),2401);
+ near(a.resourceRequiredHours(n,10000),9800/1200.5);
+ near(a.resourceAdjustment(n).current,1200.5/a.resourceBenchmarkRate(n)*100);
+ a.state.resources[n].hours=0;
+ assert.equal(a.resourceOutput(n),0);
+ assert.equal(a.sleepPrepResourceOutput(n),0);
+ near(a.resourceRequiredHours(n,10000),9800/1200.5);
+});
+
+test('saved building-only inputs migrate without changing production and manual rates survive toggling', () => {
+ const a=load(),n='파피루스';
+ a.restore({settings:{baseH:6},resources:{[n]:{lv:3,bldgs:2.5,irrigation:51,hours:3,stock:500}}});
+ assert.deepEqual(a.state.resourceDetails[n],{enabled:true,rows:[{lv:3,count:2.5,irrigation:51,hours:''}]});
+ const original=a.resourceOutput(n);
+ assert(original>0);
+ a.state.resources[n].hourlyRate=100;
+ a.state.resourceDetails[n].enabled=false;
+ assert.equal(a.resourceOutput(n),300);
+ a.restore(JSON.parse(JSON.stringify(a.state)));
+ assert.equal(a.resourceOutput(n),300);
+ a.state.resourceDetails[n].enabled=true;
+ assert.equal(a.resourceOutput(n),original);
 });
