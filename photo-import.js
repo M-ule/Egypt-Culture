@@ -167,7 +167,8 @@ async function scan(){
    }catch(e){errors.push(progress+' · '+e.message);}
   }
   dedupePhotoPages();mergeStockPages();render();
-  const message=findings.length?'인식값 '+findings.length+'개 · 사진과 비교한 뒤 적용하세요.':'읽을 수 있는 건물과 보유량이 없습니다.';
+  const groups=reviewGroups();
+  const message=groups.length?'인식 항목 '+groups.length+'개 · 사진과 비교한 뒤 적용하세요.':'읽을 수 있는 건물과 보유량이 없습니다.';
   status([message,...errors].join(' / '),!findings.length);
  }finally{busy=false;el('photoScan').disabled=false;syncClear();}
 }
@@ -216,7 +217,10 @@ const byBuilding=new Map();for(const g of groups.values()){if(!byBuilding.has(g.
 const active=[...byBuilding.keys()].map(id=>BUILDINGS.find(b=>b.id===id)).filter(b=>b.resource&&resourceDetailEnabled(b.resource));if(active.length&&!confirm('선택한 자원의 건물 레벨과 수량을 사진의 값으로 바꿀까요?'))return;
 for(const f of selected.filter(f=>f.kind==='stock')){if(f.target==='deben')app.city.debenStock=f.value;else app[resourceOrder.includes(f.target)?'resources':'products'][f.target].stock=f.value;}
 app.city.photoGroups??={};for(const [id,rows]of byBuilding){const b=BUILDINGS.find(b=>b.id===id),count=rows.reduce((s,r)=>s+r.count,0);if(b.home){applyPhotoHome(b.home,rows);}else if(b.resource){applyResourceBuildings(b.resource,rows);delete app.city.manual[b.city];delete app.city.photoGroups[b.city];}else{app.city.manual[b.city]=count;app.city.photoGroups[b.city]=rows.map(r=>({lv:r.lv,count:r.count}));}}
-renderAll();saveState();status('선택한 값 '+selected.length+'개를 적용했습니다.');el('resetStatus').textContent='사진 입력 완료 · 화면에 보인 건물만 반영했습니다. 공방의 상품 배정은 직접 확인하세요.';el('photoImportDialog').close();}
+const workshopImported=byBuilding.has('press')||byBuilding.has('smith');
+const message='사진 입력 완료 · 선택한 '+(groups.size+stocks.size)+'개 항목을 적용했습니다.'+
+ (workshopImported?' 공방별 상품 배정은 생산 계산기에서 확인하세요.':'');
+renderAll();saveState();status(message);el('resetStatus').textContent=message;el('photoImportDialog').close();}
 function reset(){
  if(busy)return;
  el('photoFiles').value='';findings=[];render();syncClear();status(photoPrompt);

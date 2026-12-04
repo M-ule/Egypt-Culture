@@ -59,7 +59,7 @@ test('one file input handles overlapping building pages, a stock photo and a fai
   {type:'text/plain',name:'invalid',size:1},
  ];
  await get('photoScan').onclick();
- assert.match(get('photoStatus').textContent,/인식값 3개/);
+ assert.match(get('photoStatus').textContent,/인식 항목 2개/);
  assert.match(get('photoStatus').textContent,/사진 4 \/ 4/);
  assert.equal((get('photoReview').innerHTML.match(/data-photo-check=/g)||[]).length,2);
  assert.match(get('photoReview').innerHTML,/12345/);
