@@ -24,7 +24,7 @@ function numberCrop(canvas,box,mode='original'){
  if(w<=0||h<=0)return null;const cv=document.createElement('canvas');cv.width=w*4+24;cv.height=h*4+24;const c=cv.getContext('2d',{willReadFrequently:true});c.fillStyle='white';c.fillRect(0,0,cv.width,cv.height);c.drawImage(canvas,x,y,w,h,12,12,w*4,h*4);
  if(mode!=='original'){const d=c.getImageData(12,12,w*4,h*4);for(let i=0;i<d.data.length;i+=4){const gray=.299*d.data[i]+.587*d.data[i+1]+.114*d.data[i+2],v=mode==='light'?(gray>145?0:255):(gray<155?0:255);d.data[i]=d.data[i+1]=d.data[i+2]=v;}c.putImageData(d,12,12);}return cv;
 }
-async function refineNumbers(w,canvas,rows,kind){
+async function refineNumbers(w,canvas,rows){
  await w.setParameters({tessedit_char_whitelist:'0123456789.,KkMm',tessedit_pageseg_mode:'7'});
  try{for(const f of rows){if(!f.box||f.value!==null&&!f.needsReview)continue;const readings=[];for(const mode of ['original',f.numberKind==='dark'?'dark':'light']){const cv=numberCrop(canvas,f.box,mode);if(!cv)continue;const text=(await w.recognize(cv)).data.text.trim(),n=quantity(text);if(n!==null&&(f.kind!=='building'||Number.isInteger(n))&&(f.field!=='lv'||Number.isInteger(n)&&n>=1&&n<=6))readings.push(n);}
  const candidates=[...new Set([...(f.candidates||[]),...(f.value===null?[]:[f.value]),...readings])];f.candidates=candidates;
@@ -55,12 +55,121 @@ function dedupePhotoPages(){
  }
  if(removed.size)findings=findings.filter(f=>!removed.has(f.group));
 }
-// Resolve the displayed level from the current group, including OCR recovery,
-// candidate selection and manual edits; never keep the first visual guess.
-function reviewLabel(f){if(f.kind!=='building')return f.label;const b=BUILDINGS.find(b=>b.id===f.building);if(!b)return f.label;const lv=findings.find(g=>g.group===f.group&&g.field==='lv')?.value;return b.name+(Number.isInteger(lv)&&lv>=1&&lv<=6?' (Lv.'+lv+')':'')+(f.field==='lv'?' 레벨':' 수량');}
-function syncReviewLabels(group){for(const [i,f]of findings.entries()){if(!group||f.group!==group)continue;const label=reviewLabel(f),node=document.querySelector('[data-photo-label="'+i+'"]');if(node)node.textContent=label;for(const [selector,suffix]of [['[data-photo-value="'+i+'"]',' 인식값'],['[data-photo-check="'+i+'"]',' 적용']])document.querySelector(selector)?.setAttribute('aria-label',label+suffix);}}
-function render(){el('photoReview').innerHTML=findings.length?'<button type="button" id="photoSkipUncertain">미인식·확인 필요 값 미적용</button><table class="photo-table"><thead><tr><th>적용</th><th>항목</th><th>인식값 · 수정 가능</th></tr></thead><tbody>'+findings.map((f,i)=>'<tr><td><input type="checkbox" data-photo-check="'+i+'" '+(f.value!==null&&!f.needsReview&&!findings.some(g=>g.group&&g.group===f.group&&(g.value===null||g.needsReview))?'checked ':'')+'aria-label="'+safeText(reviewLabel(f))+' 적용"></td><td><span data-photo-label="'+i+'">'+safeText(reviewLabel(f))+'</span>'+(f.needsReview?'<small class="photo-caution">추가 확인 필요</small>':'')+'</td><td><input type="text" inputmode="decimal" placeholder="인식 실패 · 직접 입력" data-photo-value="'+i+'" value="'+(f.value??'')+'" aria-label="'+safeText(reviewLabel(f))+' 인식값">'+(f.candidates?.length&&(f.needsReview||f.candidates.length>1)?'<div class="photo-candidates">'+f.candidates.map(n=>'<button type="button" data-photo-pick="'+i+'" data-photo-number="'+n+'" aria-pressed="'+(f.value===n)+'">'+n+'</button>').join('')+'</div>':'')+(f.preview?'<img class="photo-preview" src="'+f.preview+'" alt="'+safeText(reviewLabel(f))+' 원본 숫자 확대">':'')+'</td></tr>').join('')+'</tbody></table><p class="photo-description">확인한 항목에 체크하세요. 건물은 레벨과 수량을 함께 체크하세요. 빈칸은 직접 입력할 수 있습니다.</p>':'';el('photoApply').disabled=!findings.length;}
-async function scan(){if(busy)return;const buildingFiles=Array.from(el('photoBuildings').files||[]),stockFiles=Array.from(el('photoStocks').files||[]);if(buildingFiles.length>2){status('건물 목록 사진은 최대 2장까지 선택할 수 있습니다.',true);return;}const files=[...buildingFiles.map((file,i)=>['buildings',file,'buildings_'+i]),...stockFiles.slice(0,1).map(file=>['stocks',file,'stocks'])];if(!files.length){status('사진을 선택해주세요.',true);return;}busy=true;el('photoScan').disabled=true;el('photoApply').disabled=true;findings=[];status('사진의 건물명과 숫자를 확인하고 있습니다…');syncClear();let ocrFailure='';try{for(const [kind,file,source]of files){if(!file.type.startsWith('image/')||file.size>20*1024*1024)throw new Error('20MB 이하 이미지 파일을 선택하세요.');const url=URL.createObjectURL(file);try{const image=new Image();await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('사진을 열 수 없습니다.'));image.src=url;});const scale=709/image.naturalHeight,canvas=document.createElement('canvas');canvas.width=Math.round(image.naturalWidth*scale);canvas.height=709;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0,canvas.width,canvas.height);await new Promise(resolve=>setTimeout(resolve,0));const visual=window.EgyptPhotoVision?.recognize(ctx.getImageData(0,0,canvas.width,canvas.height),kind)||[];const local=visualEntries(visual,kind);for(const f of local){f.source=source;if(f.group)f.group=source+'_'+f.group;const box=f.previewBox||f.box,cv=box&&numberCrop(canvas,box);if(cv)f.preview=cv.toDataURL('image/png');}findings.push(...local);if(!visual.length||visual.needsOCR||visual.some(r=>kind==='buildings'?r.lv===null||r.count===null||r.lvReading?.needsReview||r.countReading?.needsReview:r.value===null||r.needsReview)){try{status('읽기 어려운 항목을 추가로 확인하고 있습니다…');const w=await engine();await refineNumbers(w,canvas,local,kind);await w.setParameters({tessedit_pageseg_mode:'11'});const result=await w.recognize(canvas),lines=result.data.lines||[];mergeFindings((kind==='buildings'?parseBuildingLines(lines,canvas.width,canvas.height):parseStockLines(lines)).map(f=>({...f,source,group:f.group?source+'_'+f.group:undefined})));}catch(e){ocrFailure=e.message;}}}finally{URL.revokeObjectURL(url);}}dedupePhotoPages();render();status(findings.length?'인식 항목 '+findings.length+'개'+(findings.some(f=>f.needsReview||f.value===null)?' · 추가 확인 항목이 있습니다.':'')+(ocrFailure?' · 추가 문자 인식에 실패했습니다.':'')+' 확인 후 적용할 항목을 체크하세요.':'이름과 수치를 확인하지 못했습니다. 사진을 다시 확인해주세요.',!findings.length);}catch(e){render();status((findings.length?'확인된 값은 아래에 표시했습니다. ':'')+e.message,true);}finally{busy=false;el('photoScan').disabled=false;syncClear();}}
+function reviewGroups(){
+ const groups=new Map();
+ findings.forEach((f,i)=>{
+  const key=f.group||'stock_'+i;
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push({...f,index:i});
+ });
+ return [...groups.values()];
+}
+function validReading(f,value){
+ const n=quantity(value);
+ return n!==null&&(f.kind!=='building'||Number.isInteger(n))&&(f.field!=='lv'||n>=1&&n<=6);
+}
+function reviewField(f){
+ const i=f.index,label=f.field==='lv'?'레벨':f.field==='count'?'수량':'보유량';
+ const options=f.candidates?.length&&(f.needsReview||f.candidates.length>1)
+  ?'<div class="photo-candidates">'+f.candidates.map(n=>'<button type="button" data-photo-pick="'+i+'" data-photo-number="'+n+'" aria-pressed="'+(f.value===n)+'">'+n+'</button>').join('')+'</div>':'';
+ return '<label class="photo-reading"><span>'+label+'</span><input type="text" inputmode="'+(f.kind==='building'?'numeric':'decimal')+'" placeholder="직접 입력" data-photo-value="'+i+'" value="'+(f.value??'')+'"></label>'+options+
+  (f.preview?'<img class="photo-preview" src="'+f.preview+'" alt="'+label+' 원본 숫자 확대">':'');
+}
+function render(){
+ const groups=reviewGroups();
+ el('photoReview').innerHTML=groups.length?'<table class="photo-table"><thead><tr><th>적용</th><th>항목</th><th>인식값 · 수정 가능</th></tr></thead><tbody>'+
+ groups.map(fields=>{
+  const f=fields[0],building=BUILDINGS.find(b=>b.id===f.building);
+  const label=building?.name||f.label;
+  const certain=fields.every(g=>g.value!==null&&!g.needsReview);
+  return '<tr><td><input type="checkbox" data-photo-check="'+f.index+'" '+(certain?'checked ':'')+'aria-label="'+safeText(label)+' 적용"></td><td>'+safeText(label)+
+   (certain?'':'<small class="photo-caution">추가 확인 필요</small>')+'</td><td><div class="photo-readings">'+
+   fields.map(g=>'<div>'+reviewField(g)+'</div>').join('')+'</div></td></tr>';
+ }).join('')+'</tbody></table><p class="photo-description">원본과 비교한 뒤 적용할 항목에 체크하세요.</p>':'';
+ el('photoApply').disabled=!groups.length;
+ el('photoWorkshopHelp').hidden=!findings.some(f=>f.building==='press'||f.building==='smith');
+}
+function mergeStockPages(){
+ const stocks=new Map();
+ for(const f of findings.filter(f=>f.kind==='stock')){
+  if(!stocks.has(f.target))stocks.set(f.target,[]);
+  stocks.get(f.target).push(f);
+ }
+ findings=findings.filter(f=>f.kind!=='stock');
+ for(const rows of stocks.values()){
+  const preferred=rows.find(f=>f.value!==null&&!f.needsReview)||rows.find(f=>f.value!==null)||rows[0];
+  const values=[...new Set(rows.map(f=>f.value).filter(v=>v!==null))];
+  const candidates=[...new Set([...values,...rows.flatMap(f=>f.candidates||[])])];
+  findings.push(values.length>1?{...preferred,value:null,needsReview:true,candidates}:preferred);
+ }
+}
+async function scanPhoto(file,source){
+ if(!file.type.startsWith('image/')||file.size>20*1024*1024)throw new Error('20MB 이하 이미지 파일을 선택하세요.');
+ const url=URL.createObjectURL(file);
+ try{
+  const image=new Image();
+  await new Promise((resolve,reject)=>{
+   image.onload=resolve;image.onerror=()=>reject(new Error('사진을 열 수 없습니다.'));image.src=url;
+  });
+  const canvas=document.createElement('canvas');
+  canvas.height=709;canvas.width=Math.round(image.naturalWidth*709/image.naturalHeight);
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  ctx.drawImage(image,0,0,canvas.width,canvas.height);
+  await new Promise(resolve=>setTimeout(resolve,0));
+  const pixels=ctx.getImageData(0,0,canvas.width,canvas.height),recognize=window.EgyptPhotoVision?.recognize;
+  const buildings=recognize?.(pixels,'buildings')||[];
+  const stocks=buildings.length?[]:recognize?.(pixels,'stocks')||[];
+  const isBuilding=buildings.length>0||buildings.needsOCR;
+  const visual=isBuilding?buildings:stocks;
+  const withSource=f=>({...f,source,group:f.group?source+'_'+f.group:undefined});
+  const local=visualEntries(visual,isBuilding?'buildings':'stocks').map(withSource);
+  for(const f of local){
+   const box=f.previewBox||f.box,cv=box&&numberCrop(canvas,box);
+   if(cv)f.preview=cv.toDataURL('image/png');
+  }
+  findings.push(...local);
+  if(!visual.length||visual.needsOCR||(!isBuilding&&!stocks.some(f=>f.numberKind==='dark'))||local.some(f=>f.value===null||f.needsReview)){
+   try{
+    const w=await engine();
+    await refineNumbers(w,canvas,local);
+    const {data}=await w.recognize(canvas),lines=data.lines||[];
+    const additions=isBuilding||!stocks.some(f=>f.numberKind==='dark')
+     ?parseBuildingLines(lines,canvas.width,canvas.height):[];
+    if(!isBuilding&&additions.some(f=>f.field==='lv'&&f.value!==null)){
+     findings=findings.filter(f=>f.source!==source);
+    }
+    mergeFindings((isBuilding||additions.some(f=>f.field==='lv'&&f.value!==null)?additions:parseStockLines(lines)).map(withSource));
+   }catch{
+    if(!local.length)throw new Error('건물과 보유량을 읽지 못했습니다.');
+    return '추가 문자 인식 실패';
+   }
+  }
+  if(!findings.some(f=>f.source===source))throw new Error('건물과 보유량을 읽지 못했습니다.');
+  return '';
+ }finally{URL.revokeObjectURL(url);}
+}
+const photoPrompt='건물 목록과 보유량 화면을 함께 또는 따로 선택하세요.';
+async function scan(){
+ if(busy)return;
+ const files=Array.from(el('photoFiles').files||[]);
+ if(!files.length){status('사진을 선택해 주세요.',true);return;}
+ const errors=[];
+ busy=true;el('photoScan').disabled=true;
+ findings=[];render();syncClear();
+ try{
+  for(const [i,file] of files.entries()){
+   const progress='사진 '+(i+1)+' / '+files.length;
+   status(progress+' · 화면 종류와 숫자 확인 중…');
+   try{
+    const warning=await scanPhoto(file,'photo_'+i);
+    if(warning)errors.push(progress+' · '+warning);
+   }catch(e){errors.push(progress+' · '+e.message);}
+  }
+  dedupePhotoPages();mergeStockPages();render();
+  const message=findings.length?'인식값 '+findings.length+'개 · 사진과 비교한 뒤 적용하세요.':'읽을 수 있는 건물과 보유량이 없습니다.';
+  status([message,...errors].join(' / '),!findings.length);
+ }finally{busy=false;el('photoScan').disabled=false;syncClear();}
+}
 function applyResourceBuildings(name,rows){
  const source=app.resources[name],detail=app.resourceDetails[name];
  const previous=detail?.rows?.length?detail.rows:[{lv:source.lv,count:source.bldgs,irrigation:source.irrigation??100,hours:''}];
@@ -75,7 +184,20 @@ function applyResourceBuildings(name,rows){
  source.bldgs=rows.reduce((sum,row)=>sum+row.count,0);
  source.lv=rows[0].lv;
 }
-function apply(){if(busy)return;const selected=[];for(const box of document.querySelectorAll('[data-photo-check]:checked')){const i=Number(box.dataset.photoCheck),f=findings[i],n=quantity(document.querySelector('[data-photo-value="'+i+'"]').value);if(n===null||f.field==='lv'&&(!Number.isInteger(n)||n<1||n>6)||f.kind==='building'&&!Number.isInteger(n)){status(reviewLabel(f)+' 값을 확인하세요.',true);return;}selected.push({...f,value:n});}if(!selected.length){status('확인한 항목에 체크해주세요.',true);return;}
+function apply(){
+ if(busy)return;
+ const included=new Set([...document.querySelectorAll('[data-photo-check]:checked')].map(box=>Number(box.dataset.photoCheck)));
+ const selected=[];
+ for(const fields of reviewGroups()){
+  if(!included.has(fields[0].index))continue;
+  for(const f of fields){
+   const value=document.querySelector('[data-photo-value="'+f.index+'"]').value;
+   if(!validReading(f,value)){status(f.label+' 값을 확인하세요.',true);return;}
+   selected.push({...f,value:quantity(value)});
+  }
+ }
+ if(!selected.length){status('확인한 항목에 체크해 주세요.',true);return;}
+
 const groups=new Map(),stocks=new Set();for(const f of selected){if(f.kind==='stock'){if(stocks.has(f.target)){status('같은 보유량은 하나만 선택하세요.',true);return;}stocks.add(f.target);continue;}const k=f.group||f.building;if(!groups.has(k))groups.set(k,{building:f.building});groups.get(k)[f.field]=f.value;}
 for(const g of groups.values())if(g.lv===undefined||g.count===undefined){status('건물은 같은 항목의 레벨과 수량을 함께 선택하세요.',true);return;}
 for(const g of groups.values()){const omitted=findings.some(f=>f.kind==='building'&&f.building===g.building&&!groups.has(f.group||f.building));if(omitted){status('같은 건물의 모든 레벨·수량을 함께 확인하고 선택하세요.',true);return;}}
@@ -85,9 +207,32 @@ const active=[...byBuilding.keys()].map(id=>BUILDINGS.find(b=>b.id===id)).filter
 for(const f of selected.filter(f=>f.kind==='stock')){if(f.target==='deben')app.city.debenStock=f.value;else app[resourceOrder.includes(f.target)?'resources':'products'][f.target].stock=f.value;}
 app.city.photoGroups??={};for(const [id,rows]of byBuilding){const b=BUILDINGS.find(b=>b.id===id),count=rows.reduce((s,r)=>s+r.count,0);if(b.home){app.city.homes[b.home].count=count;app.city.homes[b.home].lv=rows[0].lv;}else if(b.resource){applyResourceBuildings(b.resource,rows);delete app.city.manual[b.city];delete app.city.photoGroups[b.city];}else{app.city.manual[b.city]=count;app.city.photoGroups[b.city]=rows.map(r=>({lv:r.lv,count:r.count}));}}
 renderAll();saveState();status('선택한 값 '+selected.length+'개를 적용했습니다.');el('resetStatus').textContent='사진 입력 완료 · 화면에 보인 건물만 반영했습니다. 공방의 상품 배정은 직접 확인하세요.';el('photoImportDialog').close();}
-function reset(){if(busy)return;for(const id of ['photoBuildings','photoStocks'])el(id).value='';findings=[];render();syncClear();status('한 종류의 사진만 올려도 됩니다.');}
-function syncClear(){for(const id of ['photoBuildings','photoStocks'])el(id).disabled=busy;el('photoBuildingsClear').disabled=busy||!el('photoBuildings').files.length;el('photoStocksClear').disabled=busy||!el('photoStocks').files.length;el('photoReset').disabled=busy||!el('photoBuildings').files.length&&!el('photoStocks').files.length&&!findings.length;}
-el('photoReview').onclick=e=>{if(e.target.id==='photoSkipUncertain'){const uncertain=new Set(findings.filter(f=>f.value===null||f.needsReview).map(f=>f.group).filter(Boolean));for(const box of document.querySelectorAll('[data-photo-check]')){const f=findings[Number(box.dataset.photoCheck)];if(f.value===null||f.needsReview||uncertain.has(f.group))box.checked=false;}status('미인식·확인 필요 값을 미적용으로 설정했습니다.');return;}const button=e.target.closest('[data-photo-pick]');if(!button)return;const i=Number(button.dataset.photoPick),n=Number(button.dataset.photoNumber);findings[i].value=n;const input=document.querySelector('[data-photo-value="'+i+'"]');input.value=n;document.querySelector('[data-photo-check="'+i+'"]').checked=true;syncReviewLabels(findings[i].group);for(const b of el('photoReview').querySelectorAll('[data-photo-pick="'+i+'"]'))b.setAttribute('aria-pressed',String(Number(b.dataset.photoNumber)===n));};
-el('photoReview').oninput=e=>{const i=e.target.dataset.photoValue;if(i!==undefined){findings[Number(i)].value=quantity(e.target.value);document.querySelector('[data-photo-check="'+i+'"]').checked=e.target.value.trim()!=='';syncReviewLabels(findings[Number(i)].group);}};
-el('photoImportBtn').onclick=()=>el('photoImportDialog').showModal();el('photoImportClose').onclick=()=>el('photoImportDialog').close();el('photoScan').onclick=scan;el('photoApply').onclick=apply;el('photoReset').onclick=reset;for(const [input,button]of [['photoBuildings','photoBuildingsClear'],['photoStocks','photoStocksClear']]){el(input).onchange=()=>{findings=[];render();syncClear();};el(button).onclick=()=>{if(busy)return;el(input).value='';findings=[];render();syncClear();};}
+function reset(){
+ if(busy)return;
+ el('photoFiles').value='';findings=[];render();syncClear();status(photoPrompt);
+}
+function syncClear(){
+ const count=el('photoFiles').files.length;
+ el('photoFiles').disabled=busy;
+ el('photoReset').disabled=busy||(!count&&!findings.length);
+}
+el('photoReview').onclick=e=>{
+ const button=e.target.closest('[data-photo-pick]');
+ if(!button)return;
+ const i=Number(button.dataset.photoPick),n=Number(button.dataset.photoNumber);
+ el('photoReview').querySelector('[data-photo-value="'+i+'"]').value=n;
+ for(const b of el('photoReview').querySelectorAll('[data-photo-pick="'+i+'"]')){
+  b.setAttribute('aria-pressed',String(Number(b.dataset.photoNumber)===n));
+ }
+};
+el('photoFiles').onchange=()=>{
+ findings=[];render();syncClear();
+ const count=el('photoFiles').files.length;
+ status(count?'사진 '+count+'장 선택됨':photoPrompt);
+};
+el('photoImportBtn').onclick=()=>el('photoImportDialog').showModal();
+el('photoImportClose').onclick=()=>el('photoImportDialog').close();
+el('photoScan').onclick=scan;
+el('photoApply').onclick=apply;
+el('photoReset').onclick=reset;
 })();

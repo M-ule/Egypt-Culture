@@ -1,15 +1,70 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const {createCanvas}=require('@napi-rs/canvas');
-function harness(app){const nodes=new Map(),get=id=>{if(!nodes.has(id))nodes.set(id,{files:[],disabled:false,innerHTML:'',textContent:'',classList:{toggle(){}},setAttribute(k,v){this[k]=v;},querySelectorAll(){return [];}});return nodes.get(id);};const env={app,window:{},document:{getElementById:get,querySelector:get,createElement:()=>createCanvas(1,1)},resourceOrder:[],productOrder:[],safeText:s=>s,parseAmountInput:s=>/^\d+(\.\d+)?$/.test(s)?Number(s):null};vm.createContext(env);const source=fs.readFileSync(require('node:path').join(__dirname,'../photo-import.js'),'utf8').replace(/\}\)\(\);\s*$/, 'window.testAPI={refineNumbers,render,reviewLabel,matchBuilding,dedupePhotoPages,applyResourceBuildings,getRows:()=>findings,setRows:r=>findings=r};})();');vm.runInContext(source,env);return {api:env.window.testAPI,get};}
+function harness(app){const nodes=new Map(),get=id=>{if(!nodes.has(id))nodes.set(id,{files:[],disabled:false,innerHTML:'',textContent:'',classList:{toggle(){}},setAttribute(k,v){this[k]=v;},querySelector:get,querySelectorAll(){return [];}});return nodes.get(id);};const env={app,window:{},document:{getElementById:get,querySelector:get,createElement:()=>createCanvas(1,1)},resourceOrder:[],productOrder:[],safeText:s=>s,parseAmountInput:s=>/^\d+(\.\d+)?$/.test(s)?Number(s):null};vm.createContext(env);const source=fs.readFileSync(require('node:path').join(__dirname,'../photo-import.js'),'utf8').replace(/\}\)\(\);\s*$/, 'window.testAPI={refineNumbers,render,reviewGroups,matchBuilding,dedupePhotoPages,mergeStockPages,applyResourceBuildings,getRows:()=>findings,setRows:r=>findings=r};})();');vm.runInContext(source,env);return {api:env.window.testAPI,get,env};}
 test('numeric crop OCR disagreement retains candidates and review warning',async()=>{const {api}=harness(),canvas=createCanvas(100,40),params=[],texts=['300','30'],rows=[{kind:'stock',value:null,needsReview:true,box:{x:1,y:1,w:60,h:25},numberKind:'dark'}];await api.refineNumbers({setParameters:async p=>params.push(p),recognize:async()=>({data:{text:texts.shift()}})},canvas,rows,'stocks');assert.equal(rows[0].value,null);assert.deepEqual([...rows[0].candidates],[300,30]);assert.equal(rows[0].needsReview,true);assert.equal(params.at(-1).tessedit_char_whitelist,'');});
 test('two crop readings recover missing values including zero',async()=>{for(const value of [0,40932]){const {api}=harness(),rows=[{kind:'stock',value:null,needsReview:true,box:{x:1,y:1,w:60,h:25},numberKind:'dark'}];await api.refineNumbers({setParameters:async()=>{},recognize:async()=>({data:{text:String(value)}})},createCanvas(100,40),rows,'stocks');assert.equal(rows[0].value,value);assert.equal(rows[0].needsReview,false);}});
-test('review pairs building selection and exposes uncertain candidates and source crop',()=>{const {api,get}=harness();api.setRows([{group:'a',label:'레벨',value:3},{group:'a',label:'수량',value:null,needsReview:true,candidates:[3],preview:'data:image/png;base64,AA'},{label:'보유량',value:0}]);api.render();const html=get('photoReview').innerHTML;assert.match(html,/data-photo-check="0" aria-label/);assert.match(html,/data-photo-check="2" checked/);assert.match(html,/photoSkipUncertain/);assert.match(html,/원본 숫자 확대/);assert.match(html,/aria-pressed="false"/);});
+test('one checkbox reviews both building fields and only certain readings are selected',()=>{
+ const {api,get}=harness();
+ api.setRows([
+  {kind:'building',building:'channel',group:'a',field:'lv',value:3},
+  {kind:'building',building:'channel',group:'a',field:'count',value:null,needsReview:true,candidates:[3],preview:'data:image/png;base64,AA'},
+  {kind:'stock',target:'금',label:'금 보유량',value:0},
+ ]);
+ api.render();
+ const html=get('photoReview').innerHTML;
+ assert.equal((html.match(/data-photo-check=/g)||[]).length,2);
+ assert.match(html,/data-photo-check="0" aria-label="수로 적용"/);
+ assert.match(html,/data-photo-check="2" checked/);
+ assert.match(html,/data-photo-value="0" value="3"/);
+ assert.match(html,/data-photo-value="1" value=""/);
+ assert.match(html,/원본 숫자 확대/);
+ get('photoReview').onclick({target:{closest:()=>({dataset:{photoPick:'1',photoNumber:'3'}})}});
+ assert.equal(get('[data-photo-value="1"]').value,3);
+});
 
-test('actual game resource and irrigation names keep legacy aliases',()=>{const {api}=harness();for(const [label,id]of [['파피루스 들판','papyrus'],['파피루스 밭','papyrus'],['금광','goldmine'],['물 펌프','pump'],['양수기','pump']])assert.equal(api.matchBuilding(label).id,id);});
+test('actual game resource and irrigation names keep legacy aliases',()=>{
+ const {api}=harness();
+ for(const [label,id] of [['파피루스 들판','papyrus'],['파피루스 밭','papyrus'],['금광','goldmine'],['물 펌프','pump'],['양수기','pump']])
+  assert.equal(api.matchBuilding(label).id,id);
+});
 
-test('OCR recovery updates both labels in the correct level group',async()=>{const {api,get}=harness(),rows=[{kind:'building',building:'channel',group:'a',field:'lv',label:'수로 (Lv.3) 레벨',value:3,needsReview:true,box:{x:1,y:1,w:14,h:20},numberKind:'light'},{kind:'building',building:'channel',group:'a',field:'count',label:'수로 (Lv.3) 수량',value:6},{kind:'building',building:'channel',group:'b',field:'lv',value:4}];api.setRows(rows);rows[0].value=null;await api.refineNumbers({setParameters:async()=>{},recognize:async()=>({data:{text:'5'}})},createCanvas(40,40),rows,'buildings');assert.equal(api.reviewLabel(rows[0]),'수로 (Lv.5) 레벨');assert.equal(api.reviewLabel(rows[1]),'수로 (Lv.5) 수량');assert.equal(api.reviewLabel(rows[2]),'수로 (Lv.4) 레벨');api.render();assert.doesNotMatch(get('photoReview').innerHTML,/Lv.3/);});
+test('conflicting inventory photos expose candidates without selecting an amount',()=>{
+ const {api,get}=harness();
+ api.setRows([100,200,200].map(value=>({kind:'stock',target:'금',label:'금 보유량',value})));
+ api.mergeStockPages();api.render();
+ assert.equal(api.getRows().length,1);
+ assert.deepEqual([...api.getRows()[0].candidates],[100,200]);
+ assert.match(get('photoReview').innerHTML,/data-photo-check="0" aria-label/);
+});
 
-test('manual input and candidate selection immediately refresh both group labels',()=>{const {api,get}=harness(),rows=[{kind:'building',building:'papyrus',group:'a',field:'lv',label:'파피루스 들판 (Lv.3) 레벨',value:3},{kind:'building',building:'papyrus',group:'a',field:'count',label:'파피루스 들판 (Lv.3) 수량',value:5}];api.setRows(rows);get('photoReview').oninput({target:{dataset:{photoValue:'0'},value:'5'}});assert.equal(get('[data-photo-label="0"]').textContent,'파피루스 들판 (Lv.5) 레벨');assert.equal(get('[data-photo-label="1"]').textContent,'파피루스 들판 (Lv.5) 수량');get('photoReview').onclick({target:{closest:()=>({dataset:{photoPick:'0',photoNumber:'4'}})}});assert.equal(get('[data-photo-label="1"]').textContent,'파피루스 들판 (Lv.4) 수량');assert.equal(get('[data-photo-value="0"]').value,4);});
+test('one file input handles overlapping building pages, a stock photo and a failed image',async()=>{
+ const {env,get}=harness();
+ env.setTimeout=setTimeout;
+ let currentFile;
+ env.URL={createObjectURL:file=>file.name,revokeObjectURL(){}};
+ env.Image=class {
+  naturalWidth=1260;
+  naturalHeight=709;
+  set src(name){currentFile=name;this.onload();}
+ };
+ env.document.createElement=()=>({
+  toDataURL:()=> 'data:image/png;base64,AA',
+  getContext:()=>({drawImage(){},fillRect(){},getImageData:()=>({name:currentFile})}),
+ });
+ env.window.EgyptPhotoVision={recognize:(img,kind)=>{
+  if(kind==='buildings')return img.name.startsWith('building')?[{building:'channel',lv:4,count:2,anchor:{x:0,y:50}}]:[];
+  return [{target:'금',value:12345,numberKind:'dark'}];
+ }};
+ get('photoFiles').files=[
+  ...['building 1','building 2','stocks'].map(name=>({type:'image/png',name,size:100})),
+  {type:'text/plain',name:'invalid',size:1},
+ ];
+ await get('photoScan').onclick();
+ assert.match(get('photoStatus').textContent,/인식값 3개/);
+ assert.match(get('photoStatus').textContent,/사진 4 \/ 4/);
+ assert.equal((get('photoReview').innerHTML.match(/data-photo-check=/g)||[]).length,2);
+ assert.match(get('photoReview').innerHTML,/12345/);
+});
 
 test('two building pages count overlapping cards once and retain different levels',()=>{
  const {api}=harness();const card=(source,group,lv,count)=>[{kind:'building',building:'channel',source,group,field:'lv',value:lv},{kind:'building',building:'channel',source,group,field:'count',value:count}];
