@@ -71,7 +71,7 @@ main{padding:14px 8px;max-width:100%;overflow-x:clip}h1{font-size:21px}.card{pad
 #productionSections .prodtable td.detailcol,#goalTable td.detailcol,#sleepTable td.detailcol,#powerTable td.detailcol{display:none}
 .expanded #productionSections .prodtable td.detailcol,#panel-wonder.expanded #goalTable td.detailcol,#panel-wonder.expanded #sleepTable td.detailcol,#panel-wonder.expanded #powerTable td.detailcol{display:flex}
 #sleepTable td:nth-child(2),#powerTable td:nth-child(2){grid-column:1/-1}
-#productionSections input,#productionSections select,#productionSections .number-step,.detailrow input,.detailrow select,.detailrow .number-step{height:44px;min-height:44px;font-size:16px;width:100%}
+#productionSections input:not([type="checkbox"]),#productionSections select,#productionSections .number-step,.detailrow input,.detailrow select,.detailrow .number-step{height:44px;min-height:44px;font-size:16px;width:100%}
 #productionSections .badge{background:#f9eede;color:#65542f;align-self:center;margin:4px 0 0}.number-arrows{width:32px}#convert{overflow-x:auto;-webkit-overflow-scrolling:touch}#conversionCard .result-table{display:table;min-width:650px;width:650px}#convert th,#convert td{min-width:0;width:auto;height:48px;padding:6px;font-size:14px}#convert th:first-child,#convert td:first-child{width:155px;white-space:normal}dialog{padding:16px 12px;width:96vw}.modalhead{gap:8px}.modalhead h2{font-size:19px}.modal-tabs button{flex:1 1 40%;font-size:14px;min-height:44px}.detailrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.detailrow label{min-width:0;font-size:14px}.detailrow button{min-width:44px;min-height:44px}.modalhead button,#detailAdd{min-height:44px}
 }
 
@@ -849,9 +849,9 @@ button.detail-badge:hover{background:#eee2b3}
 
 .quest-rewards{display:flex;align-items:center;gap:8px;margin:8px 0 12px}
 .quest-rewards[hidden]{display:none}
-.quest-rewards label{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);cursor:pointer}
-.quest-rewards label input{width:18px;height:18px;flex:none;accent-color:var(--primary)}
-.quest-rewards label span{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+.quest-rewards>label{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;gap:8px;min-width:0;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);cursor:pointer}
+.quest-rewards>label>input[type="checkbox"]{inline-size:18px;block-size:18px;min-inline-size:18px;min-block-size:18px;margin:0;accent-color:var(--primary)}
+.quest-rewards>label>span{display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap;min-width:0;line-height:1.35;word-break:keep-all}
 .quest-rewards label small{font-size:13px;color:var(--blue)}
 .quest-reward-badge{display:block;margin-top:3px;font-size:12px;font-weight:700;color:inherit}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -945,9 +945,8 @@ button.detail-badge:hover{background:#eee2b3}
  #productionSections .detail-open-full{display:none}
  #productionSections :is(#resourceDetailOpen,#productDetailOpen){min-width:84px;padding-inline:8px}
  #productionSections .production-section-title{gap:4px}
- #goalQuestRewards label{padding:6px 8px}
 }
-</style><link rel="stylesheet" href="mobile-layout.css?v=20261204"></head><body><main><h1>이집트 문명 시뮬레이터</h1><div class="legend muted"><span class="chip"></span>노란 칸에 입력</div><nav class="tabs" aria-label="계산기 탭"><button class="tab active" data-tab="prod">생산 계산기</button><button class="tab" data-tab="wonder">불가사의 목표</button><button class="tab" data-tab="city">도시 관리</button></nav><section id="panel-prod" class="panel active"><nav class="mobile-section-nav" aria-label="생산 계산기 섹션 바로가기"><a href="#stage0">기초 자원</a><a href="#stage2">상품</a></nav><div class="card" id="prodSettings">
+</style><link rel="stylesheet" href="mobile-layout.css?v=20261204b"></head><body><main><h1>이집트 문명 시뮬레이터</h1><div class="legend muted"><span class="chip"></span>노란 칸에 입력</div><nav class="tabs" aria-label="계산기 탭"><button class="tab active" data-tab="prod">생산 계산기</button><button class="tab" data-tab="wonder">불가사의 목표</button><button class="tab" data-tab="city">도시 관리</button></nav><section id="panel-prod" class="panel active"><nav class="mobile-section-nav" aria-label="생산 계산기 섹션 바로가기"><a href="#stage0">기초 자원</a><a href="#stage2">상품</a></nav><div class="card" id="prodSettings">
 <div class="sectionbar production-settings-head"><h2>생산 설정 <button type="button" class="info-tip" data-tip="건물 구성과 운영 시간으로 생산량을 계산합니다. 건물 수는 소수점 입력이 가능합니다. 원료·일꾼 부족은 자동 반영되지 않으므로 잔여량과 도시 관리에서 확인하세요." data-help-extra="bonusBox" aria-label="생산 설정 설명">i</button></h2>
 <div class="production-settings-actions">
 <button id="photoImportBtn" type="button">사진으로 입력</button>

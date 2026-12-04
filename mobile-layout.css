@@ -13,8 +13,10 @@
   #panel-prod.expanded #productionSections #tProduct tbody td.unused-material { display: none !important; }
   #productionSections tbody td.num.calc { overflow-wrap: anywhere; }
 
-  #goalCard .quest-rewards { align-items: center; }
-  #goalCard .quest-rewards label { flex: 1; min-width: 0; }
+  .quest-rewards > label { flex: 1; }
+  .quest-rewards > label > span { display: grid; }
+  .quest-rewards strong { font-size: 14px; }
+  .quest-rewards small { font-size: 12px; }
   #goalRawNeeds { gap: 5px; }
   #goalRawNeeds > div { gap: 4px 8px; padding: 7px 9px; }
   #panel-wonder #goalTable tbody td:first-child { min-height: 40px; }
