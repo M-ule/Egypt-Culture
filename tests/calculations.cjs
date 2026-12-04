@@ -24,7 +24,7 @@ const load = () => new Function(runtime + `
  return {get state(){return app},reset(){app=clone(DEFAULTS);app.city=cityDefault()},
  resourceRequiredHours,resourceOutput,resourceBenchmarkRate,constructionRowCost,cityStats,
  restore(state){app=normalizeLoaded(state);app.city=cityDefault()},sleepPrepResourceOutput,
- productOrder,resourceOrder,productOutput,productTargetNeed,resourceTargetNeed,
+ productOrder,resourceOrder,productOutput,productTargetNeed,resourceTargetNeed,productQuestBonus,plannedProductStock,
  productAdjustment,resourceAdjustment,wonderTime,sleepResourcePower,configs,configHours,
  infoProduct,infoResource,happyCycleOutput,productBenchmarkRate,productLevels,modesForProduct,
  availableQuantity,requiredQuantity,displayedRawConsumption,resourceQuantityView,sleepQuantityView,cityQuantityView,fmtPower,fmtBldg,fmtHours,
@@ -297,4 +297,38 @@ test('saved building-only inputs migrate without changing production and manual 
  assert.equal(a.resourceOutput(n),300);
  a.state.resourceDetails[n].enabled=true;
  assert.equal(a.resourceOutput(n),original);
+});
+
+test('verified product quest rewards reduce the wonder gap without changing inventory or production', () => {
+ const a=load();a.reset();
+ const scroll='파피루스 두루마리',ankh='앙크',raw='파피루스';
+ a.state.wonder.cur=0;a.state.wonder.tgt=4;
+ a.state.resources[raw].stock=0;
+ a.state.products[scroll].stock=12;
+ const before=a.productTargetNeed(scroll),beforeRaw=a.targetRawRequirementTo(raw,8),beforeReach=a.maxReachResourceLevel();
+ assert(before>0);
+ a.state.settings.nileQuestRewards['아부심벨']=true;
+ assert.equal(a.plannedProductStock(scroll),812);
+ assert.equal(a.plannedProductStock(ankh),600);
+ assert.equal(a.state.products[scroll].stock,12);
+ assert.equal(a.productOutput(scroll),0);
+ assert.equal(a.wonderTime(scroll),0);
+ assert.equal(a.productTargetNeed(scroll),Math.max(0,before-800));
+ assert(a.targetRawRequirementTo(raw,8)<beforeRaw);
+ assert(a.maxReachResourceLevel()>beforeReach);
+ assert.equal(a.productQuestBonus('예복'),0);
+});
+
+test('quest selection survives saved state and only affects the chosen eligible wonder', () => {
+ const a=load();a.reset();const scroll='파피루스 두루마리';
+ a.restore({settings:{wonder:'쿠푸왕의 피라미드',nileQuestRewards:{'쿠푸왕의 피라미드':true,'호루스의 신전':true,'대스핑크스':'true'}}});
+ assert.equal(a.productQuestBonus(scroll),800);
+ for(const wonder of ['아부심벨','대스핑크스','호루스의 신전']){
+  a.state.settings.wonder=wonder;
+  assert.equal(a.productQuestBonus(scroll),0);
+ }
+ a.state.settings.wonder='쿠푸왕의 피라미드';
+ assert.equal(a.productQuestBonus(scroll),800);
+ a.reset();
+ assert.equal(a.productQuestBonus(scroll),0);
 });

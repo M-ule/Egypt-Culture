@@ -846,6 +846,15 @@ button.detail-badge:hover{background:#eee2b3}
  #photoImportDialog .photo-table td{width:auto;border:0;padding:0;text-align:left;background:transparent}
  #photoImportDialog .photo-table td:first-child{grid-row:1 / span 2}
 }
+
+.quest-rewards{display:flex;align-items:center;gap:8px;margin:8px 0 12px}
+.quest-rewards[hidden]{display:none}
+.quest-rewards label{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);cursor:pointer}
+.quest-rewards label input{width:18px;height:18px;flex:none;accent-color:var(--primary)}
+.quest-rewards label span{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+.quest-rewards label small{font-size:13px;color:var(--blue)}
+.quest-reward-badge{display:block;margin-top:3px;font-size:12px;font-weight:700;color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style></head><body><main><h1>이집트 문명 시뮬레이터</h1><div class="legend muted"><span class="chip"></span>노란 칸에 입력</div><nav class="tabs" aria-label="계산기 탭"><button class="tab active" data-tab="prod">생산 계산기</button><button class="tab" data-tab="wonder">불가사의 목표</button><button class="tab" data-tab="city">도시 관리</button></nav><section id="panel-prod" class="panel active"><nav class="mobile-section-nav" aria-label="생산 계산기 섹션 바로가기"><a href="#stage0">기초 자원</a><a href="#stage2">상품</a></nav><div class="card" id="prodSettings">
 <div class="sectionbar production-settings-head"><h2>생산 설정 <button type="button" class="info-tip" data-tip="건물 구성과 운영 시간으로 생산량을 계산합니다. 건물 수는 소수점 입력이 가능합니다. 원료·일꾼 부족은 자동 반영되지 않으므로 잔여량과 도시 관리에서 확인하세요." data-help-extra="bonusBox" aria-label="생산 설정 설명">i</button></h2>
 <div class="production-settings-actions">
@@ -865,7 +874,11 @@ button.detail-badge:hover{background:#eee2b3}
 <span id="resetStatus" role="status"></span>
 </div><div id="productionSections"><div class="card" id="stage0"><div class="sectionbar"><div class="production-section-title"><h2>기초 자원 <button type="button" class="info-tip" data-tip="게임에 표시된 보너스 포함 시간당 생산량을 입력하세요. 건물별로 계산하려면 상세 설정을 적용하세요." aria-label="기초 자원 설명">i</button></h2><span id="resourceDetailSummary" class="muted"></span></div><button id="resourceDetailOpen">기초 자원 상세 설정</button></div><div class="wrap"><table class="prodtable" id="tResource"><thead><tr>
     <th>자원</th><th>시간당 생산량</th><th>운영 시간(h)</th><th>현재 보유량</th><th>잔여/부족</th><th>예상 생산량</th><th>필요량</th><th>소요 시간</th>
-  </tr></thead><tbody></tbody></table></div></div><div class="card" id="stage2"><div class="sectionbar"><div class="production-section-title"><h2>상품 <button type="button" class="info-tip" data-tip="완료한 생산 주기를 기준으로 생산량과 데벤·원료 사용량을 계산합니다." aria-label="상품 설명">i</button></h2><span id="productDetailSummary" class="muted"></span></div><button id="productDetailOpen">상품 상세 설정</button></div><div class="wrap"><table class="prodtable" id="tProduct"><thead><tr>
+  </tr></thead><tbody></tbody></table></div></div><div class="card" id="stage2"><div class="sectionbar"><div class="production-section-title"><h2>상품 <button type="button" class="info-tip" data-tip="완료한 생산 주기를 기준으로 생산량과 데벤·원료 사용량을 계산합니다." aria-label="상품 설명">i</button></h2><span id="productDetailSummary" class="muted"></span></div><button id="productDetailOpen">상품 상세 설정</button></div><div id="productQuestRewards" class="quest-rewards" hidden>
+ <label for="nileQuestReward"><input type="checkbox" id="nileQuestReward" aria-describedby="nileQuestHelp"><span><strong>나일강 건너기 보상</strong><small id="nileQuestAmounts"></small></span></label>
+ <button type="button" class="info-tip" data-tip="나일강 다리 3단계 완료의 최종 상품 보상입니다. 아직 받지 않은 보상을 목표에 반영할 때 선택하세요. 이미 받았다면 현재 보유량에만 입력하세요." aria-label="상품 퀘스트 보상 설명">i</button>
+ <span class="sr-only" id="nileQuestHelp">아직 받지 않은 보상만 선택하세요.</span>
+</div><div class="wrap"><table class="prodtable" id="tProduct"><thead><tr>
     <th>상품</th><th>레벨</th><th>생산 방식</th><th>건물 수</th><th>행복도(%)</th><th>운영 시간(h)</th><th>현재 보유량</th><th>예상 생산량</th><th>데벤 사용량</th><th>파피루스 사용량</th><th>금 사용량</th>
   </tr></thead><tbody></tbody></table></div></div></div></section><section id="panel-wonder" class="panel"><nav class="mobile-section-nav" aria-label="불가사의 목표 섹션 바로가기"><a href="#goalCard">목표 현황</a><a href="#sleepCard">수면</a><a href="#powerCard">생산력</a><a href="#conversionCard">환산표</a></nav><div class="card" id="wonderSettings"><div class="sectionbar"><h2>불가사의 목표 <button type="button" class="info-tip" data-tip="현재 레벨 다음부터 목표 레벨까지 필요한 상품량을 계산합니다." aria-label="불가사의 목표 설명">i</button></h2><button id="wonderView" type="button">상세 보기</button></div><div class="bar area-settings"><label>현재 레벨<input id="curLv" type="number" min="0" max="50"></label><label>목표 레벨<input id="tgtLv" type="number" min="0" max="50"></label><span id="wonderContext" class="wonder-context"></span><span id="wonderBaseHDisplay" hidden></span></div><div id="goalSummary" class="summary"></div></div><div class="card" id="goalCard"><div class="sectionbar"><h2>목표 달성 현황 <button type="button" class="info-tip" data-tip="잔여/부족은 입력한 운영 시간 기준입니다. 소요 시간은 현재 생산 설정으로 목표량을 확보할 때까지 계산하며, 원료·일꾼이 충분하다고 가정합니다. 운영 시간과 관계없이 설정한 건물 구성을 사용합니다." aria-label="목표 달성 현황 설명">i</button></h2></div><div id="goalTable"><div class="wrap"><table class="result-table" id="tGoal"><thead><tr>
     <th>상품</th><th>잔여/부족</th><th>구간 필요량</th><th>현재 보유량</th><th>예상 생산량</th><th>예상 보유량</th><th>소요 시간</th>
@@ -928,9 +941,12 @@ const resourceBuilding={'파피루스':'파피루스 밭','금':'금광'};
 const rawForProduct={'파피루스 두루마리':'파피루스','예복':'파피루스','앙크':'금','황금 가면':'금'};
 const HORUS_PAPYRUS_BASE={1:4200,2:6300,3:9500,4:15000,5:22000,6:32000};
 const wonderNames=['아부심벨','쿠푸왕의 피라미드','대스핑크스','호루스의 신전'];
+// https://heroesofhistory.wiki/allied-cultures#quests — Crossing the Nile, final rewards.
+const NILE_QUEST_ITEMS={'파피루스 두루마리':800,'앙크':600};
+const nileQuestWonders=['아부심벨','쿠푸왕의 피라미드','대스핑크스'];
 
 const DEFAULTS={
-  settings:{wonder:'아부심벨',wLv:0,baseH:0,sleepPrepH:'',sleepCycle:'최장',sleepCount:3,productRawCycle:'생산 계산기값',productRawCycleVersion:1},
+  settings:{wonder:'아부심벨',wLv:0,baseH:0,sleepPrepH:'',sleepCycle:'최장',sleepCount:3,productRawCycle:'생산 계산기값',productRawCycleVersion:1,nileQuestRewards:{}},
   resources:{
     '파피루스':{lv:1,bldgs:0,irrigation:100,hours:'',stock:0,hourlyRate:''},
     '금':{lv:1,bldgs:0,irrigation:100,hours:'',stock:0,hourlyRate:''}
@@ -1084,9 +1100,25 @@ function productCycleMinutes(name){
   return infoProduct(name,app.products[name].lv,app.products[name].mode)?.min||null
 }
 
+function productQuestBonus(name){
+  const wonder=app.settings.wonder;
+  return nileQuestWonders.includes(wonder)&&app.settings.nileQuestRewards[wonder]===true
+    ?NILE_QUEST_ITEMS[name]||0:0;
+}
+function plannedProductStock(name){return num(app.products[name].stock,0)+productQuestBonus(name)}
+function productQuestBadge(name){
+  const reward=productQuestBonus(name);
+  return reward?'<small class="quest-reward-badge" aria-label="퀘스트 보상 '+fmtQty(reward)+'">퀘스트 +'+fmtQty(reward)+'</small>':'';
+}
+function renderProductQuest(){
+  const wonder=app.settings.wonder;
+  document.getElementById('productQuestRewards').hidden=!nileQuestWonders.includes(wonder);
+  document.getElementById('nileQuestReward').checked=app.settings.nileQuestRewards[wonder]===true;
+  document.getElementById('nileQuestAmounts').textContent=Object.entries(NILE_QUEST_ITEMS).map(([name,amount])=>name+' +'+fmtQty(amount)).join(' · ');
+}
 function wonderNeed(product){if(app.wonder.tgt<=app.wonder.cur)return 0;let sum=0;for(let lv=app.wonder.cur+1;lv<=app.wonder.tgt;lv++)sum+=num(WONDER[String(lv)]?.[product],0);return sum}
 function wonderTime(product){
-  const shortfall=Math.max(0,wonderNeed(product)-num(app.products[product].stock,0));if(shortfall===0)return 0;
+  const shortfall=Math.max(0,wonderNeed(product)-plannedProductStock(product));if(shortfall===0)return 0;
   if(!detailEnabled(product)){const perCycle=productPerCycleOutput(product),cycleMin=productCycleMinutes(product);if(perCycle<=0||!cycleMin)return null;return Math.ceil(shortfall/perCycle-1e-12)*(cycleMin/60)}
   if(productOutputForHours(product,1000000)<shortfall)return null;
   let lo=0,hi=1/60;while(productOutputForHours(product,hi)<shortfall&&hi<1000000)hi*=2;
@@ -1140,7 +1172,7 @@ function productRow(name){
   const bldgCell=detail?'<td class="num calc detail-active-cell">'+fmtBldg(productActualBuildings(name))+'</td>':'<td class="input-cell">'+stepper('bldgs',s.bldgs)+'</td>';
   const happyCell=detail?'<td class="calc detail-active-cell">상세</td>':'<td class="input-cell">'+happinessInput('irrigation',s.irrigation)+'</td>';
   const hoursCell=detail?'<td class="calc detail-active-cell">상세</td>':'<td class="input-cell">'+stepper('hours',s.hours,'기본')+'</td>';
-  return '<tr data-group="products" data-name="'+name+'"><td class="name">'+displayName(name)+(detail?'<button type="button" class="detail-badge" data-open-composition="'+name+'" aria-label="'+displayName(name)+' 상세 설정 수정">상세 수정</button>':'')+'</td>'+levelCell+modeCell+bldgCell+happyCell+hoursCell+
+  return '<tr data-group="products" data-name="'+name+'"><td class="name">'+displayName(name)+productQuestBadge(name)+(detail?'<button type="button" class="detail-badge" data-open-composition="'+name+'" aria-label="'+displayName(name)+' 상세 설정 수정">상세 수정</button>':'')+'</td>'+levelCell+modeCell+bldgCell+happyCell+hoursCell+
     '<td class="input-cell"><input type="number" class="stock-input" data-k="stock" value="'+s.stock+'" step="1"></td><td class="num calc">'+fmtQty(out)+'</td>'+
     '<td class="num calc">'+fmtRequiredQty(productUse(name,'currency'))+'</td><td class="num calc">'+fmtRequiredQty(productUse(name,'파피루스'))+'</td><td class="num calc">'+fmtRequiredQty(productUse(name,'금'))+'</td></tr>'
 }
@@ -1202,8 +1234,8 @@ function commitRow(el,group,name){
 }
 
 function wonderRow(product){
-  const need=requiredQuantity(wonderNeed(product)),prod=availableQuantity(productOutput(product)),stock=availableQuantity(num(app.products[product].stock,0)),expected=stock+prod,remain=expected-need;
-  return '<tr><td class="name">'+displayName(product)+'</td><td class="num calc '+remainClass(remain)+'">'+fmtQty(remain)+'</td><td class="num calc">'+fmtQty(need)+'</td><td class="num calc">'+fmtQty(stock)+'</td><td class="num calc">'+fmtQty(prod)+'</td><td class="num calc">'+fmtQty(expected)+'</td><td class="num calc">'+(wonderTime(product)===null?'—':duration(wonderTime(product)))+'</td></tr>'
+  const need=requiredQuantity(wonderNeed(product)),prod=availableQuantity(productOutput(product)),stock=availableQuantity(num(app.products[product].stock,0)),expected=stock+productQuestBonus(product)+prod,remain=expected-need;
+  return '<tr><td class="name">'+displayName(product)+productQuestBadge(product)+'</td><td class="num calc '+remainClass(remain)+'">'+fmtQty(remain)+'</td><td class="num calc">'+fmtQty(need)+'</td><td class="num calc">'+fmtQty(stock)+'</td><td class="num calc">'+fmtQty(prod)+'</td><td class="num calc">'+fmtQty(expected)+'</td><td class="num calc">'+(wonderTime(product)===null?'—':duration(wonderTime(product)))+'</td></tr>'
 }
 function renderWonder(){document.querySelector('#tGoal tbody').innerHTML=productOrder.map(wonderRow).join('');document.getElementById('wonderBaseHDisplay').textContent=fmtHours(app.settings.baseH)+' h'}
 
@@ -1286,7 +1318,7 @@ function productCurrentPower(name){
   }
   return rate/ref*100
 }
-function productTargetNeed(name){return Math.max(0,wonderNeed(name)-num(app.products[name].stock,0))}
+function productTargetNeed(name){return Math.max(0,wonderNeed(name)-plannedProductStock(name))}
 function requiredPowerFromAmount(amount,hours,benchmarkRate){
   amount=Math.max(0,num(amount,0));hours=Math.max(0,num(hours,0));
   if(amount<=1e-10)return 0;
@@ -1336,7 +1368,7 @@ function targetRawRequirementTo(raw,target){
   for(const name of productOrder){
     let need=0;
     for(let lv=app.wonder.cur+1;lv<=target;lv++)need+=num(WONDER[String(lv)]?.[name],0);
-    const amount=Math.max(0,need-num(app.products[name].stock,0));
+    const amount=Math.max(0,need-plannedProductStock(name));
     const cost=rawRequirementForAmount(name,raw,amount);
     if(cost===null)return null;
     total+=cost;
@@ -1444,6 +1476,7 @@ function normalizeLoaded(obj){
     if(obj.resourceDetails)for(const n of resourceOrder)Object.assign(d.resourceDetails[n],obj.resourceDetails[n]||{})
   }
   if(!wonderNames.includes(d.settings.wonder))d.settings.wonder='아부심벨';d.settings.wLv=clamp(parseInt(d.settings.wLv)||0,0,50);d.settings.baseH=Math.max(0,num(d.settings.baseH,0));d.settings.sleepPrepH=d.settings.sleepPrepH===''||d.settings.sleepPrepH===null||d.settings.sleepPrepH===undefined?'':Math.max(0,num(d.settings.sleepPrepH,0));if(!['최장','30분','1시간','2시간'].includes(d.settings.sleepCycle))d.settings.sleepCycle='최장';d.settings.sleepCount=Math.max(0,Math.floor(num(d.settings.sleepCount,3)));if(obj?.settings?.productRawCycleVersion!==1||!['생산 계산기값','30분','1시간','2시간'].includes(d.settings.productRawCycle))d.settings.productRawCycle='생산 계산기값';d.settings.productRawCycleVersion=1;
+  d.settings.nileQuestRewards=Object.fromEntries(nileQuestWonders.map(name=>[name,obj?.settings?.nileQuestRewards?.[name]===true]));
   d.wonder.cur=clamp(parseInt(d.wonder.cur)||0,0,50);d.wonder.tgt=Math.max(d.wonder.cur,clamp(parseInt(d.wonder.tgt)||0,0,50));
   for(const n of resourceOrder){const s=d.resources[n];s.lv=clamp(parseInt(s.lv)||1,1,6);s.bldgs=Math.max(0,num(s.bldgs,0));s.irrigation=normalizedHappiness(s.irrigation,100);s.stock=availableQuantity(num(s.stock,0));s.hours=normalizedDetailHours(s.hours);s.hourlyRate=normalizeResourceHourlyRate(s.hourlyRate);
     // Older saves used a single building configuration whenever details were off.
@@ -1465,7 +1498,7 @@ function restoreSavedDefault(){try{const s=localStorage.getItem(DEFAULT_STORAGE_
 function restoreFactoryDefault(){applySnapshot(DEFAULTS,'초기화 완료')}
 function openResetChoiceModal(){const modal=document.getElementById('resetChoiceModal');if(!modal.open)modal.showModal();modal.querySelector('[data-reset-close]').focus();}
 function closeResetChoiceModal(){document.getElementById('resetChoiceModal').close();document.getElementById('resetBtn')?.focus();}
-function renderAll(){syncSettingsInputs();renderBonus();renderWonderContext();renderTables();renderWonder();renderSleepReserve();renderAdjustment();renderConversion();renderDetailLauncher();renderResourceDetailLauncher();postSize()}
+function renderAll(){syncSettingsInputs();renderBonus();renderWonderContext();renderTables();renderProductQuest();renderWonder();renderSleepReserve();renderAdjustment();renderConversion();renderDetailLauncher();renderResourceDetailLauncher();postSize()}
 
 function incrementStepInput(input,delta){let cur=num(input.value,0),next=Math.round((cur+delta)*1000000)/1000000;if((input.dataset?.k==='hours'||input.dataset?.detailK==='hours'||input.dataset?.resourceDetailK==='hours')&&next<0){input.value='';input.dispatchEvent(new Event('change',{bubbles:true}));return}if(input.min!=='')next=Math.max(num(input.min,next),next);if(input.max!=='')next=Math.min(num(input.max,next),next);input.value=String(next);input.dispatchEvent(new Event('change',{bubbles:true}))}
 document.addEventListener('click',e=>{const btn=e.target.closest('.step-btn');if(!btn)return;const input=btn.closest('.step-wrap')?.querySelector('input');if(!input)return;incrementStepInput(input,num(btn.dataset.delta,0))})
@@ -1484,6 +1517,11 @@ document.getElementById('saveDefaultBtn').addEventListener('click',saveUserDefau
 document.getElementById('resetBtn').addEventListener('click',openResetChoiceModal)
 document.getElementById('resetChoiceModal').addEventListener('click',e=>{if(e.target.closest('[data-reset-close]')){closeResetChoiceModal();return}if(e.target.closest('#restoreFactoryBtn')){restoreFactoryDefault();closeResetChoiceModal()}})
 
+document.getElementById('nileQuestReward').addEventListener('change',e=>{
+  if(!nileQuestWonders.includes(app.settings.wonder))return;
+  app.settings.nileQuestRewards[app.settings.wonder]=e.target.checked;
+  renderAll();saveState();
+});
 document.getElementById('resourceDetailOpen').addEventListener('click',()=>openResourceDetailModal())
 document.getElementById('resourceDetailModal').addEventListener('click',e=>{if(e.target.closest('[data-resource-detail-close]')){closeResourceDetailModal();return}const tab=e.target.closest('[data-resource-detail-name]');if(tab){detailResource=tab.dataset.resourceDetailName;renderResourceDetailModal();return}const remove=e.target.closest('[data-resource-detail-remove]');if(remove){const idx=parseInt(remove.dataset.resourceDetailRemove);if(Number.isInteger(idx))app.resourceDetails[detailResource].rows.splice(idx,1);if(app.resourceDetails[detailResource].enabled&&!app.resourceDetails[detailResource].rows.length)app.resourceDetails[detailResource].enabled=false;normalizeResourceDetail(detailResource);renderAll();renderResourceDetailModal();saveState()}})
 document.getElementById('resourceDetailEnabled').addEventListener('change',e=>{const d=app.resourceDetails[detailResource];d.enabled=!!e.target.checked;if(d.enabled)seedResourceDetailFromLegacy(detailResource);normalizeResourceDetail(detailResource);renderAll();renderResourceDetailModal();saveState()})
@@ -1606,7 +1644,7 @@ resourceRequiredPower=function(name){const n=resourceTargetNeed(name);return n==
 // Reference raw needs use proportional building allocation; actual production still counts completed cycles.
 // Completion time uses configured buildings regardless of the planned operating window, including zero hours.
 wonderTime=function(name){
- const need=Math.max(0,requiredQuantity(wonderNeed(name))-availableQuantity(num(app.products[name].stock)));if(need<=0)return 0;
+ const need=Math.max(0,requiredQuantity(wonderNeed(name))-availableQuantity(plannedProductStock(name)));if(need<=0)return 0;
  const rows=configs('products',name).filter(r=>r.count>0).map(r=>{
   const p=infoProduct(name,r.lv,r.mode);
   return {...r,p,perCycle:p?happyCycleOutput(p,r.irrigation)*r.count:0};
@@ -1622,9 +1660,12 @@ function duration(h){if(h===null||!Number.isFinite(h))return '생산 설정 확�
 function metric(k,v,state='',tip=''){return '<div class="metric"><span>'+safeText(k)+(tip?' '+helpButton(k,tip):'')+'</span><strong class="'+safeText(state)+'">'+v+'</strong></div>';}
 const TOOLTIPS={"행복도(%)": "이집트의 관개 효과를 0~100%로 입력하세요. 원료 사용량에는 영향을 주지 않습니다.", "레벨": "생산 건물의 현재 레벨을 입력합니다.", "생산 방식": "자원은 연속 생산하며, 상품은 완료한 생산 주기만 계산합니다.", "운영 시간(h)": "비워 두면 항목별 시간, 기본 운영 시간 순으로 적용합니다. 0은 생산하지 않습니다.", "현재 보유량": "현재 가진 수량입니다. K, M 단위로 입력할 수 있습니다.", "예상 생산량": "현재 입력한 건물 구성과 운영 시간을 기준으로 예상되는 생산량입니다.", "잔여/부족": "현재 보유량 + 예상 생산량 − 소비량입니다. 양수는 잔여량, 음수는 부족량입니다.", "소요 시간(h)": "현재 건물 구성으로 부족한 원료를 확보하는 시간입니다. 운영 시간을 넘어도 계산하며, 생산 가능한 건물이 없으면 —로 표시합니다.", "생산력 차이": "현재 생산력 − 필요 생산력입니다. 0 이상이면 충분하고, 음수이면 부족합니다.", "현재 생산력": "목표 레벨에서는 가장 긴 건물 운영 시간 동안 각 건물이 실제 생산한 양을 환산합니다. 수면 영역은 취침 전 시간으로 환산합니다.", "필요 생산력": "목표까지 부족한 양을 현재 생산력과 동일한 비교 시간 안에 생산하기 위한 생산력입니다.", "화폐 사용량": "상품 생산에 사용하는 데벤입니다. 도시 관리의 데벤 잔액에서도 차감합니다.", "필요량": "입력한 상품 생산 계획에 필요한 원료량입니다.", "상세 설정": "건물마다 레벨·생산 방식·행복도·운영 시간이 다를 때 각각 나누어 입력합니다.", "목표 완료 시간(h)": "현재 생산 설정으로 목표 상품량을 확보하는 시간입니다. 입력한 운영 시간을 넘어도 계산하며, 운영 시간이 0인 구성도 포함하며, 원료 부족 대기 시간은 제외합니다.", "건물 수": "해당 생산에 사용하는 건물 수입니다. 0.5채는 1채의 생산량·소비량·일꾼·면적을 절반으로 계산합니다.", "구간 필요량": "현재 레벨 다음부터 목표 레벨까지 불가사의가 요구하는 상품량입니다."};
 TOOLTIPS['소요 시간']='현재 건물 구성과 생산 주기로 목표 상품량을 확보하는 시간입니다. 운영 시간을 넘어도 계산하며, 원료 부족 대기 시간은 제외합니다. 생산 가능한 건물이 없으면 —로 표시합니다.';
+TOOLTIPS['예상 보유량']='현재 보유량과 예상 생산량을 합친 수량입니다.';
 TOOLTIPS['시간당 생산량']='게임에 표시된 보너스 포함 시간당 생산량을 입력하세요.';
 TOOLTIPS['생산 설정']='시간당 생산량을 입력하거나 자원별 상세 설정에서 건물 구성을 적용하세요.';
 function tableTooltip(tableId,label){
+ if(tableId==='tGoal'&&label==='잔여/부족')return '현재 보유량 + 선택한 퀘스트 보상 + 예상 생산량 − 구간 필요량입니다.';
+ if(tableId==='tGoal'&&label==='예상 보유량')return '현재 보유량과 선택한 퀘스트 보상, 예상 생산량을 합친 수량입니다.';
  if(tableId==='tResource'&&(label==='소요 시간'||label==='소요 시간(h)'))return '현재 생산 속도로 부족한 원료를 확보하는 시간입니다. 운영 시간을 넘어도 계산하며 생산량이 0이면 —로 표시합니다.';
  return TOOLTIPS[label];
 }
@@ -1702,13 +1743,13 @@ renderWonder=function(){
  const rows=[...resourceOrder.map(resourceAdjustment),...productOrder.map(productAdjustment)];
  const short=rows.filter(r=>r.diff!==null&&r.diff<-1e-8).map(r=>r.name);
  const unknown=rows.filter(r=>r.diff===null).map(r=>r.name);
- $('goalSummary').innerHTML=metric('최대 도달(자원 기준)','Lv.'+maxReachResourceLevel(),'','보유 상품과 보유·예상 생산 파피루스·금을 기준으로 최대 도달 레벨을 계산합니다. 각 레벨에 부족한 상품만 필요량 환산 기준 주기의 Lv6·행복도 100%로 환산합니다. 초과 생산 소비와 상품 생산 시간, 데벤·일꾼 제한은 고려하지 않습니다.')+metric('생산력 부족 항목',(short.length?short.map(n=>safeText(displayName(n))).join(' · '):unknown.length?'':'없음')+(unknown.length?(short.length?'<br>':'')+'운영 시간 확인: '+unknown.map(n=>safeText(displayName(n))).join(' · '):''),short.length||unknown.length?'bad':'');
+ $('goalSummary').innerHTML=metric('최대 도달(자원 기준)','Lv.'+maxReachResourceLevel(),'','보유 상품과 선택한 퀘스트 보상, 보유·예상 생산 파피루스·금을 기준으로 최대 도달 레벨을 계산합니다. 각 레벨에 부족한 상품만 필요량 환산 기준 주기의 Lv6·행복도 100%로 환산합니다. 초과 생산 소비와 상품 생산 시간, 데벤·일꾼 제한은 고려하지 않습니다.')+metric('생산력 부족 항목',(short.length?short.map(n=>safeText(displayName(n))).join(' · '):unknown.length?'':'없음')+(unknown.length?(short.length?'<br>':'')+'운영 시간 확인: '+unknown.map(n=>safeText(displayName(n))).join(' · '):''),short.length||unknown.length?'bad':'');
 };
 const oldRenderSleep=renderSleepReserve;
 renderSleepReserve=function(){oldRenderSleep();$('sleepActual').textContent='실제 예약 주기: '+productOrder.map(n=>{const ls=[...new Set(configs('products',n).filter(r=>r.count>0).map(r=>sleepRecipe(n,r.lv)?.mode).filter(Boolean))];return n+' '+(ls.join('·')||'건물 없음');}).join(' / ');};
 restoreFactoryDefault=function(){const d=clone(DEFAULTS);d.settings.wonder=app.settings.wonder;applySnapshot(d,'생산 계산기 초기화 완료');};
-function productionSnapshot(){return {settings:{wonder:app.settings.wonder,wLv:app.settings.wLv,baseH:app.settings.baseH},resources:clone(app.resources),products:clone(app.products),details:clone(app.details),resourceDetails:clone(app.resourceDetails)};}
-applySnapshot=function(snapshot,message){const d=normalizeLoaded(snapshot);for(const k of ['wonder','wLv','baseH'])app.settings[k]=d.settings[k];for(const k of ['resources','products','details','resourceDetails'])app[k]=clone(d[k]);normalizeDetails();normalizeResourceDetails();renderAll();saveState();showResetStatus(message);};
+function productionSnapshot(){return {settings:{wonder:app.settings.wonder,wLv:app.settings.wLv,baseH:app.settings.baseH,nileQuestRewards:clone(app.settings.nileQuestRewards)},resources:clone(app.resources),products:clone(app.products),details:clone(app.details),resourceDetails:clone(app.resourceDetails)};}
+applySnapshot=function(snapshot,message){const d=normalizeLoaded(snapshot);for(const k of ['wonder','wLv','baseH','nileQuestRewards'])app.settings[k]=d.settings[k];for(const k of ['resources','products','details','resourceDetails'])app[k]=clone(d[k]);normalizeDetails();normalizeResourceDetails();renderAll();saveState();showResetStatus(message);};
 saveUserDefault=function(){
  const invalid=document.querySelector('#panel-prod [aria-invalid="true"]');if(invalid){invalid.focus();showResetStatus('입력 오류를 수정한 후 저장하세요.');return;}
  try{localStorage.setItem(DEFAULT_STORAGE_KEY,JSON.stringify(productionSnapshot()));$('loadDefaultBtn').disabled=false;$('loadDefaultBtn').title='이 기기에 저장한 생산 입력값을 불러옵니다.';showResetStatus('생산 입력값 저장 완료');}catch(e){showResetStatus('저장 실패');}
