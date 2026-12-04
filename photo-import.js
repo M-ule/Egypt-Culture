@@ -3,6 +3,8 @@
 const el=id=>document.getElementById(id),BUILDINGS=[
 {id:'papyrus',name:'파피루스 들판',aliases:['파피루스들판','파피루스밭','파피루스농장'],resource:'파피루스',city:'PapyrusField_Average'},
 {id:'goldmine',name:'금광',aliases:['금광'],resource:'금',city:'GoldMine_Average'},
+{id:'premiumPapyrus',name:'호화 파피루스 밭',aliases:['호화파피루스밭','호화파피루스들판','고급파피루스밭','고급파피루스들판'],city:'PapyrusField_Premium'},
+{id:'premiumGold',name:'호화 금광',aliases:['호화금광','고급금광'],city:'GoldMine_Premium'},
 {id:'press',name:'파피루스 압축장',aliases:['파피루스압축장','파피루스압착소','파피루스제작소','파피루스공방'],city:'Workshop_PapyrusPress'},
 {id:'smith',name:'금세공인',aliases:['금세공인','금세공소','금세공장'],city:'Workshop_Goldsmith'},
 {id:'smallhome',name:'소형 집',aliases:['소형집','작은주택','소형주택'],home:'Home_Small'},
@@ -184,6 +186,16 @@ function applyResourceBuildings(name,rows){
  source.bldgs=rows.reduce((sum,row)=>sum+row.count,0);
  source.lv=rows[0].lv;
 }
+function applyPhotoHome(id,rows){
+ const levels=new Map();
+ for(const row of rows)levels.set(row.lv,(levels.get(row.lv)||0)+row.count);
+ const groups=[...levels].sort(([a],[b])=>b-a).map(([lv,count])=>({lv,count}));
+ const home=app.city.homes[id];
+ home.lv=groups[0].lv;
+ home.count=groups.reduce((sum,g)=>sum+g.count,0);
+ if(groups.length>1)app.city.photoGroups[id]=groups;
+ else delete app.city.photoGroups[id];
+}
 function apply(){
  if(busy)return;
  const included=new Set([...document.querySelectorAll('[data-photo-check]:checked')].map(box=>Number(box.dataset.photoCheck)));
@@ -202,10 +214,9 @@ const groups=new Map(),stocks=new Set();for(const f of selected){if(f.kind==='st
 for(const g of groups.values())if(g.lv===undefined||g.count===undefined){status('건물은 같은 항목의 레벨과 수량을 함께 선택하세요.',true);return;}
 for(const g of groups.values()){const omitted=findings.some(f=>f.kind==='building'&&f.building===g.building&&!groups.has(f.group||f.building));if(omitted){status('같은 건물의 모든 레벨·수량을 함께 확인하고 선택하세요.',true);return;}}
 const byBuilding=new Map();for(const g of groups.values()){if(!byBuilding.has(g.building))byBuilding.set(g.building,[]);byBuilding.get(g.building).push(g);}
-for(const [id,rows]of byBuilding){const b=BUILDINGS.find(b=>b.id===id);if(b.home&&new Set(rows.map(r=>r.lv)).size>1){status(b.name+'의 여러 레벨 구성은 도시 관리에서 직접 확인해주세요.',true);return;}}
 const active=[...byBuilding.keys()].map(id=>BUILDINGS.find(b=>b.id===id)).filter(b=>b.resource&&resourceDetailEnabled(b.resource));if(active.length&&!confirm('선택한 자원의 건물 레벨과 수량을 사진의 값으로 바꿀까요?'))return;
 for(const f of selected.filter(f=>f.kind==='stock')){if(f.target==='deben')app.city.debenStock=f.value;else app[resourceOrder.includes(f.target)?'resources':'products'][f.target].stock=f.value;}
-app.city.photoGroups??={};for(const [id,rows]of byBuilding){const b=BUILDINGS.find(b=>b.id===id),count=rows.reduce((s,r)=>s+r.count,0);if(b.home){app.city.homes[b.home].count=count;app.city.homes[b.home].lv=rows[0].lv;}else if(b.resource){applyResourceBuildings(b.resource,rows);delete app.city.manual[b.city];delete app.city.photoGroups[b.city];}else{app.city.manual[b.city]=count;app.city.photoGroups[b.city]=rows.map(r=>({lv:r.lv,count:r.count}));}}
+app.city.photoGroups??={};for(const [id,rows]of byBuilding){const b=BUILDINGS.find(b=>b.id===id),count=rows.reduce((s,r)=>s+r.count,0);if(b.home){applyPhotoHome(b.home,rows);}else if(b.resource){applyResourceBuildings(b.resource,rows);delete app.city.manual[b.city];delete app.city.photoGroups[b.city];}else{app.city.manual[b.city]=count;app.city.photoGroups[b.city]=rows.map(r=>({lv:r.lv,count:r.count}));}}
 renderAll();saveState();status('선택한 값 '+selected.length+'개를 적용했습니다.');el('resetStatus').textContent='사진 입력 완료 · 화면에 보인 건물만 반영했습니다. 공방의 상품 배정은 직접 확인하세요.';el('photoImportDialog').close();}
 function reset(){
  if(busy)return;

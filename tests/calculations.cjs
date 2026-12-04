@@ -332,3 +332,17 @@ test('quest selection survives saved state and only affects the chosen eligible 
  a.reset();
  assert.equal(a.productQuestBonus(scroll),0);
 });
+
+test('mixed home levels contribute their own rate and survive the city save format', () => {
+ const a=load();a.reset();
+ a.state.settings.baseH=2;
+ const id='Home_Small',groups=[{lv:4,count:2},{lv:2,count:3}];
+ const saved={homes:{[id]:{lv:4,count:5,happiness:0}},photoGroups:{[id]:groups}};
+ a.state.city=a.normalizeCity(JSON.parse(JSON.stringify(saved)));
+ const home=a.CITY_VARIANTS.Egypt.buildings.find(b=>b.id===id);
+ const hall=a.CITY_VARIANTS.Egypt.buildings.find(b=>b.id==='City_CityHall');
+ assert.deepEqual(a.cityGroups(home).map(g=>[g.lv,g.n]),[[4,2],[2,3]]);
+ near(a.cityStats().rate,hall.levels[1].rate+home.levels[4].rate*2+home.levels[2].rate*3);
+ assert.equal(a.cityStats().area,55);
+ assert.equal(a.cityStats().workers,10);
+});

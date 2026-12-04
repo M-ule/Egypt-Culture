@@ -1,6 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const {createCanvas}=require('@napi-rs/canvas');
-function harness(app){const nodes=new Map(),get=id=>{if(!nodes.has(id))nodes.set(id,{files:[],disabled:false,innerHTML:'',textContent:'',classList:{toggle(){}},setAttribute(k,v){this[k]=v;},querySelector:get,querySelectorAll(){return [];}});return nodes.get(id);};const env={app,window:{},document:{getElementById:get,querySelector:get,createElement:()=>createCanvas(1,1)},resourceOrder:[],productOrder:[],safeText:s=>s,parseAmountInput:s=>/^\d+(\.\d+)?$/.test(s)?Number(s):null};vm.createContext(env);const source=fs.readFileSync(require('node:path').join(__dirname,'../photo-import.js'),'utf8').replace(/\}\)\(\);\s*$/, 'window.testAPI={refineNumbers,render,reviewGroups,matchBuilding,dedupePhotoPages,mergeStockPages,applyResourceBuildings,getRows:()=>findings,setRows:r=>findings=r};})();');vm.runInContext(source,env);return {api:env.window.testAPI,get,env};}
+function harness(app){const nodes=new Map(),get=id=>{if(!nodes.has(id))nodes.set(id,{files:[],disabled:false,innerHTML:'',textContent:'',classList:{toggle(){}},setAttribute(k,v){this[k]=v;},querySelector:get,querySelectorAll(){return [];}});return nodes.get(id);};const env={app,window:{},document:{getElementById:get,querySelector:get,createElement:()=>createCanvas(1,1)},resourceOrder:[],productOrder:[],safeText:s=>s,parseAmountInput:s=>/^\d+(\.\d+)?$/.test(s)?Number(s):null};vm.createContext(env);const source=fs.readFileSync(require('node:path').join(__dirname,'../photo-import.js'),'utf8').replace(/\}\)\(\);\s*$/, 'window.testAPI={refineNumbers,render,reviewGroups,matchBuilding,dedupePhotoPages,mergeStockPages,applyResourceBuildings,applyPhotoHome,getRows:()=>findings,setRows:r=>findings=r};})();');vm.runInContext(source,env);return {api:env.window.testAPI,get,env};}
 test('numeric crop OCR disagreement retains candidates and review warning',async()=>{const {api}=harness(),canvas=createCanvas(100,40),params=[],texts=['300','30'],rows=[{kind:'stock',value:null,needsReview:true,box:{x:1,y:1,w:60,h:25},numberKind:'dark'}];await api.refineNumbers({setParameters:async p=>params.push(p),recognize:async()=>({data:{text:texts.shift()}})},canvas,rows,'stocks');assert.equal(rows[0].value,null);assert.deepEqual([...rows[0].candidates],[300,30]);assert.equal(rows[0].needsReview,true);assert.equal(params.at(-1).tessedit_char_whitelist,'');});
 test('two crop readings recover missing values including zero',async()=>{for(const value of [0,40932]){const {api}=harness(),rows=[{kind:'stock',value:null,needsReview:true,box:{x:1,y:1,w:60,h:25},numberKind:'dark'}];await api.refineNumbers({setParameters:async()=>{},recognize:async()=>({data:{text:String(value)}})},createCanvas(100,40),rows,'stocks');assert.equal(rows[0].value,value);assert.equal(rows[0].needsReview,false);}});
 test('one checkbox reviews both building fields and only certain readings are selected',()=>{
@@ -91,4 +91,17 @@ test('resource photo updates building counts while preserving the manual rate an
  api.applyResourceBuildings(name,[{lv:5,count:3}]);
  assert.equal(app.resourceDetails[name].enabled,true);
  assert.equal(app.resources[name].bldgs,3);
+});
+
+test('home photo retains separate levels, combines matching levels and preserves happiness',()=>{
+ const id='Home_Small',home={lv:1,count:2,happiness:71};
+ const app={city:{homes:{[id]:home},photoGroups:{}}};
+ const {api}=harness(app);
+ api.applyPhotoHome(id,[{lv:4,count:2},{lv:3,count:4},{lv:4,count:1}]);
+ assert.deepEqual(home,{lv:4,count:7,happiness:71});
+ assert.deepEqual(JSON.parse(JSON.stringify(app.city.photoGroups[id])),[{lv:4,count:3},{lv:3,count:4}]);
+ api.applyPhotoHome(id,[{lv:5,count:2}]);
+ assert.equal(home.lv,5);
+ assert.equal(app.city.photoGroups[id],undefined);
+ assert.equal(api.matchBuilding('호화 금광').id,'premiumGold');
 });

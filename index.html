@@ -855,6 +855,98 @@ button.detail-badge:hover{background:#eee2b3}
 .quest-rewards label small{font-size:13px;color:var(--blue)}
 .quest-reward-badge{display:block;margin-top:3px;font-size:12px;font-weight:700;color:inherit}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+#goalRawNeeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+#goalRawNeeds>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+#goalRawNeeds strong{color:var(--primary);font-variant-numeric:tabular-nums}
+#wonderContext{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+#wonderContext>span{font-size:13px;color:var(--muted)}
+@media(max-width:720px){
+ #goalRawNeeds{grid-template-columns:minmax(0,1fr);font-size:14px}
+ #panel-wonder:not(.expanded) :is(#sleepTable,#powerTable) tbody tr{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:8px}
+ #panel-wonder:not(.expanded) :is(#sleepTable,#powerTable) tbody td{min-height:46px;padding-block:7px}
+ #panel-wonder:not(.expanded) #sleepTable tbody tr{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr)}
+ #panel-wonder:not(.expanded) #sleepTable tbody td:first-child{grid-column:1}
+ #panel-wonder:not(.expanded) #sleepTable tbody td:nth-child(2){grid-column:2}
+ #panel-wonder:not(.expanded) #sleepTable tbody td:last-child{grid-column:3}
+ #panel-wonder:not(.expanded) #powerTable tbody td:first-child{grid-column:1}
+ #panel-wonder:not(.expanded) #powerTable tbody td:nth-child(2){grid-column:2}
+ #panel-prod #productionSections .prodtable tbody td:first-child{min-height:42px}
+ #panel-prod #productionSections .prodtable tbody td.num.calc{min-height:60px}
+ #panel-prod #productionSections .prodtable .input-cell :is(input,select){font-size:16px}
+ #productionSections :is(#resourceDetailOpen,#productDetailOpen),#wonderView,#cityView{min-height:44px}
+}
+
+#cityTerritory{scroll-margin-top:76px}
+.city-metric-support{display:block;margin-top:6px;color:var(--muted);font-size:13px;font-weight:400;line-height:1.6}
+.city-metric-support a,.budget-breakdown a{color:var(--primary);text-underline-offset:3px}
+#territoryUsage label{display:grid;gap:4px;margin-top:12px;font-size:14px}
+#territoryUsage progress{width:100%;height:12px;accent-color:var(--primary)}
+#territoryUsage progress.over-capacity{accent-color:var(--red)}
+.currency-time-context{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;margin-bottom:12px}
+.budget-breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+.budget-breakdown>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 8px;padding:6px 10px;border-bottom:1px solid var(--line)}
+#cityBudgetSummary{grid-template-columns:repeat(2,minmax(0,1fr))}
+#cityBudgetSummary>.metric:last-child{grid-column:1/-1}
+.building-dimensions{display:block;font-size:12px;font-weight:400}
+.home-level-counts{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px}
+.home-level-counts label{display:flex;align-items:center;gap:4px}
+.home-level-counts .number-step{width:84px!important}
+#construction .construction-empty td{background:var(--panel);color:var(--muted);text-align:center;font-weight:400}
+@media(max-width:720px){
+ .budget-breakdown{grid-template-columns:minmax(0,1fr)}
+ #panel-city #cityBuildings tbody tr,#panel-city #construction tbody tr{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #panel-city #cityBuildings tbody td:first-child,#panel-city #cityBuildings tbody td:nth-child(2){grid-column:span 3;min-height:70px}
+ #panel-city #cityBuildings tbody td:nth-child(n+3){grid-column:span 3;min-height:64px}
+ #panel-city #construction tbody td{min-height:58px;padding:6px 8px;gap:4px}
+ #panel-city #construction tbody td:first-child{grid-column:1/-1;background:var(--input);color:var(--text)}
+ #panel-city #construction tbody td:is(:nth-child(2),:nth-child(3),:nth-child(4),:last-child){grid-column:span 2}
+ #panel-city #construction tbody td:nth-child(5){grid-column:span 4}
+ #panel-city #construction tbody td:last-child button{min-width:0}
+}
+
+.detail-close{width:44px;height:44px;flex:none}
+.detail-tabs .detail-tab{min-height:44px}
+.detail-head .info-tip{vertical-align:middle}
+@media(max-width:720px){
+ .detail-modal{align-items:center;padding:8px}
+ .detail-sheet{width:min(560px,100%);max-height:calc(100dvh - 16px);border-radius:12px;padding:14px 12px}
+ #researchDialog .bar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ #researchDialog .bar button,#photoImportClose{min-height:44px}
+ #photoImportDialog .bar>button{min-height:44px;flex:1}
+ #photoApply{width:100%;min-height:48px!important}
+ #photoStatus{flex-basis:100%}
+}
+
+#prodSettings .metric-support{display:block;margin-top:5px;color:var(--muted);font-size:13px;line-height:1.5;font-weight:400}
+#wonderSettings .area-settings{gap:8px 10px}
+#wonderSettings .area-settings>label{font-size:14px;white-space:nowrap}
+#wonderSettings .area-settings>.number-step{width:84px}
+#wonderSettings .number-arrows{width:28px;flex-basis:28px}
+#productionSections .sectionbar{flex-wrap:nowrap}
+#productionSections .production-section-title{min-width:0}
+#productionSections .sectionbar>button{flex:none}
+@media(max-width:720px){
+ #prodSettings .production-settings-head{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #prodSettings .production-settings-head h2{grid-column:1/-1;grid-row:1}
+ #prodSettings .production-storage-actions{display:contents}
+ #prodSettings #photoImportBtn{grid-column:1;grid-row:2}
+ #prodSettings #saveDefaultBtn{grid-column:2;grid-row:2}
+ #prodSettings #loadDefaultBtn{grid-column:1;grid-row:3}
+ #prodSettings #resetBtn{grid-column:2;grid-row:3}
+ #prodSettings #prodView{grid-column:1/-1;grid-row:4}
+ #prodSettings .production-settings-head :is(#photoImportBtn,#saveDefaultBtn,#loadDefaultBtn,#resetBtn,#prodView){width:100%;min-height:44px;font-size:13px;margin:0}
+ #prodSettings .production-settings-fields :is(#wonderName,.number-step){width:42%;flex:0 0 42%}
+ #wonderSettings .area-settings{grid-template-columns:max-content minmax(0,1fr) max-content minmax(0,1fr);gap:9px 8px}
+ #wonderSettings .area-settings>.number-step{width:min(100%,81px);height:46px;min-height:46px}
+ #wonderSettings .area-settings .number-step input{height:100%;min-height:0}
+ #wonderContext{grid-column:1/-1}
+ #panel-wonder:not(.expanded) #goalTable tbody td:nth-child(2),#panel-wonder:not(.expanded) #goalTable tbody td:last-child{min-height:84px}
+ #productionSections .detail-open-full{display:none}
+ #productionSections :is(#resourceDetailOpen,#productDetailOpen){min-width:84px;padding-inline:8px}
+ #productionSections .production-section-title{gap:4px}
+ #goalQuestRewards label{padding:6px 8px}
+}
 </style></head><body><main><h1>이집트 문명 시뮬레이터</h1><div class="legend muted"><span class="chip"></span>노란 칸에 입력</div><nav class="tabs" aria-label="계산기 탭"><button class="tab active" data-tab="prod">생산 계산기</button><button class="tab" data-tab="wonder">불가사의 목표</button><button class="tab" data-tab="city">도시 관리</button></nav><section id="panel-prod" class="panel active"><nav class="mobile-section-nav" aria-label="생산 계산기 섹션 바로가기"><a href="#stage0">기초 자원</a><a href="#stage2">상품</a></nav><div class="card" id="prodSettings">
 <div class="sectionbar production-settings-head"><h2>생산 설정 <button type="button" class="info-tip" data-tip="건물 구성과 운영 시간으로 생산량을 계산합니다. 건물 수는 소수점 입력이 가능합니다. 원료·일꾼 부족은 자동 반영되지 않으므로 잔여량과 도시 관리에서 확인하세요." data-help-extra="bonusBox" aria-label="생산 설정 설명">i</button></h2>
 <div class="production-settings-actions">
@@ -863,7 +955,7 @@ button.detail-badge:hover{background:#eee2b3}
 <button id="saveDefaultBtn" type="button">생산 입력값 저장</button><button id="loadDefaultBtn" type="button">저장값 불러오기</button>
 </div>
 <button id="resetBtn" type="button" class="danger">초기화</button>
-<button id="prodView" type="button">상세 보기</button>
+<button id="prodView" aria-controls="tResource tProduct" type="button">상세 보기</button>
 </div></div>
 <div class="bar production-settings-fields">
 <label><span class="production-field-label">불가사의</span><select id="wonderName"><option>아부심벨</option><option>쿠푸왕의 피라미드</option><option>대스핑크스</option><option>호루스의 신전</option></select></label>
@@ -872,15 +964,21 @@ button.detail-badge:hover{background:#eee2b3}
 </div>
 <div id="bonusSummary" class="summary"></div><div id="bonusBox" class="note" hidden></div>
 <span id="resetStatus" role="status"></span>
-</div><div id="productionSections"><div class="card" id="stage0"><div class="sectionbar"><div class="production-section-title"><h2>기초 자원 <button type="button" class="info-tip" data-tip="게임에 표시된 보너스 포함 시간당 생산량을 입력하세요. 건물별로 계산하려면 상세 설정을 적용하세요." aria-label="기초 자원 설명">i</button></h2><span id="resourceDetailSummary" class="muted"></span></div><button id="resourceDetailOpen">기초 자원 상세 설정</button></div><div class="wrap"><table class="prodtable" id="tResource"><thead><tr>
+</div><div id="productionSections"><div class="card" id="stage0"><div class="sectionbar"><div class="production-section-title"><h2>기초 자원 <button type="button" class="info-tip" data-tip="게임에 표시된 보너스 포함 시간당 생산량을 입력하세요. 건물별로 계산하려면 상세 설정을 적용하세요." aria-label="기초 자원 설명">i</button></h2><span id="resourceDetailSummary" class="muted"></span></div><button id="resourceDetailOpen" type="button" aria-label="기초 자원 상세 설정"><span class="detail-open-full">기초 자원 </span>상세 설정</button></div><div class="wrap"><table class="prodtable" id="tResource"><thead><tr>
     <th>자원</th><th>시간당 생산량</th><th>운영 시간(h)</th><th>현재 보유량</th><th>잔여/부족</th><th>예상 생산량</th><th>필요량</th><th>소요 시간</th>
-  </tr></thead><tbody></tbody></table></div></div><div class="card" id="stage2"><div class="sectionbar"><div class="production-section-title"><h2>상품 <button type="button" class="info-tip" data-tip="완료한 생산 주기를 기준으로 생산량과 데벤·원료 사용량을 계산합니다." aria-label="상품 설명">i</button></h2><span id="productDetailSummary" class="muted"></span></div><button id="productDetailOpen">상품 상세 설정</button></div><div id="productQuestRewards" class="quest-rewards" hidden>
+  </tr></thead><tbody></tbody></table></div></div><div class="card" id="stage2"><div class="sectionbar"><div class="production-section-title"><h2>상품 <button type="button" class="info-tip" data-tip="완료한 생산 주기를 기준으로 생산량과 데벤·원료 사용량을 계산합니다." aria-label="상품 설명">i</button></h2><span id="productDetailSummary" class="muted"></span></div><button id="productDetailOpen" type="button" aria-label="상품 상세 설정"><span class="detail-open-full">상품 </span>상세 설정</button></div><div id="productQuestRewards" class="quest-rewards" hidden>
  <label for="nileQuestReward"><input type="checkbox" id="nileQuestReward" aria-describedby="nileQuestHelp"><span><strong>나일강 건너기 보상</strong><small id="nileQuestAmounts"></small></span></label>
  <button type="button" class="info-tip" data-tip="나일강 다리 3단계 완료의 최종 상품 보상입니다. 아직 받지 않은 보상을 목표에 반영할 때 선택하세요. 이미 받았다면 현재 보유량에만 입력하세요." aria-label="상품 퀘스트 보상 설명">i</button>
  <span class="sr-only" id="nileQuestHelp">아직 받지 않은 보상만 선택하세요.</span>
 </div><div class="wrap"><table class="prodtable" id="tProduct"><thead><tr>
     <th>상품</th><th>레벨</th><th>생산 방식</th><th>건물 수</th><th>행복도(%)</th><th>운영 시간(h)</th><th>현재 보유량</th><th>예상 생산량</th><th>데벤 사용량</th><th>파피루스 사용량</th><th>금 사용량</th>
-  </tr></thead><tbody></tbody></table></div></div></div></section><section id="panel-wonder" class="panel"><nav class="mobile-section-nav" aria-label="불가사의 목표 섹션 바로가기"><a href="#goalCard">목표 현황</a><a href="#sleepCard">수면</a><a href="#powerCard">생산력</a><a href="#conversionCard">환산표</a></nav><div class="card" id="wonderSettings"><div class="sectionbar"><h2>불가사의 목표 <button type="button" class="info-tip" data-tip="현재 레벨 다음부터 목표 레벨까지 필요한 상품량을 계산합니다." aria-label="불가사의 목표 설명">i</button></h2><button id="wonderView" type="button">상세 보기</button></div><div class="bar area-settings"><label>현재 레벨<input id="curLv" type="number" min="0" max="50"></label><label>목표 레벨<input id="tgtLv" type="number" min="0" max="50"></label><span id="wonderContext" class="wonder-context"></span><span id="wonderBaseHDisplay" hidden></span></div><div id="goalSummary" class="summary"></div></div><div class="card" id="goalCard"><div class="sectionbar"><h2>목표 달성 현황 <button type="button" class="info-tip" data-tip="잔여/부족은 입력한 운영 시간 기준입니다. 소요 시간은 현재 생산 설정으로 목표량을 확보할 때까지 계산하며, 원료·일꾼이 충분하다고 가정합니다. 운영 시간과 관계없이 설정한 건물 구성을 사용합니다." aria-label="목표 달성 현황 설명">i</button></h2></div><div id="goalTable"><div class="wrap"><table class="result-table" id="tGoal"><thead><tr>
+  </tr></thead><tbody></tbody></table></div></div></div></section><section id="panel-wonder" class="panel"><nav class="mobile-section-nav" aria-label="불가사의 목표 섹션 바로가기"><a href="#goalCard">목표 현황</a><a href="#sleepCard">수면</a><a href="#powerCard">생산력</a><a href="#conversionCard">환산표</a></nav><div class="card" id="wonderSettings"><div class="sectionbar"><h2>불가사의 목표 <button type="button" class="info-tip" data-tip="현재 레벨 다음부터 목표 레벨까지 필요한 상품량을 계산합니다." aria-label="불가사의 목표 설명">i</button></h2><button id="wonderView" aria-controls="tGoal tSleep tPower" type="button">상세 보기</button></div><div class="bar area-settings"><label for="curLv">현재 레벨</label><input id="curLv" type="number" min="0" max="50"><label for="tgtLv">목표 레벨</label><input id="tgtLv" type="number" min="0" max="50"><span id="wonderContext" class="wonder-context"><span>불가사의</span><strong id="wonderContextName"></strong><span>보너스</span><strong id="wonderContextLevel"></strong></span><span id="wonderBaseHDisplay" hidden></span></div><div id="goalSummary" class="summary" role="status"></div></div><div class="card" id="goalCard"><div class="sectionbar"><h2>목표 달성 현황 <button type="button" class="info-tip" data-tip="잔여/부족은 입력한 운영 시간 기준입니다. 소요 시간은 현재 생산 설정으로 목표량을 확보할 때까지 계산하며, 원료·일꾼이 충분하다고 가정합니다. 운영 시간과 관계없이 설정한 건물 구성을 사용합니다." aria-label="목표 달성 현황 설명">i</button></h2></div>
+ <div id="goalQuestRewards" class="quest-rewards" hidden>
+  <label for="goalNileQuestReward"><input type="checkbox" id="goalNileQuestReward"><span><strong>나일강 건너기 보상</strong><small id="goalNileQuestAmounts"></small></span></label>
+  <button type="button" class="info-tip" data-tip="아직 받지 않은 보상만 선택하세요. 이미 받았다면 현재 보유량에만 입력하세요." aria-label="상품 퀘스트 보상 설명">i</button>
+ </div>
+ <div id="goalRawNeeds" class="goal-raw-needs" role="status"></div>
+ <div id="goalTable"><div class="wrap"><table class="result-table" id="tGoal"><thead><tr>
     <th>상품</th><th>잔여/부족</th><th>구간 필요량</th><th>현재 보유량</th><th>예상 생산량</th><th>예상 보유량</th><th>소요 시간</th>
   </tr></thead><tbody></tbody></table></div></div></div><div class="card" id="sleepCard"><div class="sectionbar"><h2>수면 대비 자원 확보 <button type="button" class="info-tip" data-tip="취침 전까지 예약 생산에 필요한 원료를 확보할 수 있는지 확인합니다. 현재 보유량과 취침 전 생산·소비를 반영하며, 수면 중 자원 생산량은 포함하지 않습니다." data-help-extra="sleepActual" aria-label="수면 대비 자원 확보 설명">i</button></h2></div><div class="bar area-settings"><label>수면까지 남은 시간(h)<input id="sleepPrepH" type="number" min="0" step="any" placeholder="기본"></label><label>예약 생산 주기<select id="sleepCycle"><option value="최장">레벨별 최장</option><option value="30분">30분</option><option value="1시간">1시간</option><option value="2시간">2시간</option></select>
     </label><label>예약 횟수<input id="sleepCount" type="number" min="0"></label></div><div id="sleepActual" class="note" hidden></div><div id="sleepTable"><div class="wrap"><table class="result-table" id="tSleep"><thead><tr>
@@ -890,7 +988,7 @@ button.detail-badge:hover{background:#eee2b3}
       <th>생산 항목</th><th>생산력 차이</th><th>현재 생산력</th><th>필요 생산력</th>
     </tr></thead><tbody></tbody></table></div></div></div><div class="card" id="conversionCard"><div class="sectionbar"><h2>생산력 환산표 <button type="button" class="info-tip" data-tip="생산력 100은 Lv6·행복도 100%인 건물 1채의 기준 생산력입니다. 상품은 30분 주기, 자원은 연속 생산을 기준으로 합니다." aria-label="생산력 환산표 설명">i</button></h2></div><button id="convertToggle" hidden>생산력 환산표 보기</button><div id="convertPanel"><div class="wrap"><table class="result-table" id="tConvert"><colgroup><col class="conversion-name"><col class="conversion-mode"><col span="6"></colgroup><thead><tr>
       <th>생산 항목</th><th>생산 방식</th><th>Lv1</th><th>Lv2</th><th>Lv3</th><th>Lv4</th><th>Lv5</th><th>Lv6</th>
-    </tr></thead><tbody></tbody></table></div></div></div></section><section id="panel-city" class="panel"><nav class="mobile-section-nav" aria-label="도시 관리 섹션 바로가기"><a href="#cityOverviewCard">도시 현황</a><a href="#cityCompositionCard">주택·건물</a><a href="#debenCard">데벤</a><a href="#constructionCard">건설</a><a href="#cityResearchCard">연구</a></nav><div class="card" id="cityOverviewCard"><div class="sectionbar"><h2>도시 현황 <button type="button" class="info-tip" data-tip="입력한 건물 구성의 일꾼과 영토 사용량을 비교합니다. 영토 1칸은 3×3이며, 실제 배치 모양은 고려하지 않습니다." aria-label="도시 현황 설명">i</button></h2><button id="cityReset" class="danger">초기화</button></div><div id="citySummary" class="summary city-summary"></div><details class="calculation-details"><summary>일꾼·관개 계산 내역</summary><div id="workerStatus" class="note"></div></details><div class="territory-section"><h3>영토 현황</h3><div class="bar"><label>보유 영토(칸)<input id="landPlots" type="number" min="0" placeholder="직접 입력"></label></div><p id="areaStatus" class="note"></p></div></div><div class="card" id="cityCompositionCard"><div class="sectionbar"><h2>주택·건물 구성 <button type="button" class="info-tip" data-tip="생산 건물 수는 생산 계산기와 연동됩니다. 압착소·금세공소는 상품별 배정 수를 합산하며, 직접 입력한 건물 수를 우선 적용합니다." aria-label="건물 구성 설명">i</button></h2><button id="cityView">상세 보기</button></div><div id="cityCompositionActions" hidden><button type="button" class="danger" id="resetCityBuildings">건물 수 기본값 복원</button><span id="cityBuildingStatus" class="note" role="status"></span></div><div id="cityBuildings" class="wrap"></div></div><div class="card" id="debenCard"><div class="sectionbar"><h2>데벤 현황·사용 계획 <button type="button" class="info-tip" data-tip="현재 보유량에 운영 시간 동안의 생산량을 더하고, 상품 생산·건설·목표 연구 비용을 차감합니다. 시간당 생산량을 비우면 시청·주택과 보너스를 반영해 자동 계산합니다." aria-label="데벤 현황·사용 계획 설명">i</button></h2></div><div class="bar area-settings"><label>현재 보유량<input id="debenStock" type="number" step="any"></label><label>시간당 생산량<input id="debenRate" type="number" min="0" step="any" placeholder="주택 기준 자동"></label><label>운영 시간(h)<input id="debenHours" type="number" min="0" step="any" placeholder="기본"></label></div><div id="cityBudgetSummary" class="summary city-summary"></div><details class="calculation-details"><summary>데벤 계산 내역</summary><p id="debenBreakdown" class="note"></p></details></div><div class="card" id="constructionCard"><div class="sectionbar"><h2>건물 건설 비용 <button type="button" class="info-tip" data-tip="현재 레벨부터 목표 레벨까지 건설·업그레이드 비용을 계산합니다. 현재 레벨 0은 새 건물이며, 계산한 건물은 도시 구성에 자동 추가되지 않습니다." aria-label="건물 건설 비용 설명">i</button></h2><button id="addConstruction">항목 추가</button></div><div id="construction" class="wrap"></div><p class="costbox">누적 비용 <b id="buildCost"></b></p></div><div class="card" id="cityResearchCard"><div class="sectionbar"><h2>연구 <button type="button" class="info-tip" data-tip="연구를 눌러 완료 상태나 목표를 지정하세요. 목표에 필요한 선행 연구는 자동 포함하며, 이미 완료한 연구의 비용은 제외합니다." aria-label="연구 설명">i</button></h2><p class="costbox research-budget">필요 데벤 <b id="researchCost"></b></p><button id="researchReset" class="danger">연구 초기화</button></div><p id="researchSummary" class="note" aria-live="polite"></p><details class="calculation-details"><summary>완료한 연구·목표 연구</summary><p id="researchSelections" class="note"></p></details><div class="bar area-settings research-search"><label>단계 필터<select id="researchStage"><option value="">전체 단계</option></select></label><label>연구 검색<input id="researchSearch" type="search" placeholder="연구 이름"></label></div><div class="research-filter" role="group" aria-label="연구 표시 필터"><button data-research-filter="all">전체</button><button data-research-filter="done">완료</button><button data-research-filter="needed">목표까지 필요</button></div><div class="research-wrap" role="region" aria-label="이집트 연구 트리" tabindex="0"><div id="researchTree" class="research-tree"></div></div><div id="researchMobile" class="research-mobile"></div></div></section><footer>제작자 Mule · 수정일 2026. 12. 4.</footer></main><div id="resourceDetailModal" class="detail-modal" hidden aria-hidden="true">
+    </tr></thead><tbody></tbody></table></div></div></div></section><section id="panel-city" class="panel"><nav class="mobile-section-nav" aria-label="도시 관리 섹션 바로가기"><a href="#cityOverviewCard">도시 현황</a><a href="#cityCompositionCard">주택·건물</a><a href="#debenCard">데벤</a><a href="#constructionCard">건설</a><a href="#cityResearchCard">연구</a></nav><div class="card" id="cityOverviewCard"><div class="sectionbar"><h2>도시 현황 <button type="button" class="info-tip" data-tip="입력한 건물 구성의 일꾼과 영토 사용량을 비교합니다. 영토 1칸은 3×3이며, 실제 배치 모양은 고려하지 않습니다." aria-label="도시 현황 설명">i</button></h2><button id="cityReset" class="danger">초기화</button></div><div id="citySummary" class="summary city-summary"></div><details class="calculation-details"><summary>일꾼·관개 계산 내역</summary><div id="workerStatus" class="note"></div></details><div class="territory-section" id="cityTerritory"><h3>영토 현황</h3><div class="bar"><label>보유 영토(칸)<input id="landPlots" type="number" min="0" placeholder="직접 입력"></label></div><div id="territoryUsage"></div><p id="areaStatus" class="note"></p></div></div><div class="card" id="cityCompositionCard"><div class="sectionbar"><h2>주택·건물 구성 <button type="button" class="info-tip" data-tip="생산 건물 수는 생산 계산기와 연동됩니다. 압착소·금세공소는 상품별 배정 수를 합산하며, 직접 입력한 건물 수를 우선 적용합니다." aria-label="건물 구성 설명">i</button></h2><button id="cityView" aria-controls="cityBuildings">상세 보기</button></div><div id="cityCompositionActions" hidden><button type="button" class="danger" id="resetCityBuildings">건물 수 기본값 복원</button><span id="cityBuildingStatus" class="note" role="status"></span></div><div id="cityBuildings" class="wrap"></div></div><div class="card" id="debenCard"><div class="sectionbar"><h2>데벤 현황·사용 계획 <button type="button" class="info-tip" data-tip="현재 보유량에 운영 시간 동안의 생산량을 더하고, 상품 생산·건설·목표 연구 비용을 차감합니다. 시간당 생산량을 비우면 시청·주택과 보너스를 반영해 자동 계산합니다." aria-label="데벤 현황·사용 계획 설명">i</button></h2></div><div class="bar area-settings"><label>현재 보유량<input id="debenStock" type="number" step="any"></label><label>시간당 생산량<input id="debenRate" type="number" min="0" step="any" placeholder="주택 기준 자동"></label><label>운영 시간(h)<input id="debenHours" type="number" min="0" step="any" placeholder="기본"></label></div><div class="currency-time-context"><p id="debenTimeBasis" class="note"></p><button type="button" id="debenUseBaseHours" hidden>기본 시간 사용</button></div><div id="cityBudgetSummary" class="summary city-summary" role="status"></div><div id="debenBreakdown" class="budget-breakdown"></div><p id="cityPremiumCost" class="note" hidden></p></div><div class="card" id="constructionCard"><div class="sectionbar"><h2>건물 건설 비용 <button type="button" class="info-tip" data-tip="현재 레벨부터 목표 레벨까지 건설·업그레이드 비용을 계산합니다. 현재 레벨 0은 새 건물이며, 계산한 건물은 도시 구성에 자동 추가되지 않습니다." aria-label="건물 건설 비용 설명">i</button></h2><button id="addConstruction">항목 추가</button></div><div id="construction" class="wrap"></div><p class="costbox">누적 비용 <b id="buildCost"></b></p></div><div class="card" id="cityResearchCard"><div class="sectionbar"><h2>연구 <button type="button" class="info-tip" data-tip="연구를 눌러 완료 상태나 목표를 지정하세요. 목표에 필요한 선행 연구는 자동 포함하며, 이미 완료한 연구의 비용은 제외합니다." aria-label="연구 설명">i</button></h2><p class="costbox research-budget">필요 데벤 <b id="researchCost"></b></p><button id="researchReset" class="danger">연구 초기화</button></div><p id="researchSummary" class="note" aria-live="polite"></p><details class="calculation-details"><summary>완료한 연구·목표 연구</summary><p id="researchSelections" class="note"></p></details><div class="bar area-settings research-search"><label>단계 필터<select id="researchStage"><option value="">전체 단계</option></select></label><label>연구 검색<input id="researchSearch" type="search" placeholder="연구 이름"></label></div><div class="research-filter" role="group" aria-label="연구 표시 필터"><button data-research-filter="all">전체</button><button data-research-filter="done">완료</button><button data-research-filter="needed">목표까지 필요</button></div><div class="research-wrap" role="region" aria-label="이집트 연구 트리" tabindex="0"><div id="researchTree" class="research-tree"></div></div><div id="researchMobile" class="research-mobile"></div></div></section><footer>제작자 Mule · 수정일 2026. 12. 4.</footer></main><div id="resourceDetailModal" class="detail-modal" hidden aria-hidden="true">
     <div class="detail-backdrop" data-resource-detail-close></div>
     <section class="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="resourceDetailTitle">
       <div class="detail-head"><div><h3 id="resourceDetailTitle">자원 상세 설정 <button type="button" class="info-tip" data-tip="상세 설정을 켜면 이 자원은 건물 구성으로 계산합니다. 레벨·행복도·운영 시간이 다른 건물은 나누어 입력하세요. 행복도는 이집트의 관개 효과입니다. 0~100%로 입력하세요." aria-label="자원 상세 설정 설명">i</button></h3></div><button type="button" class="detail-close" data-resource-detail-close aria-label="닫기">×</button></div>
@@ -1112,9 +1210,17 @@ function productQuestBadge(name){
 }
 function renderProductQuest(){
   const wonder=app.settings.wonder;
-  document.getElementById('productQuestRewards').hidden=!nileQuestWonders.includes(wonder);
-  document.getElementById('nileQuestReward').checked=app.settings.nileQuestRewards[wonder]===true;
-  document.getElementById('nileQuestAmounts').textContent=Object.entries(NILE_QUEST_ITEMS).map(([name,amount])=>name+' +'+fmtQty(amount)).join(' · ');
+  const shown=nileQuestWonders.includes(wonder);
+  const checked=shown&&app.settings.nileQuestRewards[wonder]===true;
+  const amounts=Object.entries(NILE_QUEST_ITEMS).map(([name,amount])=>name+' +'+fmtQty(amount)).join(' · ');
+  for(const [group,control,label] of [
+    ['productQuestRewards','nileQuestReward','nileQuestAmounts'],
+    ['goalQuestRewards','goalNileQuestReward','goalNileQuestAmounts'],
+  ]){
+    document.getElementById(group).hidden=!shown;
+    document.getElementById(control).checked=checked;
+    document.getElementById(label).textContent=amounts;
+  }
 }
 function wonderNeed(product){if(app.wonder.tgt<=app.wonder.cur)return 0;let sum=0;for(let lv=app.wonder.cur+1;lv<=app.wonder.tgt;lv++)sum+=num(WONDER[String(lv)]?.[product],0);return sum}
 function wonderTime(product){
@@ -1151,7 +1257,10 @@ function renderBonus(){
     '<div class="bonus-item"><span>추가 일꾼 수</span><b>'+fmtQty(num(w.workers,0))+'명</b></div>'+
     '<div class="bonus-item"><span>다음 일꾼 증가</span><b>'+(w.next===null||w.next===undefined?'최대 레벨':w.next+'레벨')+'</b>'+horusPapyrusNote+'</div>';
 }
-function renderWonderContext(){const el=document.getElementById('wonderContext');if(el)el.textContent='불가사의: '+app.settings.wonder+' · 보너스 Lv.'+app.settings.wLv}
+function renderWonderContext(){
+ document.getElementById('wonderContextName').textContent=app.settings.wonder;
+ document.getElementById('wonderContextLevel').textContent='Lv.'+app.settings.wLv;
+}
 function resourceRow(name){
   const s=app.resources[name],q=resourceQuantityView(name),prod=q.production,cons=q.need,remain=q.remain,time=resourceRequiredHours(name,cons),detail=resourceDetailEnabled(name);
   const rateCell=detail
@@ -1221,16 +1330,17 @@ function commitRow(el,group,name){
   else if(k==='hourlyRate'){if(el.validity.badInput)return;s.hourlyRate=normalizeResourceHourlyRate(v)}
   else if(k==='stock')s.stock=availableQuantity(num(v,0));
   else if(k==='hours'){const h=num(v,0);s.hours=v===''||h<0?'':h}
-  if(k==='stock'||k==='hourlyRate'){
-    if(k==='stock'){
-      el.dataset.exact=String(s.stock);
-      el.title='정확한 수량: '+exactAmountText(s.stock);
-    }else el.value=s.hourlyRate;
-    renderProductionInputResults();
-    saveState();
-    return;
+  if(k==='stock'){
+    el.dataset.exact=String(s.stock);
+    el.title='정확한 수량: '+exactAmountText(s.stock);
+  }else el.value=s[k];
+  if(group==='products'&&k==='lv'){
+    el.closest('tr').querySelector('[data-k="mode"]').innerHTML=modeOptionsForLevel(name,s.lv,s.mode);
   }
-  renderAll();if(group==='products'&&!document.getElementById('productDetailModal')?.hasAttribute('hidden'))renderDetailModal();if(group==='resources'&&!document.getElementById('resourceDetailModal')?.hasAttribute('hidden'))renderResourceDetailModal();saveState()
+  renderProductionInputResults();
+  renderConversion();
+  if(group==='products'&&k!=='stock')renderCityFollowup();
+  saveState();
 }
 
 function wonderRow(product){
@@ -1296,7 +1406,7 @@ function sleepResourcePower(name){
 }
 function sleepRow(name){
   const a=sleepResourcePower(name),q=sleepQuantityView(name),shownDiff=a.diff===null?null:Math.round(a.diff*10)/10,cls=shownDiff===null?'':(shownDiff<0?'remain-bad':'remain-ok');
-  return '<tr><td class="name">'+name+'</td><td class="num calc '+cls+'">'+(a.diff===null?'준비 시간 확인':fmtSignedPower(a.diff))+'</td><td class="num calc">'+fmtPower(a.current)+'</td><td class="num calc">'+(a.needed===null?'—':fmtPower(a.needed))+'</td><td class="num calc">'+fmtQty(q.need)+'</td><td class="num calc">'+fmtQty(q.projected)+'</td><td class="num calc">'+fmtQty(q.remain)+'</td></tr>'
+  return '<tr><td class="name">'+name+'</td><td class="num calc '+cls+'">'+(a.diff===null?'운영 시간 확인':fmtSignedPower(a.diff))+'</td><td class="num calc">'+fmtPower(a.current)+'</td><td class="num calc">'+(a.needed===null?'—':fmtPower(a.needed))+'</td><td class="num calc">'+fmtQty(q.need)+'</td><td class="num calc">'+fmtQty(q.projected)+'</td><td class="num calc '+remainClass(q.remain)+'">'+fmtQty(q.remain)+'</td></tr>'
 }
 function renderSleepReserve(){document.querySelector('#tSleep tbody').innerHTML=resourceOrder.map(sleepRow).join('')}
 
@@ -1445,23 +1555,23 @@ function renderConversion(){
   document.querySelector('#tConvert tbody').innerHTML=[...resourceRows,...productRows].join('')
 }
 
-function renderResourceDetailLauncher(){const active=resourceOrder.filter(resourceDetailEnabled);document.getElementById('resourceDetailSummary').textContent=active.length?'상세 설정 적용: '+active.join(' · '):'상세 설정 미사용'}
+function renderResourceDetailLauncher(){const active=resourceOrder.filter(resourceDetailEnabled);document.getElementById('resourceDetailSummary').textContent=active.length?'상세 설정 적용: '+active.join(' · '):'기본 설정 사용'}
 function resourceDetailRowHtml(name,row,index){return '<div class="detail-row" data-resource-detail-index="'+index+'"><div class="detail-field"><label>레벨</label><div class="step-wrap"><input type="number" class="step-one" data-resource-detail-k="lv" value="'+row.lv+'" min="1" max="6" step="1"><div class="step-controls"><button type="button" class="step-btn" data-delta="1">▲</button><button type="button" class="step-btn" data-delta="-1">▼</button></div></div></div><div class="detail-field"><label>건물 수</label>'+detailCountStepper('data-resource-detail-k',row.count)+'</div><div class="detail-field"><label>행복도(%)</label>'+happinessInput('irrigation',row.irrigation,'data-resource-detail-k')+'</div><div class="detail-field"><label>운영 시간(h)</label>'+detailHoursStepper('data-resource-detail-k',row.hours)+'</div><button type="button" class="detail-remove" data-resource-detail-remove="'+index+'" aria-label="구성 삭제">−</button></div>'}
 function renderResourceDetailResult(name){const el=document.getElementById('resourceDetailResult');if(!resourceDetailEnabled(name)){el.innerHTML='<b>시간당 생산량으로 계산 중</b> · 건물 구성으로 전환하려면 상세 설정을 켜세요.';return}el.innerHTML='<b>현재 계산:</b> 건물 '+fmtBldg(resourceActualBuildings(name))+'개 · 예상 생산량 '+fmtAvailableQty(resourceOutput(name))}
 function renderResourceDetailModal(){
-  const d=app.resourceDetails[detailResource];document.getElementById('resourceDetailTabs').innerHTML=resourceOrder.map(name=>'<button type="button" class="detail-tab'+(name===detailResource?' active':'')+'" data-resource-detail-name="'+name+'">'+name+(resourceDetailEnabled(name)?'<span class="dot"></span>':'')+'</button>').join('');
+  const d=app.resourceDetails[detailResource];document.getElementById('resourceDetailTabs').innerHTML=resourceOrder.map(name=>'<button type="button" class="detail-tab'+(name===detailResource?' active':'')+'" aria-pressed="'+String(name===detailResource)+'" data-resource-detail-name="'+name+'">'+name+(resourceDetailEnabled(name)?'<span class="dot"></span>':'')+'</button>').join('');
   document.getElementById('resourceDetailEnabled').checked=!!d.enabled;const rows=document.getElementById('resourceDetailRows');rows.classList.toggle('detail-disabled',!d.enabled);rows.innerHTML=d.rows.length?d.rows.map((r,i)=>resourceDetailRowHtml(detailResource,r,i)).join(''):'<div class="detail-help">등록된 건물 구성이 없습니다. 상세 설정을 켜거나 “건물 구성 추가”를 눌러 입력하세요.</div>';document.getElementById('resourceDetailAdd').disabled=!d.enabled||d.rows.length>=20;renderResourceDetailResult(detailResource);syncDetailControls('resources',detailResource);postSize()
 }
 function openResourceDetailModal(name){if(name&&resourceOrder.includes(name))detailResource=name;const modal=document.getElementById('resourceDetailModal');modal.removeAttribute('hidden');modal.setAttribute('aria-hidden','false');document.body.classList.add('detail-modal-open');renderResourceDetailModal();modal.querySelector('.detail-tab.active')?.focus()}
 function closeResourceDetailModal(){const modal=document.getElementById('resourceDetailModal');modal.setAttribute('hidden','');modal.setAttribute('aria-hidden','true');document.body.classList.remove('detail-modal-open');document.getElementById('resourceDetailOpen')?.focus();postSize()}
 
-function renderDetailLauncher(){const active=productOrder.filter(detailEnabled);document.getElementById('productDetailSummary').textContent=active.length?'상세 설정 적용: '+active.map(displayName).join(' · '):'상세 설정 미사용'}
+function renderDetailLauncher(){const active=productOrder.filter(detailEnabled);document.getElementById('productDetailSummary').textContent=active.length?'상세 설정 적용: '+active.map(displayName).join(' · '):'기본 설정 사용'}
 function detailLevelStepper(name,value){const levels=productLevels(name),minLv=levels.length?levels[0]:1,maxLv=levels.length?levels[levels.length-1]:6,safe=closestProductLevel(name,value);return '<div class="step-wrap"><input type="number" class="step-one" data-detail-k="lv" value="'+safe+'" min="'+minLv+'" max="'+maxLv+'" step="1"><div class="step-controls"><button type="button" class="step-btn" data-delta="1">▲</button><button type="button" class="step-btn" data-delta="-1">▼</button></div></div>'}
 function detailModeSelect(name,row){return '<select data-detail-k="mode">'+modeOptionsForLevel(name,row.lv,row.mode)+'</select>'}
 function detailRowHtml(name,row,index){return '<div class="detail-row" data-detail-index="'+index+'"><div class="detail-field"><label>레벨</label>'+detailLevelStepper(name,row.lv)+'</div><div class="detail-field"><label>생산 방식</label>'+detailModeSelect(name,row)+'</div><div class="detail-field"><label>건물 수</label>'+detailCountStepper('data-detail-k',row.count)+'</div><div class="detail-field"><label>행복도(%)</label>'+happinessInput('irrigation',row.irrigation,'data-detail-k')+'</div><div class="detail-field"><label>운영 시간(h)</label>'+detailHoursStepper('data-detail-k',row.hours)+'</div><button type="button" class="detail-remove" data-detail-remove="'+index+'" aria-label="구성 삭제">−</button></div>'}
 function renderDetailResult(name){const el=document.getElementById('productDetailResult');if(!detailEnabled(name)){el.innerHTML='<b>기본 설정으로 계산 중</b> · 아래 구성을 사용하려면 상세 설정을 켜세요.';return}el.innerHTML='<b>현재 계산:</b> 건물 '+fmtBldg(productActualBuildings(name))+'개 · 예상 생산량 '+fmtAvailableQty(productOutput(name))+' · 화폐 '+fmtRequiredQty(productUse(name,'currency'))+' · '+rawForProduct[name]+' '+fmtRequiredQty(productUse(name,rawForProduct[name]))}
 function renderDetailModal(){
-  const d=app.details[detailProduct];document.getElementById('productDetailTabs').innerHTML=productOrder.map(name=>'<button type="button" class="detail-tab'+(name===detailProduct?' active':'')+'" data-detail-product="'+name+'">'+displayName(name)+(detailEnabled(name)?'<span class="dot"></span>':'')+'</button>').join('');
+  const d=app.details[detailProduct];document.getElementById('productDetailTabs').innerHTML=productOrder.map(name=>'<button type="button" class="detail-tab'+(name===detailProduct?' active':'')+'" aria-pressed="'+String(name===detailProduct)+'" data-detail-product="'+name+'">'+displayName(name)+(detailEnabled(name)?'<span class="dot"></span>':'')+'</button>').join('');
   document.getElementById('productDetailEnabled').checked=!!d.enabled;const rows=document.getElementById('productDetailRows');rows.classList.toggle('detail-disabled',!d.enabled);rows.innerHTML=d.rows.length?d.rows.map((r,i)=>detailRowHtml(detailProduct,r,i)).join(''):'<div class="detail-help">등록된 건물 구성이 없습니다. 상세 설정을 켜거나 “건물 구성 추가”를 눌러 입력하세요.</div>';document.getElementById('productDetailAdd').disabled=!d.enabled||d.rows.length>=20;renderDetailResult(detailProduct);syncDetailControls('products',detailProduct);postSize()
 }
 function openDetailModal(name){if(name&&productOrder.includes(name))detailProduct=name;const modal=document.getElementById('productDetailModal');modal.removeAttribute('hidden');modal.setAttribute('aria-hidden','false');document.body.classList.add('detail-modal-open');renderDetailModal();modal.querySelector('.detail-tab.active')?.focus()}
@@ -1517,23 +1627,25 @@ document.getElementById('saveDefaultBtn').addEventListener('click',saveUserDefau
 document.getElementById('resetBtn').addEventListener('click',openResetChoiceModal)
 document.getElementById('resetChoiceModal').addEventListener('click',e=>{if(e.target.closest('[data-reset-close]')){closeResetChoiceModal();return}if(e.target.closest('#restoreFactoryBtn')){restoreFactoryDefault();closeResetChoiceModal()}})
 
-document.getElementById('nileQuestReward').addEventListener('change',e=>{
-  if(!nileQuestWonders.includes(app.settings.wonder))return;
-  app.settings.nileQuestRewards[app.settings.wonder]=e.target.checked;
-  renderAll();saveState();
-});
+for(const id of ['nileQuestReward','goalNileQuestReward']){
+  document.getElementById(id).addEventListener('change',e=>{
+    if(!nileQuestWonders.includes(app.settings.wonder))return;
+    app.settings.nileQuestRewards[app.settings.wonder]=e.target.checked;
+    renderAll();saveState();
+  });
+}
 document.getElementById('resourceDetailOpen').addEventListener('click',()=>openResourceDetailModal())
-document.getElementById('resourceDetailModal').addEventListener('click',e=>{if(e.target.closest('[data-resource-detail-close]')){closeResourceDetailModal();return}const tab=e.target.closest('[data-resource-detail-name]');if(tab){detailResource=tab.dataset.resourceDetailName;renderResourceDetailModal();return}const remove=e.target.closest('[data-resource-detail-remove]');if(remove){const idx=parseInt(remove.dataset.resourceDetailRemove);if(Number.isInteger(idx))app.resourceDetails[detailResource].rows.splice(idx,1);if(app.resourceDetails[detailResource].enabled&&!app.resourceDetails[detailResource].rows.length)app.resourceDetails[detailResource].enabled=false;normalizeResourceDetail(detailResource);renderAll();renderResourceDetailModal();saveState()}})
+document.getElementById('resourceDetailModal').addEventListener('click',e=>{if(e.target.closest('[data-resource-detail-close]')){closeResourceDetailModal();return}const tab=e.target.closest('[data-resource-detail-name]');if(tab){detailResource=tab.dataset.resourceDetailName;renderResourceDetailModal();e.currentTarget.querySelector('.detail-tab.active')?.focus();return}const remove=e.target.closest('[data-resource-detail-remove]');if(remove){const idx=parseInt(remove.dataset.resourceDetailRemove);if(Number.isInteger(idx))app.resourceDetails[detailResource].rows.splice(idx,1);if(app.resourceDetails[detailResource].enabled&&!app.resourceDetails[detailResource].rows.length)app.resourceDetails[detailResource].enabled=false;normalizeResourceDetail(detailResource);renderAll();renderResourceDetailModal();saveState()}})
 document.getElementById('resourceDetailEnabled').addEventListener('change',e=>{const d=app.resourceDetails[detailResource];d.enabled=!!e.target.checked;if(d.enabled)seedResourceDetailFromLegacy(detailResource);normalizeResourceDetail(detailResource);renderAll();renderResourceDetailModal();saveState()})
 document.getElementById('resourceDetailAdd').addEventListener('click',()=>{const d=app.resourceDetails[detailResource];if(!d.enabled||d.rows.length>=20)return;const s=app.resources[detailResource];d.rows.push({lv:s.lv,count:1,irrigation:normalizedHappiness(s.irrigation,100),hours:''});normalizeResourceDetail(detailResource);renderAll();renderResourceDetailModal();saveState()})
 document.getElementById('resourceDetailRows').addEventListener('change',e=>{const el=e.target.closest('[data-resource-detail-k]');if(!el)return;const rowEl=el.closest('[data-resource-detail-index]');if(!rowEl)return;const idx=parseInt(rowEl.dataset.resourceDetailIndex),row=app.resourceDetails[detailResource].rows[idx];if(!row)return;const k=el.dataset.resourceDetailK;if(k==='lv')row.lv=clamp(parseInt(el.value)||1,1,6);if(k==='count')row.count=Math.max(0,num(el.value,0));if(k==='irrigation')row.irrigation=normalizedHappiness(el.value,100);if(k==='hours')row.hours=normalizedDetailHours(el.value);normalizeResourceDetail(detailResource);renderAll();renderResourceDetailResult(detailResource);saveState()})
 document.getElementById('resourceDetailRows').addEventListener('input',e=>{const el=e.target.closest('[data-resource-detail-k="hours"]');if(!el)return;const rowEl=el.closest('[data-resource-detail-index]');if(!rowEl)return;const idx=parseInt(rowEl.dataset.resourceDetailIndex),row=app.resourceDetails[detailResource].rows[idx];if(!row)return;row.hours=normalizedDetailHours(el.value);normalizeResourceDetail(detailResource);renderAll();renderResourceDetailResult(detailResource);saveState()})
 
 document.getElementById('productDetailOpen').addEventListener('click',()=>openDetailModal())
-document.getElementById('productDetailModal').addEventListener('click',e=>{if(e.target.closest('[data-detail-close]')){closeDetailModal();return}const tab=e.target.closest('[data-detail-product]');if(tab){detailProduct=tab.dataset.detailProduct;renderDetailModal();return}const remove=e.target.closest('[data-detail-remove]');if(remove){const idx=parseInt(remove.dataset.detailRemove);if(Number.isInteger(idx))app.details[detailProduct].rows.splice(idx,1);if(app.details[detailProduct].enabled&&!app.details[detailProduct].rows.length)app.details[detailProduct].enabled=false;normalizeDetailProduct(detailProduct);renderAll();renderDetailModal();saveState()}})
+document.getElementById('productDetailModal').addEventListener('click',e=>{if(e.target.closest('[data-detail-close]')){closeDetailModal();return}const tab=e.target.closest('[data-detail-product]');if(tab){detailProduct=tab.dataset.detailProduct;renderDetailModal();e.currentTarget.querySelector('.detail-tab.active')?.focus();return}const remove=e.target.closest('[data-detail-remove]');if(remove){const idx=parseInt(remove.dataset.detailRemove);if(Number.isInteger(idx))app.details[detailProduct].rows.splice(idx,1);if(app.details[detailProduct].enabled&&!app.details[detailProduct].rows.length)app.details[detailProduct].enabled=false;normalizeDetailProduct(detailProduct);renderAll();renderDetailModal();saveState()}})
 document.getElementById('productDetailEnabled').addEventListener('change',e=>{const d=app.details[detailProduct];d.enabled=!!e.target.checked;if(d.enabled)seedDetailFromLegacy(detailProduct);normalizeDetailProduct(detailProduct);renderAll();renderDetailModal();saveState()})
 document.getElementById('productDetailAdd').addEventListener('click',()=>{const d=app.details[detailProduct];if(!d.enabled||d.rows.length>=20)return;const s=app.products[detailProduct],lv=closestProductLevel(detailProduct,s.lv),mode=closestModeForLevel(detailProduct,lv,s.mode);d.rows.push({lv,mode,count:1,irrigation:normalizedHappiness(s.irrigation,100),hours:''});normalizeDetailProduct(detailProduct);renderAll();renderDetailModal();saveState()})
-document.getElementById('productDetailRows').addEventListener('change',e=>{const el=e.target.closest('[data-detail-k]');if(!el)return;const rowEl=el.closest('[data-detail-index]');if(!rowEl)return;const idx=parseInt(rowEl.dataset.detailIndex),row=app.details[detailProduct].rows[idx];if(!row)return;const k=el.dataset.detailK;if(k==='lv'){row.lv=closestProductLevel(detailProduct,parseInt(el.value)||row.lv);row.mode=closestModeForLevel(detailProduct,row.lv,row.mode)}if(k==='mode'){const modes=modesForProduct(detailProduct,row.lv);if(modes.includes(el.value))row.mode=el.value}if(k==='count')row.count=Math.max(0,num(el.value,0));if(k==='irrigation')row.irrigation=normalizedHappiness(el.value,100);if(k==='hours')row.hours=normalizedDetailHours(el.value);normalizeDetailProduct(detailProduct);renderAll();renderDetailModal();saveState()})
+document.getElementById('productDetailRows').addEventListener('change',e=>{const el=e.target.closest('[data-detail-k]');if(!el)return;const rowEl=el.closest('[data-detail-index]');if(!rowEl)return;const idx=parseInt(rowEl.dataset.detailIndex),row=app.details[detailProduct].rows[idx];if(!row)return;const k=el.dataset.detailK;if(k==='lv'){row.lv=closestProductLevel(detailProduct,parseInt(el.value)||row.lv);row.mode=closestModeForLevel(detailProduct,row.lv,row.mode);rowEl.querySelector('[data-detail-k="mode"]').innerHTML=modeOptionsForLevel(detailProduct,row.lv,row.mode)}if(k==='mode'){const modes=modesForProduct(detailProduct,row.lv);if(modes.includes(el.value))row.mode=el.value}if(k==='count')row.count=Math.max(0,num(el.value,0));if(k==='irrigation')row.irrigation=normalizedHappiness(el.value,100);if(k==='hours')row.hours=normalizedDetailHours(el.value);el.value=row[k];normalizeDetailProduct(detailProduct);renderAll();renderDetailResult(detailProduct);saveState()})
 document.getElementById('productDetailRows').addEventListener('input',e=>{const el=e.target.closest('[data-detail-k="hours"]');if(!el)return;const rowEl=el.closest('[data-detail-index]');if(!rowEl)return;const idx=parseInt(rowEl.dataset.detailIndex),row=app.details[detailProduct].rows[idx];if(!row)return;row.hours=normalizedDetailHours(el.value);normalizeDetailProduct(detailProduct);renderAll();renderDetailResult(detailProduct);saveState()})
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.getElementById('resetChoiceModal').open){e.preventDefault();closeResetChoiceModal();return}if(!document.getElementById('resourceDetailModal').hasAttribute('hidden')){closeResourceDetailModal();return}if(!document.getElementById('productDetailModal').hasAttribute('hidden'))closeDetailModal()})
 
@@ -1619,9 +1731,10 @@ document.addEventListener('focusout',e=>{
 document.addEventListener('keydown',e=>{const el=e.target;if(e.key==='Enter'&&el.classList?.contains('amount-input')){e.preventDefault();el.dispatchEvent(new Event('change',{bubbles:true}));if(el.getAttribute('aria-invalid')!=='true')el.blur();}});
 const CITY_MAP={PapyrusField_Average:['파피루스'],GoldMine_Average:['금'],Workshop_PapyrusPress:['파피루스 두루마리','예복'],Workshop_Goldsmith:['앙크','황금 가면']};
 const cityHomeIds=['Home_Small','Home_Average','Home_Premium'];
+const MAX_CONSTRUCTION_ROWS=100;
 function cityData(){return CITY_VARIANTS[app.settings.wonder==='호루스의 신전'?'AncientEgyptEvent':'Egypt'];}
 function cityDefault(){return {land:'',debenStock:0,debenRate:'',debenHours:'',homes:Object.fromEntries(cityHomeIds.map(id=>[id,{lv:1,count:0,happiness:100}])),manual:{},photoGroups:{},construction:[],current:[],target:[]};}
-function normalizeCity(v){const c=cityDefault();if(!v||typeof v!=='object')return c;for(const k of ['land','debenRate','debenHours'])c[k]=v[k]===undefined||v[k]===''?'':Math.max(0,num(v[k]));c.debenStock=availableQuantity(num(v.debenStock));for(const id of cityHomeIds)c.homes[id]={lv:clamp(Math.round(num(v.homes?.[id]?.lv,1)),1,6),count:Math.max(0,num(v.homes?.[id]?.count)),happiness:normalizedHappiness(v.homes?.[id]?.happiness,100)};for(const id of Object.keys(CITY_VARIANTS.Egypt.buildings.reduce((o,b)=>(o[b.id]=1,o),{})))if(v.manual?.[id]!==undefined)c.manual[id]=Math.max(0,num(v.manual[id]));for(const b of CITY_VARIANTS.Egypt.buildings){const rows=v.photoGroups?.[b.id];if(Array.isArray(rows))c.photoGroups[b.id]=rows.slice(0,20).filter(r=>Number.isInteger(r.lv)&&b.levels[r.lv]&&Number.isInteger(r.count)&&r.count>=0).map(r=>({lv:r.lv,count:r.count}));}c.construction=(Array.isArray(v.construction)?v.construction:[]).filter(r=>CITY_VARIANTS.Egypt.buildings.some(b=>b.id===r?.id&&b.id!=='City_CityHall')).slice(0,100).map(r=>{const max=Math.max(...Object.keys(CITY_VARIANTS.Egypt.buildings.find(b=>b.id===r.id).levels).map(Number)),cur=clamp(Math.round(num(r.cur)),0,max);return {id:r.id,cur,tgt:Math.max(cur,clamp(Math.round(num(r.tgt,1)),1,max)),count:Math.max(0,num(r.count,1))}});for(const k of ['current','target'])c[k]=[...new Set((Array.isArray(v[k])?v[k]:[]).filter(id=>typeof id==='string').map(id=>id.replace('Technology_AncientEgyptEvent_','Technology_Egypt_')).filter(id=>CITY_VARIANTS.Egypt.research.some(t=>t.id===id)))];return c;}
+function normalizeCity(v){const c=cityDefault();if(!v||typeof v!=='object')return c;for(const k of ['land','debenRate','debenHours'])c[k]=v[k]===undefined||v[k]===''?'':Math.max(0,num(v[k]));c.debenStock=availableQuantity(num(v.debenStock));for(const id of cityHomeIds)c.homes[id]={lv:clamp(Math.round(num(v.homes?.[id]?.lv,1)),1,6),count:Math.max(0,num(v.homes?.[id]?.count)),happiness:normalizedHappiness(v.homes?.[id]?.happiness,100)};for(const id of Object.keys(CITY_VARIANTS.Egypt.buildings.reduce((o,b)=>(o[b.id]=1,o),{})))if(v.manual?.[id]!==undefined)c.manual[id]=Math.max(0,num(v.manual[id]));for(const b of CITY_VARIANTS.Egypt.buildings){const rows=v.photoGroups?.[b.id];if(Array.isArray(rows))c.photoGroups[b.id]=rows.slice(0,20).filter(r=>r&&Number.isInteger(r.lv)&&b.levels[r.lv]&&Number.isFinite(r.count)&&r.count>=0).map(r=>({lv:r.lv,count:r.count}));}c.construction=(Array.isArray(v.construction)?v.construction:[]).filter(r=>CITY_VARIANTS.Egypt.buildings.some(b=>b.id===r?.id&&b.id!=='City_CityHall')).slice(0,MAX_CONSTRUCTION_ROWS).map(r=>{const max=Math.max(...Object.keys(CITY_VARIANTS.Egypt.buildings.find(b=>b.id===r.id).levels).map(Number)),cur=clamp(Math.round(num(r.cur)),0,max);return {id:r.id,cur,tgt:Math.max(cur,clamp(Math.round(num(r.tgt,1)),1,max)),count:Math.max(0,num(r.count,1))}});for(const k of ['current','target'])c[k]=[...new Set((Array.isArray(v[k])?v[k]:[]).filter(id=>typeof id==='string').map(id=>id.replace('Technology_AncientEgyptEvent_','Technology_Egypt_')).filter(id=>CITY_VARIANTS.Egypt.research.some(t=>t.id===id)))];return c;}
 const legacyNormalize=normalizeLoaded;
 normalizeLoaded=function(obj){const d=legacyNormalize(obj);d.city=normalizeCity(obj?.city);d.views={prod:!!obj?.views?.prod,wonder:!!obj?.views?.wonder,city:!!obj?.views?.city};return d;};
 function configs(group,name){const detailed=group==='resources'?resourceDetailEnabled(name):detailEnabled(name);return detailed?app[group==='resources'?'resourceDetails':'details'][name].rows:[{...app[group][name],count:app[group][name].bldgs}];}
@@ -1712,12 +1825,12 @@ function labelTables(root=document){
  for(const t of root.querySelectorAll('table')){
   const headers=[...t.querySelectorAll('thead th')].map(th=>th.dataset.label||th.textContent.trim());
   t.querySelectorAll('thead th').forEach((th,i)=>{th.dataset.label=headers[i];const tip=t.id==='tConvert'&&headers[i]==='생산 방식'?null:tableTooltip(t.id,headers[i]);if(tip&&!th.querySelector('.info-tip'))th.innerHTML=safeText(headers[i])+' '+helpButton(headers[i],tip);});
-  for(const row of t.querySelectorAll('tbody tr'))[...row.cells].forEach((td,i)=>{td.dataset.label=headers[i]||'';td.querySelector(':scope > .mobilelabel')?.remove();if(i&&t.id!=='tConvert'){const span=document.createElement('span');span.className='mobilelabel';span.textContent=headers[i]||'';td.prepend(span);}td.querySelectorAll('input,select').forEach(el=>el.setAttribute('aria-label',(row.dataset.name||row.cells[0]?.querySelector('select')?.selectedOptions[0]?.textContent||row.cells[0]?.textContent||'항목')+' '+headers[i]));});
+  for(const row of t.querySelectorAll('tbody tr'))[...row.cells].forEach((td,i)=>{td.dataset.label=headers[i]||'';td.querySelector(':scope > .mobilelabel')?.remove();if(i&&t.id!=='tConvert'){const span=document.createElement('span');span.className='mobilelabel';span.textContent=headers[i]||'';td.prepend(span);}td.querySelectorAll('input:not([data-home-mix]),select').forEach(el=>el.setAttribute('aria-label',(row.dataset.name||row.cells[0]?.querySelector('select')?.selectedOptions[0]?.textContent||row.cells[0]?.querySelector('strong')?.textContent||row.cells[0]?.textContent||'항목')+' '+headers[i]));});
  }
- const inputHelp={bonusLv:'현재 적용받는 불가사의 보너스 레벨입니다.',baseH:'항목별 시간을 비워 두면 적용됩니다. 상세 설정 → 항목별 시간 → 기본 운영 시간 순으로 우선하며, 0은 생산하지 않습니다.',sleepPrepH:'취침 전까지 남은 시간입니다. 건물별 운영 시간과 이 시간 중 짧은 시간을 적용하며, 비우면 기본 운영 시간을 사용합니다.',sleepCycle:'취침 전에 예약할 주기입니다. 해당 레벨에 없는 주기는 가장 긴 생산 주기로 적용합니다.',sleepCount:'건물 1채당 예약할 생산 횟수입니다. 모든 횟수에 필요한 원료를 취침 전까지 확보해야 합니다.',productRawCycle:'목표 상품 부족분을 Lv6·행복도 100% 기준으로 환산합니다. 생산 계산기값은 상품별 설정 주기를 따릅니다. 상세 설정은 건물 수·운영 시간·기준 생산량 비중으로 반영하며, 운영 시간이 모두 0이면 건물 수·기준 생산량 비중을 사용합니다. Lv6에 없는 주기는 가장 가까운 주기를 사용합니다.'};
+ const inputHelp={bonusLv:'현재 적용받는 불가사의 보너스 레벨입니다.',baseH:'항목별 시간을 비워 두면 적용됩니다. 상세 설정 → 항목별 시간 → 기본 운영 시간 순으로 우선하며, 0은 생산하지 않습니다.',sleepPrepH:'취침 전까지 남은 시간입니다. 건물별 운영 시간과 이 시간 중 짧은 시간을 적용하며, 비우면 기본 운영 시간을 사용합니다.',sleepCycle:'취침 전에 예약할 주기입니다. 해당 레벨에 없는 주기는 가장 가까운 주기로 적용합니다.',sleepCount:'건물 1채당 예약할 생산 횟수입니다. 모든 횟수에 필요한 원료를 취침 전까지 확보해야 합니다.',productRawCycle:'목표 상품 부족분을 Lv6·행복도 100% 기준으로 환산합니다. 생산 계산기값은 상품별 설정 주기를 따릅니다. 상세 설정은 건물 수·운영 시간·기준 생산량 비중으로 반영하며, 운영 시간이 모두 0이면 건물 수·기준 생산량 비중을 사용합니다. Lv6에 없는 주기는 가장 가까운 주기를 사용합니다.'};
  for(const [id,tip]of Object.entries(inputHelp)){const input=$(id),label=input?.closest('label');if(label&&!label.querySelector('.info-tip')){const title=label.querySelector('.production-field-label');if(title)title.insertAdjacentHTML('beforeend',' '+helpButton(title.textContent.trim(),tip));else input.insertAdjacentHTML('beforebegin',' '+helpButton(label.firstChild.textContent.trim(),tip)+' ');}}
 }
-function prepareAmountInputs(){document.querySelectorAll('input[data-k="stock"],#debenStock,#debenRate').forEach(el=>{const exact=el.value;el.type='text';el.classList.add('amount-input');el.dataset.exact=exact;el.dataset.allowEmpty=String(el.id==='debenRate');el.value=exact===''?'':fmtAmount(Number(exact));el.inputMode='text';el.title=exact===''?'비워 두면 자동 계산':'정확한 수량: '+exactAmountText(Number(exact));});}
+function prepareAmountInputs(root=document){root.querySelectorAll('input[data-k="stock"],#debenStock,#debenRate').forEach(el=>{const exact=el.value;el.type='text';el.classList.add('amount-input');el.dataset.exact=exact;el.dataset.allowEmpty=String(el.id==='debenRate');el.value=exact===''?'':fmtAmount(Number(exact));el.inputMode='text';el.title=exact===''?'비워 두면 자동 계산':'정확한 수량: '+exactAmountText(Number(exact));});}
 const oldRenderTables=renderTables;
 renderTables=function(){oldRenderTables();for(const [id,cols]of [['tResource',[2,5,6]],['tProduct',[5,8,9,10]]])$(id).querySelectorAll('tr').forEach(tr=>[...tr.children].forEach((cell,i)=>cell.classList.toggle('detailcol',cols.includes(i))));};
 const oldRenderWonder=renderWonder;
@@ -1726,7 +1839,11 @@ function renderProductionSummary(){
  const b=bonusInfo(),values=[];
  if(b.target&&b.bonus)values.push(safeText(b.target)+' +'+fmtPct(b.bonus));
  if(app.settings.wonder==='호루스의 신전')values.push('데벤 +'+fmtPct(horusDebenBonus()));
- values.push('일꾼 +'+fmtQty(workerInfo().workers)+'명');
+ const worker=workerInfo();
+ const next=worker.next;
+ const extraWorkers=next==null?0:num(WORKERS[app.settings.wonder]?.[String(next)]?.workers)-worker.workers;
+ const nextWorker=next==null?'':'<small class="metric-support">다음 일꾼 추가 Lv.'+next+' (+'+fmtQty(extraWorkers)+'명)</small>';
+ const bonuses=(values.length?values.join(' · ')+'<br>':'')+'일꾼 +'+fmtQty(worker.workers)+'명'+nextWorker;
  const short=resourceOrder.filter(n=>resourceQuantityView(n).remain<0);
  const resourceRows=resourceOrder.flatMap(n=>resourceDetailEnabled(n)
    ?configs('resources',n).map(r=>({count:r.count,hours:configHours('resources',n,r)}))
@@ -1734,19 +1851,23 @@ function renderProductionSummary(){
  const rows=[...resourceRows,...productOrder.flatMap(n=>configs('products',n).map(r=>({count:r.count,hours:configHours('products',n,r)})))];
  const configured=rows.some(r=>r.count>0),operating=rows.some(r=>r.count>0&&r.hours>0);
  const status=!configured?metric('생산 설정 확인','시간당 생산량 또는 건물 수를 입력하세요.'):!operating?metric('생산 설정 확인','운영 시간을 입력하세요.') :itemSummary('조정 필요 생산 항목',short,short.length?'bad':'');
- $('bonusSummary').innerHTML=metric('불가사의 보너스',values.join(' · '))+status;
+ $('bonusSummary').innerHTML=metric('불가사의 보너스',bonuses)+status;
  const load=$('loadDefaultBtn');if(load){load.disabled=!hasSavedDefault();load.title=load.disabled?'저장한 생산 입력값이 없습니다.':'이 기기에 저장한 생산 입력값을 불러옵니다.';}
 
 }
 renderWonder=function(){
  oldRenderWonder();
+ $('goalRawNeeds').innerHTML=resourceOrder.map(name=>{
+  const amount=resourceTargetNeed(name);
+  return '<div><span>목표까지 추가로 확보할 '+name+'</span><strong>'+fmtRequiredQty(amount)+'</strong></div>';
+ }).join('');
  const rows=[...resourceOrder.map(resourceAdjustment),...productOrder.map(productAdjustment)];
  const short=rows.filter(r=>r.diff!==null&&r.diff<-1e-8).map(r=>r.name);
  const unknown=rows.filter(r=>r.diff===null).map(r=>r.name);
  $('goalSummary').innerHTML=metric('최대 도달(자원 기준)','Lv.'+maxReachResourceLevel(),'','보유 상품과 선택한 퀘스트 보상, 보유·예상 생산 파피루스·금을 기준으로 최대 도달 레벨을 계산합니다. 각 레벨에 부족한 상품만 필요량 환산 기준 주기의 Lv6·행복도 100%로 환산합니다. 초과 생산 소비와 상품 생산 시간, 데벤·일꾼 제한은 고려하지 않습니다.')+metric('생산력 부족 항목',(short.length?short.map(n=>safeText(displayName(n))).join(' · '):unknown.length?'':'없음')+(unknown.length?(short.length?'<br>':'')+'운영 시간 확인: '+unknown.map(n=>safeText(displayName(n))).join(' · '):''),short.length||unknown.length?'bad':'');
 };
 const oldRenderSleep=renderSleepReserve;
-renderSleepReserve=function(){oldRenderSleep();$('sleepActual').textContent='실제 예약 주기: '+productOrder.map(n=>{const ls=[...new Set(configs('products',n).filter(r=>r.count>0).map(r=>sleepRecipe(n,r.lv)?.mode).filter(Boolean))];return n+' '+(ls.join('·')||'건물 없음');}).join(' / ');};
+renderSleepReserve=function(){oldRenderSleep();$('sleepPrepH').placeholder='기본 '+fmtHours(app.settings.baseH);$('sleepActual').textContent='실제 예약 주기: '+productOrder.map(n=>{const ls=[...new Set(configs('products',n).filter(r=>r.count>0).map(r=>sleepRecipe(n,r.lv)?.mode).filter(Boolean))];return n+' '+(ls.join('·')||'건물 없음');}).join(' / ');};
 restoreFactoryDefault=function(){const d=clone(DEFAULTS);d.settings.wonder=app.settings.wonder;applySnapshot(d,'생산 계산기 초기화 완료');};
 function productionSnapshot(){return {settings:{wonder:app.settings.wonder,wLv:app.settings.wLv,baseH:app.settings.baseH,nileQuestRewards:clone(app.settings.nileQuestRewards)},resources:clone(app.resources),products:clone(app.products),details:clone(app.details),resourceDetails:clone(app.resourceDetails)};}
 applySnapshot=function(snapshot,message){const d=normalizeLoaded(snapshot);for(const k of ['wonder','wLv','baseH','nileQuestRewards'])app.settings[k]=d.settings[k];for(const k of ['resources','products','details','resourceDetails'])app[k]=clone(d[k]);normalizeDetails();normalizeResourceDetails();renderAll();saveState();showResetStatus(message);};
@@ -1758,17 +1879,32 @@ saveUserDefault=function(){
 $('saveDefaultBtn').replaceWith($('saveDefaultBtn').cloneNode(true));$('saveDefaultBtn').onclick=saveUserDefault;
 $('loadDefaultBtn').onclick=()=>restoreSavedDefault();
 document.addEventListener('click',e=>{const button=e.target.closest('[data-open-composition]');if(!button)return;const name=button.dataset.openComposition;if(resourceOrder.includes(name))openResourceDetailModal(name);else if(productOrder.includes(name))openDetailModal(name);});
-function cityGroups(b){const photo=app.city.photoGroups?.[b.id];if(photo?.length&&app.city.manual[b.id]===photo.reduce((s,r)=>s+r.count,0))return photo.map(r=>({n:r.count,l:b.levels[r.lv],h:0}));if(b.id==='City_CityHall')return [{n:1,l:b.levels[1],h:0}];const home=app.city.homes[b.id];if(home)return [{n:home.count,l:b.levels[home.lv],h:home.happiness}];if(app.city.manual[b.id]!==undefined)return [{n:app.city.manual[b.id],l:b.levels[1],h:0}];return (CITY_MAP[b.id]||[]).flatMap(name=>{
- const group=resourceOrder.includes(name)?'resources':'products';
- const rows=group==='resources'&&app.resourceDetails[name].rows.length?app.resourceDetails[name].rows:configs(group,name);
- return rows.map(r=>({n:r.count,l:b.levels[r.lv],h:r.irrigation}));});}
+function cityGroups(b){
+ const photo=app.city.photoGroups?.[b.id];
+ const home=app.city.homes[b.id];
+ if(home){
+  const mix=photo?.length>1&&photo.reduce((sum,r)=>sum+r.count,0)===home.count;
+  const rows=mix?photo:[home];
+  return rows.map(r=>({n:r.count,l:b.levels[r.lv],h:home.happiness,lv:r.lv}));
+ }
+ if(photo?.length&&app.city.manual[b.id]===photo.reduce((s,r)=>s+r.count,0)){
+  return photo.map(r=>({n:r.count,l:b.levels[r.lv],h:0,lv:r.lv}));
+ }
+ if(b.id==='City_CityHall')return [{n:1,l:b.levels[1],h:0,lv:1}];
+ if(app.city.manual[b.id]!==undefined)return [{n:app.city.manual[b.id],l:b.levels[1],h:0,lv:1}];
+ return (CITY_MAP[b.id]||[]).flatMap(name=>{
+  const group=resourceOrder.includes(name)?'resources':'products';
+  const rows=group==='resources'&&app.resourceDetails[name].rows.length?app.resourceDetails[name].rows:configs(group,name);
+  return rows.map(r=>({n:r.count,l:b.levels[r.lv],h:r.irrigation,lv:r.lv}));
+ });
+}
 function researchClosure(ids){const out=new Set(),add=id=>{if(out.has(id))return;const t=CITY_VARIANTS.Egypt.research.find(t=>t.id===id);if(!t)return;out.add(id);t.parents.forEach(add);};ids.forEach(add);return out;}
 function sumCosts(rows){const out={};for(const c of rows)for(const [k,v]of Object.entries(c))out[k]=(out[k]||0)+v;return out;}
 function constructionRowCost(r){const b=cityData().buildings.find(b=>b.id===r.id),rows=[];for(let lv=r.cur+1;lv<=r.tgt;lv++)rows.push(Object.fromEntries(Object.entries(b.levels[lv]?.costs||{}).map(([k,v])=>[k.replace('ancient_egypt_',''),v*r.count])));return sumCosts(rows);}
 function researchCost(){const done=researchClosure(app.city.current),target=researchClosure(app.city.target);return sumCosts(CITY_VARIANTS.Egypt.research.filter(t=>target.has(t.id)&&!done.has(t.id)).map(t=>t.costs));}
 function money(c){return Object.entries(c).filter(([,v])=>v).map(([k,v])=>fmtAmount(requiredQuantity(v))+' '+({deben:'데벤',premium:'보석'}[k]||k)).join(' · ')||'0 데벤';}
 function housingRate(b,lv,happiness){const culture=app.settings.wonder==='호루스의 신전'?'AncientEgyptEvent':'Egypt';const data=CITY_VARIANTS[culture].buildings.find(x=>x.id===b.id).levels[lv];return data.rate+(data.maxH?Math.floor(data.maxH*happinessRatio(happiness)*data.factor+1e-10):0);}
-function cityStats(){let workers=workerInfo().workers,used=0,area=0,rate=0,happiness=0;for(const b of cityData().buildings)for(const g of cityGroups(b)){workers+=g.n*g.l.supply;used+=g.n*g.l.workers;area+=g.n*b.w*b.l;happiness+=g.n*g.l.happiness;if(g.l.rate)rate+=g.n*housingRate(b,Number(Object.entries(b.levels).find(([,l])=>l===g.l)?.[0]||1),g.h);}const c=app.city,h=c.debenHours===''?app.settings.baseH:c.debenHours,actual=c.debenRate===''?rate*(1+horusDebenBonus()):c.debenRate,production=actual*h,build=sumCosts(c.construction.map(constructionRowCost)),research=researchCost(),consumption=productOrder.reduce((s,n)=>s+configs('products',n).reduce((a,r)=>a+cyclicUse(infoProduct(n,r.lv,r.mode),Math.min(configHours('products',n,r),h),r.count,'currency'),0),0),required=num(build.deben)+num(research.deben)+consumption;return {workers,used,area,rate:actual,production,build,research,consumption,required,remaining:c.debenStock+production-required,happiness};}
+function cityStats(){let workers=workerInfo().workers,used=0,area=0,rate=0,happiness=0;for(const b of cityData().buildings)for(const g of cityGroups(b)){workers+=g.n*g.l.supply;used+=g.n*g.l.workers;area+=g.n*b.w*b.l;happiness+=g.n*g.l.happiness;if(g.l.rate)rate+=g.n*housingRate(b,g.lv,g.h);}const c=app.city,h=c.debenHours===''?app.settings.baseH:c.debenHours,actual=c.debenRate===''?rate*(1+horusDebenBonus()):c.debenRate,production=actual*h,build=sumCosts(c.construction.map(constructionRowCost)),research=researchCost(),consumption=productOrder.reduce((s,n)=>s+configs('products',n).reduce((a,r)=>a+cyclicUse(infoProduct(n,r.lv,r.mode),Math.min(configHours('products',n,r),h),r.count,'currency'),0),0),required=num(build.deben)+num(research.deben)+consumption;return {workers,used,area,rate:actual,production,build,research,consumption,required,remaining:c.debenStock+production-required,happiness};}
 function cityQuantityView(st){
  const c=app.city,h=c.debenHours===''?app.settings.baseH:c.debenHours;
  const production=availableQuantity(st.production);
@@ -1782,23 +1918,115 @@ function number(value,attrs=''){return '<input type="number" value="'+value+'" '
 function cityTable(headers,rows){return '<table class="result-table"><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>';}
 const td=(v,cls='')=>'<td class="'+cls+'">'+v+'</td>';
 let researchFilter='all',activeTech=null;
-function renderCity(){const c=app.city,st=cityStats(),q=cityQuantityView(st);$('citySummary').innerHTML=metric('일꾼 잔여/부족',fmtQty(st.workers-st.used)+'명',st.workers<st.used?'bad':'ok')+metric('영토 잔여/부족',c.land===''?'영토 입력 필요':fmtQty(c.land*9-st.area),c.land===''?'':c.land*9<st.area?'bad':'ok')+metric('데벤 잔여/부족',amountHtml(q.remaining),q.remaining<0?'bad':'ok');$('workerStatus').textContent='현재 일꾼 '+fmtQty(st.workers)+'명 − 사용 일꾼 '+fmtQty(st.used)+'명 · 관개 시설 제공량 '+fmtQty(st.happiness);$('areaStatus').textContent='사용 면적 '+fmtQty(st.area)+' · 전체 면적 '+(c.land===''?'—':fmtQty(c.land*9));for(const [id,key]of [['landPlots','land'],['debenStock','debenStock'],['debenRate','debenRate'],['debenHours','debenHours']])$(id).value=c[key];$('debenRate').placeholder='자동 '+fmtAmount(st.rate)+'/h';$('cityBudgetSummary').innerHTML=metric('총 확보 데벤',amountHtml(q.secured))+metric('총 필요 데벤',amountHtml(q.required))+metric('계획 후 잔여/부족',amountHtml(q.remaining),q.remaining<0?'bad':'ok');$('debenBreakdown').textContent='예상 생산 '+fmtAmount(q.production)+' − 상품 생산 소비 '+fmtAmount(q.consumption)+' − 건설 '+fmtAmount(num(q.build.deben))+' − 목표 연구 '+fmtAmount(num(q.research.deben))+' 데벤'+(q.build.premium?' · 별도 '+money({premium:q.build.premium}):'');
-$('cityBuildings').innerHTML=cityTable(['건물','건물 수','레벨','행복도(%)','가로×세로','면적 합계','일꾼'],cityData().buildings.map(b=>{const home=c.homes[b.id],groups=cityGroups(b),n=groups.reduce((s,g)=>s+g.n,0),mapped=!!CITY_MAP[b.id],manual=c.manual[b.id]!==undefined;return '<tr'+(!home?' data-city-detail="1"':'')+'>'+td(b.name)+td(home?number(home.count,'min="0" step="any" data-home="'+b.id+'" data-field="count"'):b.id==='City_CityHall'?'1':number(manual?c.manual[b.id]:'','min="0" step="any" placeholder="기본 '+n+'" data-city-building="'+b.id+'"')+(mapped?'<small>'+(manual?'직접 입력':'생산 연동')+'</small>'+(manual?'<button data-city-sync="'+b.id+'">생산 값 사용</button>':''):''))+td(home?number(home.lv,'min="1" max="6" data-home="'+b.id+'" data-field="lv"'):c.photoGroups?.[b.id]?.length?c.photoGroups[b.id].map(r=>'Lv.'+r.lv+' × '+r.count).join(' · '):mapped?'생산 연동':'1')+td(home?number(home.happiness,'min="0" max="100" step="any" data-home="'+b.id+'" data-field="happiness"'):'—')+td(b.w+'×'+b.l)+td(fmtQty(n*b.w*b.l))+td(groups.some(g=>g.l.supply)?'확보 '+fmtQty(groups.reduce((s,g)=>s+g.n*g.l.supply,0)):'필요 '+fmtQty(groups.reduce((s,g)=>s+g.n*g.l.workers,0)))+'</tr>';}));
-$('construction').innerHTML=c.construction.length?cityTable(['건물 종류','현재 레벨','목표 레벨','건설 수','누적 비용','삭제'],c.construction.map((r,j)=>'<tr>'+td('<select data-con="'+j+'" data-field="id">'+cityData().buildings.filter(b=>b.id!=='City_CityHall').map(b=>'<option value="'+b.id+'"'+(r.id===b.id?' selected':'')+'>'+b.name+'</option>').join('')+'</select>')+['cur','tgt','count'].map(k=>td(number(r[k],'min="0" '+(k==='count'?'step="any" ':'')+(k!=='count'?'max="6" ':'')+'data-con="'+j+'" data-field="'+k+'"'))).join('')+td(money(constructionRowCost(r)))+td('<button data-remove-con="'+j+'" aria-label="건설 항목 삭제">삭제</button>')+'</tr>')):'<p class="note">항목 추가를 눌러 건설·업그레이드 비용을 계산하세요.</p>';$('buildCost').textContent=money(q.build);renderResearch();}
+function cityMetric(label,value,support,target,status=''){
+ return metric(label,value+'<small class="city-metric-support">'+support+'<br><a href="#'+target+'">'+
+  ({cityCompositionCard:'주택·건물 조정',cityTerritory:'영토 설정',debenCard:'사용 계획 확인'}[target])+'</a></small>',status);
+}
+function budgetLine(label,value){return '<div><span>'+label+'</span><strong>'+value+'</strong></div>';}
+function renderCityBudget(st,q){
+ const c=app.city;
+ const hours=c.debenHours===''?app.settings.baseH:c.debenHours;
+ $('debenRate').placeholder='자동 '+fmtAmount(st.rate)+'/h';
+ $('debenHours').placeholder='기본 '+fmtHours(app.settings.baseH);
+ $('debenTimeBasis').textContent=(c.debenHours===''?'기본 운영 시간 '+fmtHours(hours)+'시간 사용':'직접 입력한 운영 시간 '+fmtHours(hours)+'시간 사용')+
+  (c.debenRate===''?' · 시청·주택 기준 자동 계산':' · 직접 입력한 시간당 생산량 사용');
+ $('debenUseBaseHours').hidden=c.debenHours==='';
+ $('cityBudgetSummary').innerHTML=metric('총 확보 데벤',amountHtml(q.secured))+metric('총 필요 데벤',amountHtml(q.required))+
+  metric('계획 후 잔여/부족',amountHtml(q.remaining),q.remaining<0?'bad':'ok');
+ $('debenBreakdown').innerHTML=budgetLine('현재 보유',amountHtml(c.debenStock))+budgetLine('예상 생산 ('+fmtHours(hours)+'h)',amountHtml(q.production))+
+  budgetLine('상품 생산 소비',amountHtml(-q.consumption))+
+  budgetLine('건설 비용','<a href="#constructionCard">'+amountHtml(-num(q.build.deben))+'</a>')+
+  budgetLine('목표 연구 비용','<a href="#cityResearchCard">'+amountHtml(-num(q.research.deben))+'</a>');
+ $('cityPremiumCost').hidden=!q.build.premium;
+ $('cityPremiumCost').textContent=q.build.premium?'별도 보석 비용 '+fmtQty(q.build.premium):'';
+}
+function cityBuildingRow(b){
+ const c=app.city,home=c.homes[b.id],groups=cityGroups(b),n=groups.reduce((sum,g)=>sum+g.n,0);
+ const hall=b.id==='City_CityHall',mapped=!!CITY_MAP[b.id],manual=c.manual[b.id]!==undefined,mixed=home&&groups.length>1;
+ const level=groups.map(g=>g.lv).filter((lv,i,all)=>all.indexOf(lv)===i);
+ const count=mixed?'<div class="home-level-counts">'+groups.map((g,i)=>'<label>Lv.'+g.lv+' '+number(g.n,'min="0" step="any" data-home-mix="'+b.id+'" data-mix-row="'+i+'" aria-label="'+b.name+' 레벨 '+g.lv+' 수량"')+'</label>').join('')+
+  '<small>총 '+fmtBldg(n)+'채</small></div>'
+  :home?number(home.count,'min="0" step="any" data-home="'+b.id+'" data-field="count"')
+  :hall?fmtBldg(n):number(manual?c.manual[b.id]:'','min="0" step="any" placeholder="기본 '+fmtBldg(n)+'" data-city-building="'+b.id+'"')+
+  (mapped?'<small>'+(manual?'직접 입력 · 도시 관리에만 적용':'생산 계산기 연동')+'</small>'+(manual?'<button type="button" data-city-sync="'+b.id+'">생산 계산기 값 사용</button>':''):'');
+ const levelCell=mixed?'<button type="button" data-home-single="'+b.id+'">단일 레벨로 전환</button>'
+  :home?number(home.lv,'min="1" max="6" data-home="'+b.id+'" data-field="lv"')
+  :level.length?level.map(lv=>'Lv.'+lv).join(' · '):'—';
+ const supply=groups.reduce((sum,g)=>sum+g.n*g.l.supply,0),used=groups.reduce((sum,g)=>sum+g.n*g.l.workers,0);
+ return '<tr'+(!home&&!hall?' data-city-detail="1"':'')+'>'+td('<strong>'+b.name+'</strong><small class="building-dimensions">'+b.w+'×'+b.l+'</small>')+
+  td(count)+td(levelCell)+td(home?number(home.happiness,'min="0" max="100" step="any" data-home="'+b.id+'" data-field="happiness"'):'—')+
+  td(fmtQty(n*b.w*b.l))+td(supply?'확보 '+fmtQty(supply)+'명':used?'필요 '+fmtQty(used)+'명':'—')+'</tr>';
+}
+function constructionLevelOptions(building,selected,min){
+ const levels=Object.keys(building.levels).map(Number).sort((a,b)=>a-b);
+ if(!min)levels.unshift(0);
+ return levels.filter(lv=>lv>=min).map(lv=>'<option value="'+lv+'"'+(lv===selected?' selected':'')+'>'+(lv===0?'미건설 (0)':'Lv.'+lv)+'</option>').join('');
+}
+function renderConstruction(q){
+ const construction=app.city.construction;
+ const buildings=cityData().buildings.filter(b=>b.id!=='City_CityHall');
+ $('addConstruction').disabled=construction.length>=MAX_CONSTRUCTION_ROWS;
+ const rows=construction.map((r,i)=>{
+  const attr=' data-con="'+i+'"',building=buildings.find(b=>b.id===r.id);
+  const options=buildings.map(b=>'<option value="'+b.id+'"'+(r.id===b.id?' selected':'')+'>'+b.name+'</option>').join('');
+  return '<tr>'+td('<select'+attr+' data-field="id">'+options+'</select>')+
+   td('<select'+attr+' data-field="cur">'+constructionLevelOptions(building,r.cur,0)+'</select>')+
+   td('<select'+attr+' data-field="tgt">'+constructionLevelOptions(building,r.tgt,Math.max(1,r.cur))+'</select>')+
+   td(number(r.count,'min="0" step="any"'+attr+' data-field="count"'))+
+   td(money(constructionRowCost(r)),'calc')+td('<button type="button" data-remove-con="'+i+'" aria-label="건설 항목 '+(i+1)+' 삭제">삭제</button>')+'</tr>';
+ });
+ $('construction').innerHTML=cityTable(['건물 종류','현재 레벨','목표 레벨','건설 수','누적 비용','삭제'],rows.length?rows:[
+  '<tr class="construction-empty"><td colspan="6">항목을 추가해 건물과 현재·목표 레벨을 선택하세요.</td></tr>',
+ ]);
+ $('buildCost').textContent=money(q.build);
+}
+function renderCity(){
+ const c=app.city,st=cityStats(),q=cityQuantityView(st),workers=st.workers-st.used;
+ const capacity=c.land===''?null:c.land*9;
+ const status=capacity===null?'미입력':fmtQty(capacity-st.area);
+ $('citySummary').innerHTML=cityMetric('일꾼 잔여/부족',fmtQty(workers)+'명','확보 '+fmtQty(st.workers)+'명 · 사용 '+fmtQty(st.used)+'명','cityCompositionCard',workers<0?'bad':'')+
+  cityMetric('영토 잔여/부족',status,'사용 면적 '+fmtQty(st.area),'cityTerritory',capacity!==null&&st.area>capacity?'bad':'')+
+  cityMetric('계획 후 데벤',amountHtml(q.remaining),'확보 '+fmtAmount(q.secured)+' · 필요 '+fmtAmount(q.required),'debenCard',q.remaining<0?'bad':'');
+ $('workerStatus').textContent='현재 일꾼 '+fmtQty(st.workers)+'명 − 사용 일꾼 '+fmtQty(st.used)+'명 · 관개 시설 제공량 '+fmtQty(st.happiness);
+ $('areaStatus').textContent=capacity===null?'사용 면적 '+fmtQty(st.area)+' · 보유 영토를 입력하세요.':'전체 '+fmtQty(capacity)+' − 사용 '+fmtQty(st.area)+' = '+fmtQty(capacity-st.area);
+ $('territoryUsage').innerHTML=capacity===null?'':'<label>영토 면적 사용량 <span>'+fmtQty(st.area)+' / '+fmtQty(capacity)+'</span><progress aria-label="영토 면적 사용량" class="'+(st.area>capacity?'over-capacity':'')+'" max="'+Math.max(1,capacity)+'" value="'+(capacity===0&&st.area>0?1:Math.min(st.area,capacity))+'"></progress></label>';
+ for(const [id,key] of [['landPlots','land'],['debenStock','debenStock'],['debenRate','debenRate'],['debenHours','debenHours']])$(id).value=c[key];
+ renderCityBudget(st,q);
+ const buildings=cityData().buildings;
+ const primary=['City_CityHall',...cityHomeIds,...Object.keys(CITY_MAP)];
+ const ordered=[...primary.map(id=>buildings.find(b=>b.id===id)),...buildings.filter(b=>!primary.includes(b.id))];
+ $('cityBuildings').innerHTML=cityTable(['건물','건물 수','레벨','행복도(%)','사용 면적','일꾼'],ordered.map(cityBuildingRow));
+ renderConstruction(q);
+ renderResearch();
+}
 function renderResearch(){const done=researchClosure(app.city.current),target=researchClosure(app.city.target),needed=new Set([...target].filter(id=>!done.has(id)));const rows={};for(const t of CITY_VARIANTS.Egypt.research){if(researchFilter==='done'&&!done.has(t.id)||researchFilter==='needed'&&!needed.has(t.id))continue;(rows[t.row]??=[]).push(t);}$('researchMobile').innerHTML=Object.values(rows).map(row=>'<div class="research-stage"><div class="research-stage-list">'+row.sort((a,b)=>a.col-b.col).map(t=>'<button class="research-mobile-node '+(done.has(t.id)?'done':app.city.target.includes(t.id)?'target':needed.has(t.id)?'needed':'')+'" data-tech="'+t.id+'">'+safeText(t.name)+'<small>'+money(t.costs)+'</small></button>').join('')+'</div></div>').join('')||'<p class="note">표시할 연구가 없습니다.</p>';$('researchSummary').textContent='현재 완료 '+done.size+'개 · 목표까지 추가 '+needed.size+'개';$('researchCost').textContent=money(researchCost());document.querySelectorAll('[data-research-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.researchFilter===researchFilter)));}
 $('resetCityBuildings').onclick=()=>{
- app.city.manual={};app.city.photoGroups={};
+ app.city.manual={};
+ for(const id of Object.keys(app.city.photoGroups))if(!cityHomeIds.includes(id))delete app.city.photoGroups[id];
  renderAll();saveState();
  $('cityBuildingStatus').textContent='도시 관리의 건물 수를 기본값으로 복원했습니다.';
 };
-function syncViews(){for(const key of ['prod','wonder','city']){$('panel-'+key).classList.toggle('expanded',app.views[key]);$(key+'View').textContent=app.views[key]?'상세 닫기 ▲':'상세 보기 ▼';$(key+'View').setAttribute('aria-expanded',String(app.views[key]));}$('cityView').textContent=app.views.city?'생산 건물 닫기 ▲':'생산 건물 보기 ▼';$('cityCompositionActions').hidden=!app.views.city;document.querySelectorAll('[data-city-detail]').forEach(el=>el.hidden=!app.views.city);for(const [id,from]of [['tGoal',2],['tSleep',2],['tPower',2]])$(id).querySelectorAll('tr').forEach(row=>[...row.children].forEach((el,i)=>el.classList.toggle('detailcol',i>=from&&!(id==='tGoal'&&i===6))));}
+function syncViews(){for(const key of ['prod','wonder','city']){$('panel-'+key).classList.toggle('expanded',app.views[key]);$(key+'View').textContent=app.views[key]?'상세 닫기 ▲':'상세 보기 ▼';$(key+'View').setAttribute('aria-expanded',String(app.views[key]));}$('cityView').textContent=app.views.city?'생산 건물 닫기 ▲':'생산 건물 보기 ▼';$('cityCompositionActions').hidden=!app.views.city;document.querySelectorAll('[data-city-detail]').forEach(el=>el.hidden=!app.views.city);for(const [id,from]of [['tGoal',2],['tSleep',2],['tPower',2]])$(id).querySelectorAll('tr').forEach(row=>[...row.children].forEach((el,i)=>el.classList.toggle('detailcol',i>=from&&!((id==='tGoal'||id==='tSleep')&&i===6))));}
+function renderCityFollowup(){
+ const panel=$('panel-city');
+ renderCity();
+ syncViews();labelTables(panel);prepareAmountInputs(panel);decorateNumbers(panel);
+}
 const oldRenderAll=renderAll;
 renderAll=function(){oldRenderAll();$('tgtLv').min=app.wonder.cur;renderProductionSummary();renderCity();syncViews();labelTables();prepareAmountInputs();};
 for(const key of ['prod','wonder','city'])$(key+'View').onclick=()=>{app.views[key]=!app.views[key];syncViews();saveState();};
 for(const id of ['curLv','tgtLv','sleepPrepH','sleepCycle','sleepCount','productRawCycle'])$(id).addEventListener('change',()=>{renderAll();saveState();});
-$('cityReset').onclick=()=>{app.city=cityDefault();renderAll();saveState();};$('researchReset').onclick=()=>{app.city.current=[];app.city.target=[];renderAll();saveState();};$('addConstruction').onclick=()=>{app.city.construction.push({id:'Home_Small',cur:0,tgt:1,count:1});renderAll();saveState();};
-$('panel-city').addEventListener('change',e=>{const el=e.target,c=app.city,fields={landPlots:'land',debenStock:'debenStock',debenRate:'debenRate',debenHours:'debenHours'};if(fields[el.id])c[fields[el.id]]=el.value===''&&el.id!=='debenStock'?'':num(el.value);else if(el.dataset.home)c.homes[el.dataset.home][el.dataset.field]=num(el.value);else if(el.dataset.cityBuilding){delete c.photoGroups?.[el.dataset.cityBuilding];if(el.value==='')delete c.manual[el.dataset.cityBuilding];else c.manual[el.dataset.cityBuilding]=num(el.value);}else if(el.dataset.con!==undefined)c.construction[Number(el.dataset.con)][el.dataset.field]=el.dataset.field==='id'?el.value:num(el.value);else return;app.city=normalizeCity(c);renderAll();saveState();});
-document.addEventListener('click',e=>{const close=e.target.closest('[data-close]');if(close)$(close.dataset.close).close();const sync=e.target.closest('[data-city-sync]');if(sync){delete app.city.manual[sync.dataset.citySync];delete app.city.photoGroups?.[sync.dataset.citySync];renderAll();saveState();}const rem=e.target.closest('[data-remove-con]');if(rem){app.city.construction.splice(Number(rem.dataset.removeCon),1);renderAll();saveState();}const f=e.target.closest('[data-research-filter]');if(f){researchFilter=f.dataset.researchFilter;renderResearch();}const tech=e.target.closest('[data-tech]');if(tech){activeTech=tech.dataset.tech;const t=CITY_VARIANTS.Egypt.research.find(t=>t.id===activeTech);$('researchTitle').textContent=t.name;$('researchInfo').textContent='연구 비용 '+money(t.costs);$('currentResearch').textContent=researchClosure(app.city.current).has(activeTech)?'완료 지정 해제':'현재 완료로 지정';$('targetResearch').textContent=app.city.target.includes(activeTech)?'목표 지정 해제':'목표 연구로 지정';$('researchDialog').showModal();}const info=e.target.closest('.info-tip');if(info){e.preventDefault();hideTermTooltip();if(e.detail===0||!matchMedia('(hover: hover) and (pointer: fine)').matches)showTermHelp(info);else showTermTooltip(info);}});
+$('cityReset').onclick=()=>{app.city=cityDefault();renderAll();saveState();};$('researchReset').onclick=()=>{app.city.current=[];app.city.target=[];renderAll();saveState();};$('debenUseBaseHours').onclick=()=>{app.city.debenHours='';renderCityFollowup();saveState();$('debenHours').focus();};
+$('addConstruction').onclick=()=>{if(app.city.construction.length>=MAX_CONSTRUCTION_ROWS)return;app.city.construction.push({id:'Home_Small',cur:0,tgt:1,count:1});renderAll();saveState();};
+$('panel-city').addEventListener('change',e=>{const el=e.target,c=app.city,fields={landPlots:'land',debenStock:'debenStock',debenRate:'debenRate',debenHours:'debenHours'};if(fields[el.id])c[fields[el.id]]=el.value===''&&el.id!=='debenStock'?'':num(el.value);else if(el.dataset.homeMix){
+ const id=el.dataset.homeMix,rows=c.photoGroups[id];
+ rows[Number(el.dataset.mixRow)].count=Math.max(0,num(el.value));
+ c.homes[id].count=rows.reduce((sum,r)=>sum+r.count,0);
+ }else if(el.dataset.home)c.homes[el.dataset.home][el.dataset.field]=num(el.value);else if(el.dataset.cityBuilding){delete c.photoGroups?.[el.dataset.cityBuilding];if(el.value==='')delete c.manual[el.dataset.cityBuilding];else c.manual[el.dataset.cityBuilding]=num(el.value);}else if(el.dataset.con!==undefined)c.construction[Number(el.dataset.con)][el.dataset.field]=el.dataset.field==='id'?el.value:num(el.value);else return;app.city=normalizeCity(c);renderAll();saveState();});
+document.addEventListener('click',e=>{const close=e.target.closest('[data-close]');if(close)$(close.dataset.close).close();const single=e.target.closest('[data-home-single]');if(single){
+ const id=single.dataset.homeSingle;delete app.city.photoGroups[id];renderCityFollowup();saveState();
+ $('cityBuildings').querySelector('[data-home="'+id+'"][data-field="lv"]')?.focus();
+ }const sync=e.target.closest('[data-city-sync]');if(sync){delete app.city.manual[sync.dataset.citySync];delete app.city.photoGroups?.[sync.dataset.citySync];renderAll();saveState();}const rem=e.target.closest('[data-remove-con]');if(rem){app.city.construction.splice(Number(rem.dataset.removeCon),1);renderAll();saveState();}const f=e.target.closest('[data-research-filter]');if(f){researchFilter=f.dataset.researchFilter;renderResearch();}const tech=e.target.closest('[data-tech]');if(tech){activeTech=tech.dataset.tech;const t=CITY_VARIANTS.Egypt.research.find(t=>t.id===activeTech);$('researchTitle').textContent=t.name;$('researchInfo').textContent='연구 비용 '+money(t.costs);$('currentResearch').textContent=researchClosure(app.city.current).has(activeTech)?'완료 지정 해제':'현재 완료로 지정';$('targetResearch').textContent=app.city.target.includes(activeTech)?'목표 지정 해제':'목표 연구로 지정';$('researchDialog').showModal();}const info=e.target.closest('.info-tip');if(info){e.preventDefault();hideTermTooltip();if(e.detail===0||!matchMedia('(hover: hover) and (pointer: fine)').matches)showTermHelp(info);else showTermTooltip(info);}});
 for(const [id,key]of [['currentResearch','current'],['targetResearch','target']])$(id).onclick=()=>{const list=app.city[key];if(key==='current'&&researchClosure(list).has(activeTech))app.city.current=list.filter(id=>!researchClosure([id]).has(activeTech));else {const j=list.indexOf(activeTech);if(j<0)list.push(activeTech);else list.splice(j,1);}$('researchDialog').close();renderAll();saveState();};
 function initializeNavigation(){
  const tabs=[...document.querySelectorAll('.tabs .tab')];let restoring=true;
@@ -1824,7 +2052,7 @@ resourceRequiredHours=function(name,consumption){
  return rate>0?remaining/rate:null;
 };
 
-function decorateNumbers(){document.querySelectorAll('input[type="number"]').forEach(input=>{if(input.matches('[data-k="hourlyRate"]')||input.closest('.step-wrap,.number-step'))return;const wrap=document.createElement('span');wrap.className='number-step';const arrows=document.createElement('span');arrows.className='number-arrows';for(const delta of [1,-1]){const b=document.createElement('button');b.type='button';b.textContent=delta>0?'▲':'▼';b.setAttribute('aria-label',(input.getAttribute('aria-label')||input.closest('label')?.textContent||'숫자')+(delta>0?' 증가':' 감소'));b.onclick=()=>{let value=num(input.value)+delta;if(input.min!=='')value=Math.max(num(input.min),value);if(input.max!=='')value=Math.min(num(input.max),value);input.value=String(value);input.dispatchEvent(new Event('change',{bubbles:true}));};arrows.append(b);}input.replaceWith(wrap);wrap.append(input,arrows);});}
+function decorateNumbers(root=document){root.querySelectorAll('input[type="number"]').forEach(input=>{if(input.matches('[data-k="hourlyRate"]')||input.closest('.step-wrap,.number-step'))return;const wrap=document.createElement('span');wrap.className='number-step';const arrows=document.createElement('span');arrows.className='number-arrows';for(const delta of [1,-1]){const b=document.createElement('button');b.type='button';b.textContent=delta>0?'▲':'▼';b.setAttribute('aria-label',(input.getAttribute('aria-label')||input.closest('label')?.textContent||'숫자')+(delta>0?' 증가':' 감소'));b.onclick=()=>{let value=num(input.value)+delta;if(input.min!=='')value=Math.max(num(input.min),value);if(input.max!=='')value=Math.min(num(input.max),value);input.value=String(value);input.dispatchEvent(new Event('change',{bubbles:true}));};arrows.append(b);}input.replaceWith(wrap);wrap.append(input,arrows);});}
 const renderWithDecorations=renderAll;renderAll=function(){renderWithDecorations();decorateNumbers();};
 
 renderBonus=function(){const w=workerInfo();$('bonusBox').innerHTML='다음 일꾼 증가: '+(w.next===null||w.next===undefined?'최대 레벨':w.next+'레벨')+(app.settings.wonder==='호루스의 신전'?'<br>데벤 생산 보너스 +'+fmtPct(horusDebenBonus())+' · 파피루스 생산량은 고대 이집트 이벤트 기준입니다.':'');};
@@ -1877,7 +2105,10 @@ function syncDetailControls(group,name){
  const fieldKey=resource?'resourceDetailK':'detailK';
  rows.querySelectorAll(resource?'[data-resource-detail-index]':'[data-detail-index]').forEach((row,i)=>{
   row.querySelectorAll('input,select').forEach(el=>{const label={lv:'레벨',mode:'생산 방식',count:'건물 수',irrigation:'행복도',hours:'운영 시간'}[el.dataset[fieldKey]]||'입력';el.setAttribute('aria-label',name+' 구성 '+(i+1)+' '+label);});
-  const remove=row.querySelector('.detail-remove');if(remove)remove.setAttribute('aria-label',name+' 구성 '+(i+1)+' 삭제');
+  const remove=row.querySelector('.detail-remove');if(remove){
+   remove.setAttribute('aria-label',name+' 구성 '+(i+1)+' 삭제');
+   remove.disabled=!d.enabled||d.rows.length<=1;
+  }
   row.querySelectorAll('.step-btn').forEach(button=>{const input=button.closest('.step-wrap')?.querySelector('input');button.setAttribute('aria-label',(input?.getAttribute('aria-label')||name)+(Number(button.dataset.delta)>0?' 증가':' 감소'));});
  });
  const add=document.getElementById(prefix+'Add');add.disabled=!d.enabled||d.rows.length>=20;
@@ -1899,4 +2130,4 @@ document.addEventListener('keydown',e=>{
 
 
 loadState();selfCheck();renderAll();saveState();initializeNavigation();
-</script><script src="photo-digit-patterns.js?v=20261102-1" defer></script><script src="photo-patterns.js?v=20261102-1" defer></script><script src="photo-vision.js?v=20261102-1" defer></script><script src="photo-import.js?v=20261204" defer></script><script src="update-check.js?v=20261123"></script></body></html>
+</script><script src="photo-digit-patterns.js?v=20261102-1" defer></script><script src="photo-patterns.js?v=20261102-1" defer></script><script src="photo-vision.js?v=20261102-1" defer></script><script src="photo-import.js?v=20261204b" defer></script><script src="update-check.js?v=20261123"></script></body></html>
