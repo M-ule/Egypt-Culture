@@ -13,8 +13,7 @@
   #panel-prod.expanded #productionSections #tProduct tbody td.unused-material { display: none !important; }
   #productionSections tbody td.num.calc { overflow-wrap: anywhere; }
 
-  .quest-rewards > label { flex: 1; }
-  .quest-rewards > label > span { display: grid; }
+  .quest-reward-options > label > span { display: grid; }
   .quest-rewards strong { font-size: 14px; }
   .quest-rewards small { font-size: 12px; }
   #goalRawNeeds { gap: 5px; }
@@ -22,7 +21,6 @@
   #panel-wonder #goalTable tbody td:first-child { min-height: 40px; }
   #panel-wonder:not(.expanded) #goalTable tbody td:nth-child(2),
   #panel-wonder:not(.expanded) #goalTable tbody td:last-child { min-height: 62px; }
-  #goalTable .quest-reward-badge { display: inline-block; margin: 0 0 0 5px; white-space: nowrap; }
   #panel-wonder.expanded #sleepTable tbody td:nth-child(2) { grid-column: 1; grid-row: 2; }
   #panel-wonder.expanded #sleepTable tbody td:last-child { grid-column: 2; grid-row: 2; }
   #panel-wonder.expanded #powerTable tbody td:first-child { grid-column: 1; }

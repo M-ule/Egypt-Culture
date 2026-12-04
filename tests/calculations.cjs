@@ -307,7 +307,7 @@ test('verified product quest rewards reduce the wonder gap without changing inve
  a.state.products[scroll].stock=12;
  const before=a.productTargetNeed(scroll),beforeRaw=a.targetRawRequirementTo(raw,8),beforeReach=a.maxReachResourceLevel();
  assert(before>0);
- a.state.settings.nileQuestRewards['아부심벨']=true;
+ a.state.settings.productQuestRewards['아부심벨']={nileCrossing:true};
  assert.equal(a.plannedProductStock(scroll),812);
  assert.equal(a.plannedProductStock(ankh),600);
  assert.equal(a.state.products[scroll].stock,12);
@@ -331,6 +331,26 @@ test('quest selection survives saved state and only affects the chosen eligible 
  assert.equal(a.productQuestBonus(scroll),800);
  a.reset();
  assert.equal(a.productQuestBonus(scroll),0);
+});
+
+test('final stretch rewards are independent, persist, and reduce advanced product requirements', () => {
+ const a=load();a.reset();
+ const dress='예복',mask='황금 가면',scroll='파피루스 두루마리';
+ a.state.wonder.cur=20;a.state.wonder.tgt=40;
+ const before=a.productTargetNeed(dress);
+ assert(before>0);
+ a.state.settings.productQuestRewards['아부심벨']={finalStretch:true,nileCrossing:false};
+ a.restore(JSON.parse(JSON.stringify(a.state)));
+ assert.equal(a.productQuestBonus(dress),5000);
+ assert.equal(a.productQuestBonus(mask),3300);
+ assert.equal(a.productQuestBonus(scroll),0);
+ assert.equal(a.productTargetNeed(dress),Math.max(0,before-5000));
+ assert.equal(a.state.products[dress].stock,0);
+ a.state.settings.productQuestRewards['아부심벨'].nileCrossing=true;
+ assert.equal(a.productQuestBonus(scroll),800);
+ assert.equal(a.productQuestBonus(mask),3300);
+ a.state.settings.wonder='호루스의 신전';
+ assert.equal(a.productQuestBonus(mask),0);
 });
 
 test('mixed home levels contribute their own rate and survive the city save format', () => {
