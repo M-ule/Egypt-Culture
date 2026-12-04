@@ -41,9 +41,15 @@ function digits(map,box,kind,skipFirst=false){const x0=Math.max(0,Math.floor(box
  if(!chosen||chosen.score<.85||margin<.08){const generic=Object.entries(window.EgyptSharedDigits||{}).map(([text,variants])=>({text,score:Math.max(...variants.map(rows=>sharedScore(tight,rows)))})).sort((a,b)=>b.score-a.score);if(generic[0]?.score>=.80&&generic[0].score-(generic[1]?.score||0)>=.08){chosen=generic[0];margin=generic[0].score-(generic[1]?.score||0);}}
  if(!chosen||chosen.score<.60||margin<.05)return null;text+=shapeDigit(kind,tight,chosen.text);confidence=Math.min(confidence,chosen.score);}
 
+ // Unsuffixed HUD amounts are whole numbers. A small mark between groups of
+ // three digits is a thousands separator, even when its tail is clipped.
+ if(kind==='top'&&!/[KM]$/.test(text)&&text.includes('.')){
+  if(!/^\d{1,3}(?:\.\d{3})+$/.test(text))return null;
+  text=text.replaceAll('.','');
+ }
  const match=text.match(/^(\d+(?:\.\d+)?)([KM])?$/);if(!match)return null;return {value:Number(match[1])*(match[2]==='K'?1000:match[2]==='M'?1000000:1),confidence};
 }
-function badge(image,anchor,dark){const {data,width:w,height:h}=image,x0=Math.max(0,anchor.x+75),y0=Math.max(0,anchor.y-65),rw=Math.min(57,w-x0),rh=Math.min(65,h-y0),mask=new Uint8Array(rw*rh),groups=[];
+function badge(image,anchor){const {data,width:w,height:h}=image,x0=Math.max(0,anchor.x+75),y0=Math.max(0,anchor.y-65),rw=Math.min(57,w-x0),rh=Math.min(65,h-y0),mask=new Uint8Array(rw*rh),groups=[];
  for(let y=0;y<rh;y++)for(let x=0;x<rw;x++){const p=((y0+y)*w+x0+x)*4,r=data[p],g=data[p+1],b=data[p+2];mask[y*rw+x]=+(r>190&&g>105&&g<200&&b<95);}
  for(let i=0;i<mask.length;i++){if(!mask[i])continue;const queue=[i];mask[i]=0;let minX=rw,minY=rh,maxX=0,maxY=0;for(let k=0;k<queue.length;k++){const n=queue[k],x=n%rw,y=Math.floor(n/rw);minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);for(const [dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,yy=y+dy;if(xx>=0&&xx<rw&&yy>=0&&yy<rh&&mask[yy*rw+xx]){mask[yy*rw+xx]=0;queue.push(yy*rw+xx);}}}if(queue.length>180&&maxX-minX>15&&maxY-minY>18)groups.push({minX:x0+minX,maxX:x0+maxX,minY:y0+minY,maxY:y0+maxY,size:queue.length});}
  let initial=null;if(groups.length){const b=groups.sort((a,b)=>b.size-a.size)[0],left=b.minX+13;const box={x:left,y:b.minY+6,w:b.maxX-2-left,h:20};initial={...readNumber(image,box,'badge'),box};}
@@ -63,14 +69,48 @@ function badge(image,anchor,dark){const {data,width:w,height:h}=image,x0=Math.ma
  }
  return initial||{value:1,confidence:.8,needsReview:false,candidates:[1]};
 }
-function topStocks(image){const {data,width:w,height:h}=image,out=[],map=bitmap(image,'top');
- for(const icon of patterns.icons){let best=null;for(let y=0;y<Math.min(70,h-icon.h);y+=2)for(let x=0;x<w-icon.w;x+=2){let error=0,failed=false;for(const p of icon.points){const n=((y+p[1])*w+x+p[0])*4;error+=Math.abs(data[n]-p[2])+Math.abs(data[n+1]-p[3])+Math.abs(data[n+2]-p[4]);if(error>icon.points.length*3*18){failed=true;break;}}if(!failed&&(!best||error<best.error))best={x,y,error};}
- if(!best)continue;const n=readNumber(image,{x:best.x+icon.w+5,y:best.y+8,w:62,h:19},'top');out.push({target:icon.id,...n,box:{x:best.x+icon.w+5,y:best.y+8,w:62,h:19},numberKind:'top'});}return out;
+function topStocks(image){
+ const {data,width:w,height:h}=image,out=[];
+ for(const icon of patterns.icons){
+  let best=null;
+  for(let y=0;y<Math.min(70,h-icon.h);y+=2)for(let x=0;x<w-icon.w;x+=2){
+   let error=0;
+   for(const [dx,dy,r,g,b] of icon.points){
+    const n=((y+dy)*w+x+dx)*4;
+    error+=Math.abs(data[n]-r)+Math.abs(data[n+1]-g)+Math.abs(data[n+2]-b);
+    if(error>icon.points.length*3*18)break;
+   }
+   if(error<=icon.points.length*3*18&&(!best||error<best.error))best={x,y,error};
+  }
+  if(!best)continue;
+  const box={x:best.x+icon.w+5,y:best.y+8,w:62,h:19};
+  const normal=readNumber(image,box,'top');
+  // The next resource icon can enter the last pixels of a fixed-width crop.
+  // Trim that edge, keeping the expected span for all the number's glyphs.
+  const narrow={...box,x:box.x-2,w:box.w-2};
+  const recovery=normal.value===null?readNumber(image,narrow,'top'):null;
+  const useRecovery=recovery?.needsReview===false;
+  out.push({target:icon.id,...(useRecovery?recovery:normal),box:useRecovery?narrow:box,numberKind:'top'});
+ }
+ return out;
 }
-function recognize(image,kind){const light=bitmap(image,'light'),dark=bitmap(image,'dark'),anchors=patterns.names.filter(p=>(kind==='buildings')===(p.kind==='light')).flatMap(p=>locate(p.kind==='light'?light:dark,p)),out=[];const unique=anchors.filter(a=>!anchors.some(b=>b!==a&&b.id===a.id&&Math.abs(b.x-a.x)<15&&Math.abs(b.y-a.y)<15&&(b.score>a.score||b.score===a.score&&anchors.indexOf(b)<anchors.indexOf(a))));
+function hasResourceBar(rows){
+ const [deben,papyrus,gold]=['deben','파피루스','금'].map(name=>rows.find(r=>r.target===name)?.box);
+ return !!(deben&&papyrus&&gold&&
+  Math.max(deben.y,papyrus.y,gold.y)-Math.min(deben.y,papyrus.y,gold.y)<=6&&
+  papyrus.x-deben.x>=80&&papyrus.x-deben.x<=145&&gold.x-papyrus.x>=80&&gold.x-papyrus.x<=145);
+}
+function recognize(image,kind,header=null){const light=kind==='buildings'?bitmap(image,'light'):null,dark=kind==='stocks'?bitmap(image,'dark'):null,anchors=patterns.names.filter(p=>(kind==='buildings')===(p.kind==='light')).flatMap(p=>locate(p.kind==='light'?light:dark,p)),out=[];const unique=anchors.filter(a=>!anchors.some(b=>b!==a&&b.id===a.id&&Math.abs(b.x-a.x)<15&&Math.abs(b.y-a.y)<15&&(b.score>a.score||b.score===a.score&&anchors.indexOf(b)<anchors.indexOf(a))));
  for(const a of unique){if(kind==='stocks'){const box={x:a.x,y:a.y+23,w:Math.max(100,a.w),h:24},n=readNumber(image,box,'dark');out.push({target:a.id,...n,anchor:a,box,numberKind:'dark'});continue;}
- const lvBox={x:a.x+32,y:a.y+26,w:14,h:21},lv=readNumber(image,lvBox,'light'),count=badge(image,a,dark);out.push({building:a.id,lv:lv?.value??null,count:count?.value??null,lvReading:lv,countReading:count,anchor:a,lvBox});}
- if(kind==='stocks')out.push(...topStocks(image));else{const hints=(patterns.levelLabels||[]).flatMap(p=>locate(light,p)).filter(h=>h.y>80);out.needsOCR=hints.some(h=>!unique.some(a=>Math.abs(a.x-h.x)<15&&Math.abs(a.y+29-h.y)<10));}return out;
+ const lvBox={x:a.x+32,y:a.y+26,w:14,h:21},lv=readNumber(image,lvBox,'light'),count=badge(image,a);out.push({building:a.id,lv:lv?.value??null,count:count?.value??null,lvReading:lv,countReading:count,anchor:a,lvBox});}
+ if(kind==='stocks')out.push(...(header??topStocks(image)));else{const hints=(patterns.levelLabels||[]).flatMap(p=>locate(light,p)).filter(h=>h.y>80);out.needsOCR=hints.some(h=>!unique.some(a=>Math.abs(a.x-h.x)<15&&Math.abs(a.y+29-h.y)<10));}return out;
 }
-window.EgyptPhotoVision={recognize,consensus,readNumber};
+function recognizeScreen(image){
+ const header=topStocks(image);
+ if(hasResourceBar(header))return {kind:'stocks',rows:recognize(image,'stocks',header)};
+ const buildings=recognize(image,'buildings');
+ if(buildings.length||buildings.needsOCR)return {kind:'buildings',rows:buildings};
+ return {kind:'stocks',rows:recognize(image,'stocks',header)};
+}
+window.EgyptPhotoVision={recognize,recognizeScreen,consensus,readNumber};
 })();

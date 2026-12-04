@@ -51,10 +51,9 @@ test('one file input handles overlapping building pages, a stock photo and a fai
   toDataURL:()=> 'data:image/png;base64,AA',
   getContext:()=>({drawImage(){},fillRect(){},getImageData:()=>({name:currentFile})}),
  });
- env.window.EgyptPhotoVision={recognize:(img,kind)=>{
-  if(kind==='buildings')return img.name.startsWith('building')?[{building:'channel',lv:4,count:2,anchor:{x:0,y:50}}]:[];
-  return [{target:'금',value:12345,numberKind:'dark'}];
- }};
+ env.window.EgyptPhotoVision={recognizeScreen:img=>img.name.startsWith('building')
+  ?{kind:'buildings',rows:[{building:'channel',lv:4,count:2,anchor:{x:0,y:50}}]}
+  :{kind:'stocks',rows:[{target:'금',value:12345,numberKind:'dark'}]}};
  get('photoFiles').files=[
   ...['building 1','building 2','stocks'].map(name=>({type:'image/png',name,size:100})),
   {type:'text/plain',name:'invalid',size:1},

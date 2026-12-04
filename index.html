@@ -947,7 +947,7 @@ button.detail-badge:hover{background:#eee2b3}
  #productionSections .production-section-title{gap:4px}
  #goalQuestRewards label{padding:6px 8px}
 }
-</style></head><body><main><h1>이집트 문명 시뮬레이터</h1><div class="legend muted"><span class="chip"></span>노란 칸에 입력</div><nav class="tabs" aria-label="계산기 탭"><button class="tab active" data-tab="prod">생산 계산기</button><button class="tab" data-tab="wonder">불가사의 목표</button><button class="tab" data-tab="city">도시 관리</button></nav><section id="panel-prod" class="panel active"><nav class="mobile-section-nav" aria-label="생산 계산기 섹션 바로가기"><a href="#stage0">기초 자원</a><a href="#stage2">상품</a></nav><div class="card" id="prodSettings">
+</style><link rel="stylesheet" href="mobile-layout.css?v=20261204"></head><body><main><h1>이집트 문명 시뮬레이터</h1><div class="legend muted"><span class="chip"></span>노란 칸에 입력</div><nav class="tabs" aria-label="계산기 탭"><button class="tab active" data-tab="prod">생산 계산기</button><button class="tab" data-tab="wonder">불가사의 목표</button><button class="tab" data-tab="city">도시 관리</button></nav><section id="panel-prod" class="panel active"><nav class="mobile-section-nav" aria-label="생산 계산기 섹션 바로가기"><a href="#stage0">기초 자원</a><a href="#stage2">상품</a></nav><div class="card" id="prodSettings">
 <div class="sectionbar production-settings-head"><h2>생산 설정 <button type="button" class="info-tip" data-tip="건물 구성과 운영 시간으로 생산량을 계산합니다. 건물 수는 소수점 입력이 가능합니다. 원료·일꾼 부족은 자동 반영되지 않으므로 잔여량과 도시 관리에서 확인하세요." data-help-extra="bonusBox" aria-label="생산 설정 설명">i</button></h2>
 <div class="production-settings-actions">
 <button id="photoImportBtn" type="button">사진으로 입력</button>
@@ -1283,7 +1283,8 @@ function productRow(name){
   const hoursCell=detail?'<td class="calc detail-active-cell">상세</td>':'<td class="input-cell">'+stepper('hours',s.hours,'기본')+'</td>';
   return '<tr data-group="products" data-name="'+name+'"><td class="name">'+displayName(name)+productQuestBadge(name)+(detail?'<button type="button" class="detail-badge" data-open-composition="'+name+'" aria-label="'+displayName(name)+' 상세 설정 수정">상세 수정</button>':'')+'</td>'+levelCell+modeCell+bldgCell+happyCell+hoursCell+
     '<td class="input-cell"><input type="number" class="stock-input" data-k="stock" value="'+s.stock+'" step="1"></td><td class="num calc">'+fmtQty(out)+'</td>'+
-    '<td class="num calc">'+fmtRequiredQty(productUse(name,'currency'))+'</td><td class="num calc">'+fmtRequiredQty(productUse(name,'파피루스'))+'</td><td class="num calc">'+fmtRequiredQty(productUse(name,'금'))+'</td></tr>'
+    '<td class="num calc">'+fmtRequiredQty(productUse(name,'currency'))+'</td>'+resourceOrder.map(raw=>'<td class="num calc '+(raw===rawForProduct[name]?'primary-material':'unused-material')+'">'+
+     fmtRequiredQty(productUse(name,raw))+'</td>').join('')+'</tr>'
 }
 function renderTables(){
   const rateHeader=document.querySelector('#tResource thead th:nth-child(2)');
@@ -2130,4 +2131,4 @@ document.addEventListener('keydown',e=>{
 
 
 loadState();selfCheck();renderAll();saveState();initializeNavigation();
-</script><script src="photo-digit-patterns.js?v=20261102-1" defer></script><script src="photo-patterns.js?v=20261102-1" defer></script><script src="photo-vision.js?v=20261102-1" defer></script><script src="photo-import.js?v=20261204b" defer></script><script src="update-check.js?v=20261123"></script></body></html>
+</script><script src="photo-digit-patterns.js?v=20261102-1" defer></script><script src="photo-patterns.js?v=20261102-1" defer></script><script src="photo-vision.js?v=20261204c" defer></script><script src="photo-import.js?v=20261204c" defer></script><script src="update-check.js?v=20261123"></script></body></html>

@@ -84,7 +84,7 @@ function render(){
   const f=fields[0],building=BUILDINGS.find(b=>b.id===f.building);
   const label=building?.name||f.label;
   const certain=fields.every(g=>g.value!==null&&!g.needsReview);
-  return '<tr><td><input type="checkbox" data-photo-check="'+f.index+'" '+(certain?'checked ':'')+'aria-label="'+safeText(label)+' 적용"></td><td>'+safeText(label)+
+  return '<tr><td><label class="photo-select"><input type="checkbox" data-photo-check="'+f.index+'" '+(certain?'checked ':'')+'aria-label="'+safeText(label)+' 적용"></label></td><td>'+safeText(label)+
    (certain?'':'<small class="photo-caution">추가 확인 필요</small>')+'</td><td><div class="photo-readings">'+
    fields.map(g=>'<div>'+reviewField(g)+'</div>').join('')+'</div></td></tr>';
  }).join('')+'</tbody></table><p class="photo-description">원본과 비교한 뒤 적용할 항목에 체크하세요.</p>':'';
@@ -118,11 +118,10 @@ async function scanPhoto(file,source){
   const ctx=canvas.getContext('2d',{willReadFrequently:true});
   ctx.drawImage(image,0,0,canvas.width,canvas.height);
   await new Promise(resolve=>setTimeout(resolve,0));
-  const pixels=ctx.getImageData(0,0,canvas.width,canvas.height),recognize=window.EgyptPhotoVision?.recognize;
-  const buildings=recognize?.(pixels,'buildings')||[];
-  const stocks=buildings.length?[]:recognize?.(pixels,'stocks')||[];
-  const isBuilding=buildings.length>0||buildings.needsOCR;
-  const visual=isBuilding?buildings:stocks;
+  const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);
+  const {kind,rows:visual}=window.EgyptPhotoVision?.recognizeScreen(pixels)||{kind:'stocks',rows:[]};
+  const isBuilding=kind==='buildings';
+  const stocks=visual.filter(f=>f.numberKind==='dark');
   const withSource=f=>({...f,source,group:f.group?source+'_'+f.group:undefined});
   const local=visualEntries(visual,isBuilding?'buildings':'stocks').map(withSource);
   for(const f of local){
@@ -130,12 +129,12 @@ async function scanPhoto(file,source){
    if(cv)f.preview=cv.toDataURL('image/png');
   }
   findings.push(...local);
-  if(!visual.length||visual.needsOCR||(!isBuilding&&!stocks.some(f=>f.numberKind==='dark'))||local.some(f=>f.value===null||f.needsReview)){
+  if(!visual.length||visual.needsOCR||(!isBuilding&&!stocks.length)||local.some(f=>f.value===null||f.needsReview)){
    try{
     const w=await engine();
     await refineNumbers(w,canvas,local);
     const {data}=await w.recognize(canvas),lines=data.lines||[];
-    const additions=isBuilding||!stocks.some(f=>f.numberKind==='dark')
+    const additions=isBuilding||!stocks.length
      ?parseBuildingLines(lines,canvas.width,canvas.height):[];
     if(!isBuilding&&additions.some(f=>f.field==='lv'&&f.value!==null)){
      findings=findings.filter(f=>f.source!==source);
