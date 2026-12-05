@@ -13,7 +13,7 @@ test('one checkbox reviews both building fields and only certain readings are se
  api.render();
  const html=get('photoReview').innerHTML;
  assert.equal((html.match(/data-photo-check=/g)||[]).length,2);
- assert.match(html,/data-photo-check="0" aria-label="수로 적용"/);
+ assert.match(html,/data-photo-check="0" disabled aria-label="수로 적용"/);
  assert.match(html,/data-photo-check="2" checked/);
  assert.match(html,/data-photo-value="0" value="3"/);
  assert.match(html,/data-photo-value="1" value=""/);
@@ -34,7 +34,7 @@ test('conflicting inventory photos expose candidates without selecting an amount
  api.mergeStockPages();api.render();
  assert.equal(api.getRows().length,1);
  assert.deepEqual([...api.getRows()[0].candidates],[100,200]);
- assert.match(get('photoReview').innerHTML,/data-photo-check="0" aria-label/);
+ assert.match(get('photoReview').innerHTML,/data-photo-check="0" disabled aria-label/);
 });
 
 test('one file input handles overlapping building pages, a stock photo and a failed image',async()=>{
@@ -103,4 +103,40 @@ test('home photo retains separate levels, combines matching levels and preserves
  assert.equal(home.lv,5);
  assert.equal(app.city.photoGroups[id],undefined);
  assert.equal(api.matchBuilding('호화 금광').id,'premiumGold');
+});
+
+
+test('check all skips incomplete rows and applies only selected levels and inventory',()=>{
+ const id='Irrigation_Channel';
+ const app={city:{manual:{[id]:4},photoGroups:{[id]:[{lv:3,count:4}]}},resources:{금:{stock:9}},products:{앙크:{stock:20}}};
+ const {api,get,env}=harness(app);
+ const card=(group,lv,count)=>[{kind:'building',building:'channel',group,field:'lv',value:lv},{kind:'building',building:'channel',group,field:'count',value:count}];
+ api.setRows([...card('a',4,7),...card('b',3,null),{kind:'stock',target:'금',value:66843},{kind:'stock',target:'앙크',value:2812}]);
+ api.render();
+ const boxes=[{checked:false,disabled:false},{checked:false,disabled:true},{checked:false,disabled:false},{checked:false,disabled:false}];
+ const ids=new Map([0,2,4,5].map((id,i)=>[id,boxes[i]]));
+ const fields=['4','7','3','','66843','2812'];
+ const review=get('photoReview');
+ review.querySelectorAll=selector=>selector.includes(':not')?boxes.filter(box=>!box.disabled):boxes;
+ review.querySelector=selector=>{
+  const index=Number(selector.match(/"(\d+)"/)[1]);
+  return selector.includes('photo-check')?ids.get(index):{value:fields[index]};
+ };
+ env.resourceOrder=['금'];
+ env.cityData=()=>({buildings:[{id}]});
+ env.cityGroups=()=>[{lv:3,n:4}];
+ env.renderAll=()=>{};
+ let saves=0;env.saveState=()=>{saves++;};
+ get('photoImportDialog').close=()=>{};
+ get('photoCheckAll').onclick();
+ assert.deepEqual(boxes.map(box=>box.checked),[true,false,true,true]);
+ boxes[3].checked=false;
+ review.onchange();
+ get('photoApply').onclick();
+ assert.equal(saves,1);
+ assert.deepEqual(JSON.parse(JSON.stringify(app.city.photoGroups[id])),[{lv:4,count:7},{lv:3,count:4}]);
+ assert.equal(app.city.manual[id],11);
+ assert.equal(app.resources.금.stock,66843);
+ assert.equal(app.products.앙크.stock,20);
+ assert.match(get('resetStatus').textContent,/선택한 2개 항목/);
 });

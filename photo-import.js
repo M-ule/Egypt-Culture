@@ -30,7 +30,7 @@ async function refineNumbers(w,canvas,rows){
  await w.setParameters({tessedit_char_whitelist:'0123456789.,KkMm',tessedit_pageseg_mode:'7'});
  try{for(const f of rows){if(!f.box||f.value!==null&&!f.needsReview)continue;const readings=[];for(const mode of ['original',f.numberKind==='dark'?'dark':'light']){const cv=numberCrop(canvas,f.box,mode);if(!cv)continue;const text=(await w.recognize(cv)).data.text.trim(),n=quantity(text);if(n!==null&&(f.kind!=='building'||Number.isInteger(n))&&(f.field!=='lv'||Number.isInteger(n)&&n>=1&&n<=6))readings.push(n);}
  const candidates=[...new Set([...(f.candidates||[]),...(f.value===null?[]:[f.value]),...readings])];f.candidates=candidates;
- if(readings.length===2&&readings[0]===readings[1]){if(f.value===null||candidates.includes(readings[0])){f.value=readings[0];f.candidates=[readings[0]];f.needsReview=false;}else f.needsReview=true;}else if(candidates.length){if(f.value===null&&candidates.length===1)f.value=candidates[0];f.needsReview=true;}
+ if(readings.length===2&&readings[0]===readings[1]){if(candidates.length===1){f.value=readings[0];f.candidates=[readings[0]];f.needsReview=false;}else f.needsReview=true;}else if(candidates.length){if(f.value===null&&candidates.length===1)f.value=candidates[0];f.needsReview=true;}
  }}finally{await w.setParameters({tessedit_char_whitelist:'',tessedit_pageseg_mode:'11'});}
 }
 function mergeFindings(additions){for(const f of additions){const prior=findings.find(p=>p.source===f.source&&(f.kind==='stock'?p.kind==='stock'&&p.target===f.target:p.building===f.building&&p.field===f.field&&Math.abs((p.anchor?.y0||0)-(f.anchor?.y0||0))<25&&Math.abs((p.anchor?.x0||0)-(f.anchor?.x0||0))<25));if(!prior){findings.push(f);continue;}if(f.value===null||f.value===undefined)continue;if(prior.value===null||prior.value===undefined){prior.value=f.value;prior.needsReview=!!f.needsReview;}else if(prior.value!==f.value){prior.needsReview=true;prior.candidates=[...new Set([prior.value,f.value,...(prior.candidates||[])])];}}}
@@ -70,11 +70,12 @@ function validReading(f,value){
  const n=quantity(value);
  return n!==null&&(f.kind!=='building'||Number.isInteger(n))&&(f.field!=='lv'||n>=1&&n<=6);
 }
+function initialReviewValue(f){return f.needsReview&&f.candidates?.length>1?'':f.value??'';}
 function reviewField(f){
  const i=f.index,label=f.field==='lv'?'레벨':f.field==='count'?'수량':'보유량';
  const options=f.candidates?.length&&(f.needsReview||f.candidates.length>1)
-  ?'<div class="photo-candidates">'+f.candidates.map(n=>'<button type="button" data-photo-pick="'+i+'" data-photo-number="'+n+'" aria-pressed="'+(f.value===n)+'">'+n+'</button>').join('')+'</div>':'';
- return '<label class="photo-reading"><span>'+label+'</span><input type="text" inputmode="'+(f.kind==='building'?'numeric':'decimal')+'" placeholder="직접 입력" data-photo-value="'+i+'" value="'+(f.value??'')+'"></label>'+options+
+  ?'<div class="photo-candidates">'+f.candidates.map(n=>'<button type="button" data-photo-pick="'+i+'" data-photo-number="'+n+'" aria-pressed="'+(initialReviewValue(f)===n)+'">'+n+'</button>').join('')+'</div>':'';
+ return '<label class="photo-reading"><span>'+label+'</span><input type="text" inputmode="'+(f.kind==='building'?'numeric':'decimal')+'" placeholder="직접 입력" data-photo-value="'+i+'" value="' +initialReviewValue(f)+'"></label>'+options+
   (f.preview?'<img class="photo-preview" src="'+f.preview+'" alt="'+label+' 원본 숫자 확대">':'');
 }
 function render(){
@@ -83,12 +84,14 @@ function render(){
  groups.map(fields=>{
   const f=fields[0],building=BUILDINGS.find(b=>b.id===f.building);
   const label=building?.name||f.label;
-  const certain=fields.every(g=>g.value!==null&&!g.needsReview);
-  return '<tr><td><label class="photo-select"><input type="checkbox" data-photo-check="'+f.index+'" '+(certain?'checked ':'')+'aria-label="'+safeText(label)+' 적용"></label></td><td>'+safeText(label)+
+  const complete=completeGroup(fields)&&fields.every(g=>validReading(g,initialReviewValue(g)));
+  const certain=complete&&fields.every(g=>!g.needsReview);
+  return '<tr><td><label class="photo-select"><input type="checkbox" data-photo-check="'+f.index+'" '+(certain?'checked ':'')+(complete?'':'disabled ')+'aria-label="'+safeText(label)+' 적용"></label></td><td>'+safeText(label)+
    (certain?'':'<small class="photo-caution">추가 확인 필요</small>')+'</td><td><div class="photo-readings">'+
    fields.map(g=>'<div>'+reviewField(g)+'</div>').join('')+'</div></td></tr>';
  }).join('')+'</tbody></table><p class="photo-description">원본과 비교한 뒤 적용할 항목에 체크하세요.</p>':'';
- el('photoApply').disabled=!groups.length;
+ el('photoReviewActions').hidden=!groups.length;
+ syncReviewActions();
  el('photoWorkshopHelp').hidden=!findings.some(f=>f.building==='press'||f.building==='smith');
 }
 function mergeStockPages(){
@@ -170,7 +173,7 @@ async function scan(){
   const groups=reviewGroups();
   const message=groups.length?'인식 항목 '+groups.length+'개 · 사진과 비교한 뒤 적용하세요.':'읽을 수 있는 건물과 보유량이 없습니다.';
   status([message,...errors].join(' / '),!findings.length);
- }finally{busy=false;el('photoScan').disabled=false;syncClear();}
+ }finally{busy=false;el('photoScan').disabled=false;syncClear();syncReviewActions();}
 }
 function applyResourceBuildings(name,rows){
  const source=app.resources[name],detail=app.resourceDetails[name];
@@ -196,31 +199,71 @@ function applyPhotoHome(id,rows){
  if(groups.length>1)app.city.photoGroups[id]=groups;
  else delete app.city.photoGroups[id];
 }
+function completeGroup(fields){
+ return fields[0].kind==='stock'||(fields.some(f=>f.field==='lv')&&fields.some(f=>f.field==='count'));
+}
+function reviewValue(index){return el('photoReview').querySelector('[data-photo-value="'+index+'"]');}
+function reviewCheck(index){return el('photoReview').querySelector('[data-photo-check="'+index+'"]');}
+function syncReviewActions(){
+ const boxes=[...el('photoReview').querySelectorAll('[data-photo-check]')];
+ el('photoCheckAll').disabled=busy||!boxes.some(box=>!box.disabled);
+ el('photoApply').disabled=busy||!boxes.some(box=>box.checked&&!box.disabled);
+}
+function updateReviewField(index){
+ const fields=reviewGroups().find(group=>group.some(f=>f.index===index));
+ if(!fields)return;
+ const box=reviewCheck(fields[0].index);
+ box.disabled=!completeGroup(fields)||!fields.every(f=>validReading(f,reviewValue(f.index)?.value??''));
+ if(box.disabled)box.checked=false;
+ syncReviewActions();
+}
 function apply(){
  if(busy)return;
- const included=new Set([...document.querySelectorAll('[data-photo-check]:checked')].map(box=>Number(box.dataset.photoCheck)));
- const selected=[];
+ const groups=new Map(),stocks=new Map(),skippedBuildings=new Set();
+ let applied=0;
  for(const fields of reviewGroups()){
-  if(!included.has(fields[0].index))continue;
-  for(const f of fields){
-   const value=document.querySelector('[data-photo-value="'+f.index+'"]').value;
-   if(!validReading(f,value)){status(f.label+' 값을 확인하세요.',true);return;}
-   selected.push({...f,value:quantity(value)});
+  const first=fields[0],box=reviewCheck(first.index);
+  const values=fields.map(f=>quantity(reviewValue(f.index)?.value??''));
+  const ready=box?.checked&&!box.disabled&&completeGroup(fields)&&fields.every((f,i)=>validReading(f,values[i]??''));
+  if(!ready){
+   if(first.kind==='building')skippedBuildings.add(first.building);
+   continue;
+  }
+  applied++;
+  if(first.kind==='stock'){stocks.set(first.target,values[0]);continue;}
+  if(!groups.has(first.building))groups.set(first.building,[]);
+  groups.get(first.building).push(Object.fromEntries(fields.map((f,i)=>[f.field,values[i]])));
+ }
+ if(!applied){status('적용할 항목에 체크해 주세요.',true);return;}
+ for(const [target,value] of stocks){
+  if(target==='deben')app.city.debenStock=value;
+  else app[resourceOrder.includes(target)?'resources':'products'][target].stock=value;
+ }
+ app.city.photoGroups??={};
+ for(const [id,selected] of groups){
+  const b=BUILDINGS.find(b=>b.id===id);
+  let rows=selected;
+  if(skippedBuildings.has(id)){
+   const building=cityData().buildings.find(config=>config.id===(b.home||b.city));
+   const levels=new Set(selected.map(row=>row.lv));
+   const previous=building?cityGroups(building):[];
+   rows=[...selected,...previous.filter(row=>row.n>0&&!levels.has(row.lv)).map(row=>({lv:row.lv,count:row.n}))];
+  }
+  if(b.home)applyPhotoHome(b.home,rows);
+  else if(b.resource){
+   applyResourceBuildings(b.resource,rows);
+   delete app.city.manual[b.city];delete app.city.photoGroups[b.city];
+  }else{
+   app.city.manual[b.city]=rows.reduce((sum,row)=>sum+row.count,0);
+   app.city.photoGroups[b.city]=rows.map(row=>({lv:row.lv,count:row.count}));
   }
  }
- if(!selected.length){status('확인한 항목에 체크해 주세요.',true);return;}
-
-const groups=new Map(),stocks=new Set();for(const f of selected){if(f.kind==='stock'){if(stocks.has(f.target)){status('같은 보유량은 하나만 선택하세요.',true);return;}stocks.add(f.target);continue;}const k=f.group||f.building;if(!groups.has(k))groups.set(k,{building:f.building});groups.get(k)[f.field]=f.value;}
-for(const g of groups.values())if(g.lv===undefined||g.count===undefined){status('건물은 같은 항목의 레벨과 수량을 함께 선택하세요.',true);return;}
-for(const g of groups.values()){const omitted=findings.some(f=>f.kind==='building'&&f.building===g.building&&!groups.has(f.group||f.building));if(omitted){status('같은 건물의 모든 레벨·수량을 함께 확인하고 선택하세요.',true);return;}}
-const byBuilding=new Map();for(const g of groups.values()){if(!byBuilding.has(g.building))byBuilding.set(g.building,[]);byBuilding.get(g.building).push(g);}
-const active=[...byBuilding.keys()].map(id=>BUILDINGS.find(b=>b.id===id)).filter(b=>b.resource&&resourceDetailEnabled(b.resource));if(active.length&&!confirm('선택한 자원의 건물 레벨과 수량을 사진의 값으로 바꿀까요?'))return;
-for(const f of selected.filter(f=>f.kind==='stock')){if(f.target==='deben')app.city.debenStock=f.value;else app[resourceOrder.includes(f.target)?'resources':'products'][f.target].stock=f.value;}
-app.city.photoGroups??={};for(const [id,rows]of byBuilding){const b=BUILDINGS.find(b=>b.id===id),count=rows.reduce((s,r)=>s+r.count,0);if(b.home){applyPhotoHome(b.home,rows);}else if(b.resource){applyResourceBuildings(b.resource,rows);delete app.city.manual[b.city];delete app.city.photoGroups[b.city];}else{app.city.manual[b.city]=count;app.city.photoGroups[b.city]=rows.map(r=>({lv:r.lv,count:r.count}));}}
-const workshopImported=byBuilding.has('press')||byBuilding.has('smith');
-const message='사진 입력 완료 · 선택한 '+(groups.size+stocks.size)+'개 항목을 적용했습니다.'+
- (workshopImported?' 공방별 상품 배정은 생산 계산기에서 확인하세요.':'');
-renderAll();saveState();status(message);el('resetStatus').textContent=message;el('photoImportDialog').close();}
+ const notes=[];
+ if(groups.has('press')||groups.has('smith'))notes.push('공방별 상품 배정은 생산 계산기에서 확인하세요.');
+ if([...groups.keys()].some(id=>{const resource=BUILDINGS.find(b=>b.id===id).resource;return resource&&!resourceDetailEnabled(resource);}))notes.push('직접 입력한 시간당 생산량은 유지됩니다.');
+ const message=['사진 입력 완료 · 선택한 '+applied+'개 항목을 적용했습니다.',...notes].join(' ');
+ renderAll();saveState();status(message);el('resetStatus').textContent=message;el('photoImportDialog').close();
+}
 function reset(){
  if(busy)return;
  el('photoFiles').value='';findings=[];render();syncClear();status(photoPrompt);
@@ -238,6 +281,15 @@ el('photoReview').onclick=e=>{
  for(const b of el('photoReview').querySelectorAll('[data-photo-pick="'+i+'"]')){
   b.setAttribute('aria-pressed',String(Number(b.dataset.photoNumber)===n));
  }
+ updateReviewField(i);
+};
+el('photoReview').oninput=e=>{
+ if(e.target.dataset.photoValue!==undefined)updateReviewField(Number(e.target.dataset.photoValue));
+};
+el('photoReview').onchange=syncReviewActions;
+el('photoCheckAll').onclick=()=>{
+ for(const box of el('photoReview').querySelectorAll('[data-photo-check]:not(:disabled)'))box.checked=true;
+ syncReviewActions();
 };
 el('photoFiles').onchange=()=>{
  findings=[];render();syncClear();
