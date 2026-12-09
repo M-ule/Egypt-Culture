@@ -1354,6 +1354,41 @@ h1{margin-bottom:12px}
   #panel-wonder #tConvert tbody td:first-child {background:var(--calc-bg,#f6edd4);}
 }
 </style>
+<style>
+/* Keep maximum level help next to its label. */
+#goalSummary > .metric:first-child > span,
+#goalSummary > .metric:first-child > span > .term-wrap {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+}
+#goalSummary > .metric:first-child .info-tip {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  width:var(--goal-help-size)!important;
+  height:var(--goal-help-size)!important;
+  min-width:var(--goal-help-size)!important;
+  min-height:var(--goal-help-size)!important;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  padding:0;
+  border-radius:50%;
+  vertical-align:middle;
+  font-size:12px!important;
+  line-height:1;
+  --goal-help-size:18px;
+}
+@media(min-width:721px) {
+  #goalSummary {grid-template-columns:minmax(192px,1fr) minmax(0,3fr);}
+}
+@media(max-width:720px) {
+  #goalSummary > .metric:first-child .info-tip {--goal-help-size:22px;}
+}
+</style>
 </head><body><main><h1>이집트 문명 시뮬레이터</h1><div class="legend"><span class="chip"></span>노란 칸에 입력</div><nav class="tabs" aria-label="계산기 탭"><button class="tab active" data-tab="prod">생산 계산기</button><button class="tab" data-tab="wonder">불가사의 목표</button><button class="tab" data-tab="city">도시 관리</button></nav><section id="panel-prod" class="panel active"><nav class="mobile-section-nav" aria-label="생산 계산기 섹션 바로가기"><a href="#stage0">기초 자원</a><a href="#stage2">상품</a></nav><div class="card" id="prodSettings" data-prod-settings>
 <div class="sectionbar production-settings-head"><h2>생산 설정<button type="button" class="info-tip" data-tip="건물 구성과 운영 시간으로 생산량을 계산합니다. 건물 수는 소수점 입력이 가능합니다. 원료·일꾼 부족은 자동 반영되지 않으므로 잔여량과 도시 관리에서 확인하세요." data-help-extra="bonusBox" aria-label="생산 설정 설명">i</button></h2>
 <div class="production-settings-actions">
