@@ -899,11 +899,15 @@ h1{margin-bottom:12px}
 .quest-rewards{display:flex;align-items:center;gap:8px;margin:8px 0 12px}
 .quest-rewards[hidden]{display:none}
 .quest-rewards>.quest-reward-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:6px;flex:1;min-width:0}
-.quest-reward-options>label{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;gap:8px;min-width:0;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);cursor:pointer}
-.quest-reward-options>label>input[type="checkbox"]{inline-size:18px;block-size:18px;min-inline-size:18px;min-block-size:18px;margin:0;accent-color:var(--primary)}
+.quest-reward-options>label{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;gap:8px;min-width:0;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel,#fffdf7);cursor:pointer}
+.quest-reward-options>label>input[type="checkbox"]{inline-size:18px;block-size:18px;min-inline-size:18px;min-height:18px!important;max-height:18px;margin:0;accent-color:var(--primary,var(--blue))}
 .quest-reward-options>label>span{display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap;min-width:0;line-height:1.35;word-break:keep-all}
-.quest-rewards label small{font-size:13px;color:var(--blue)}
+.quest-rewards label small{font-size:13px;color:var(--blue,var(--primary))}
+.quest-reward-badge[hidden]{display:none}
 .quest-reward-badge{display:block;margin-top:3px;font-size:12px;font-weight:700;color:inherit}
+.quest-rewards>.info-tip{flex-shrink:0;margin:0}
+.quest-reward-unavailable{margin:8px 0 12px;font-size:13px;color:var(--muted,var(--blue));line-height:1.5;word-break:keep-all}
+.quest-reward-unavailable[hidden]{display:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 #goalRawNeeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px}
@@ -1007,7 +1011,9 @@ h1{margin-bottom:12px}
  <div id="productQuestOptions" class="quest-reward-options" role="group" aria-label="상품 퀘스트 보상" aria-describedby="productQuestHelp"></div>
  <button type="button" class="info-tip" data-tip="아직 받지 않은 보상만 선택하세요. 이미 받았다면 현재 보유량에 입력하세요." aria-label="상품 퀘스트 보상 설명">i</button>
  <span class="sr-only" id="productQuestHelp">선택한 보상은 불가사의 목표 계산에 포함됩니다. 아직 받지 않은 보상만 선택하세요.</span>
-</div><div class="wrap"><table class="prodtable" id="tProduct"><thead><tr>
+</div>
+<p id="questRewardUnavailable" class="quest-reward-unavailable" hidden>이 불가사의의 퀘스트 보상은 위키에서 확인되지 않았습니다.</p>
+<div class="wrap"><table class="prodtable" id="tProduct"><thead><tr>
     <th>상품</th><th>레벨</th><th>생산 방식</th><th>건물 수</th><th>행복도(%)</th><th>운영 시간(h)</th><th>현재 보유량</th><th>예상 생산량</th><th>데벤 사용량</th><th>파피루스 사용량</th><th>금 사용량</th>
   </tr></thead><tbody></tbody></table></div></div></div></section><section id="panel-wonder" class="panel"><nav class="mobile-section-nav" aria-label="불가사의 목표 섹션 바로가기"><a href="#goalCard">목표 현황</a><a href="#sleepCard">수면</a><a href="#powerCard">생산력</a><a href="#conversionCard">환산표</a></nav><div class="card" id="wonderSettings"><div class="sectionbar"><h2>불가사의 목표 <button type="button" class="info-tip" data-tip="현재 레벨 다음부터 목표 레벨까지 필요한 상품량을 계산합니다." aria-label="불가사의 목표 설명">i</button></h2><button id="wonderView" aria-controls="tGoal tSleep tPower" type="button">상세 보기</button></div><div class="bar area-settings"><label for="curLv">현재 레벨</label><input id="curLv" type="number" min="0" max="50"><label for="tgtLv">목표 레벨</label><input id="tgtLv" type="number" min="0" max="50"><span id="wonderContext" class="wonder-context"><span>불가사의</span><strong id="wonderContextName"></strong><span>보너스</span><strong id="wonderContextLevel"></strong></span><span id="wonderBaseHDisplay" hidden></span></div><div id="goalSummary" class="summary" role="status"></div></div><div class="card" id="goalCard"><div class="sectionbar"><h2>목표 달성 현황 <button type="button" class="info-tip" data-tip="잔여/부족은 입력한 운영 시간 기준입니다. 소요 시간은 현재 생산 설정으로 목표량을 확보할 때까지 계산하며, 원료·일꾼이 충분하다고 가정합니다. 운영 시간과 관계없이 설정한 건물 구성을 사용합니다." aria-label="목표 달성 현황 설명">i</button></h2></div>
  <div id="goalRawNeeds" class="goal-raw-needs" role="status"></div>
@@ -1248,7 +1254,9 @@ function productQuestBadge(name){
 }
 function renderProductQuest(){
   const wonder=app.settings.wonder;
-  document.getElementById('productQuestRewards').hidden=!productQuestWonders.includes(wonder);
+  const hasRewards=productQuestWonders.includes(wonder);
+  document.getElementById('productQuestRewards').hidden=!hasRewards;
+  document.getElementById('questRewardUnavailable').hidden=hasRewards;
   for(const {id} of productQuests){
     document.getElementById('quest-'+id).checked=app.settings.productQuestRewards[wonder]?.[id]===true;
   }
