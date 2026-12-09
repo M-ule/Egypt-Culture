@@ -152,7 +152,7 @@ async function scanPhoto(file,source){
   return '';
  }finally{URL.revokeObjectURL(url);}
 }
-const photoPrompt='건물 목록과 보유량 화면을 함께 또는 따로 선택하세요.';
+const photoPrompt='';
 async function scan(){
  if(busy)return;
  const files=Array.from(el('photoFiles').files||[]);
