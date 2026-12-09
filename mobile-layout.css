@@ -19,14 +19,6 @@
   .quest-rewards small { font-size: 12px; }
   #goalRawNeeds { gap: 5px; }
   #goalRawNeeds > div { gap: 4px 8px; padding: 7px 9px; }
-  #panel-wonder #goalTable tbody td:first-child { min-height: 40px; }
-  #panel-wonder:not(.expanded) #goalTable tbody td:nth-child(2),
-  #panel-wonder:not(.expanded) #goalTable tbody td:last-child { min-height: 62px; }
-  #panel-wonder.expanded #sleepTable tbody td:nth-child(2) { grid-column: 1; grid-row: 2; }
-  #panel-wonder.expanded #sleepTable tbody td:last-child { grid-column: 2; grid-row: 2; }
-  #panel-wonder.expanded #powerTable tbody td:first-child { grid-column: 1; }
-  #panel-wonder.expanded #powerTable tbody td:nth-child(2) { grid-column: 2; }
-  #panel-wonder.expanded :is(#sleepTable, #powerTable) tbody td { min-height: 52px; }
   #panel-wonder :is(#sleepTable, #powerTable) tbody td { overflow-wrap: anywhere; }
 
   #debenCard .area-settings > label,

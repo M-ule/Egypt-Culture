@@ -917,14 +917,6 @@ h1{margin-bottom:12px}
 #wonderContext>span{font-size:13px;color:var(--muted)}
 @media(max-width:720px){
  #goalRawNeeds{grid-template-columns:minmax(0,1fr);font-size:14px}
- #panel-wonder:not(.expanded) :is(#sleepTable,#powerTable) tbody tr{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:8px}
- #panel-wonder:not(.expanded) :is(#sleepTable,#powerTable) tbody td{min-height:46px;padding-block:7px}
- #panel-wonder:not(.expanded) #sleepTable tbody tr{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr)}
- #panel-wonder:not(.expanded) #sleepTable tbody td:first-child{grid-column:1}
- #panel-wonder:not(.expanded) #sleepTable tbody td:nth-child(2){grid-column:2}
- #panel-wonder:not(.expanded) #sleepTable tbody td:last-child{grid-column:3}
- #panel-wonder:not(.expanded) #powerTable tbody td:first-child{grid-column:1}
- #panel-wonder:not(.expanded) #powerTable tbody td:nth-child(2){grid-column:2}
  #panel-prod #productionSections .prodtable tbody td:first-child{min-height:42px}
  #panel-prod #productionSections .prodtable tbody td.num.calc{min-height:60px}
  #panel-prod #productionSections .prodtable .input-cell :is(input,select){font-size:16px}
@@ -984,7 +976,6 @@ h1{margin-bottom:12px}
  #wonderSettings .area-settings>.number-step{width:min(100%,81px);height:46px;min-height:46px}
  #wonderSettings .area-settings .number-step input{height:100%;min-height:0}
  #wonderContext{grid-column:1/-1}
- #panel-wonder:not(.expanded) #goalTable tbody td:nth-child(2),#panel-wonder:not(.expanded) #goalTable tbody td:last-child{min-height:84px}
  #productionSections .detail-open-full{display:none}
  #productionSections :is(#resourceDetailOpen,#productDetailOpen){min-width:84px;padding-inline:8px}
  #productionSections .production-section-title{gap:4px}
@@ -994,7 +985,7 @@ h1{margin-bottom:12px}
 .resource-quest-totals,.currency-quest-help{font-size:13px;line-height:1.5;word-break:keep-all}
 .currency-quests{margin:12px 0}
 .currency-quests>summary{font-size:16px;font-weight:700;cursor:pointer}
-</style><link rel="stylesheet" href="mobile-layout.css?v=20261209a"><style>
+</style><link rel="stylesheet" href="mobile-layout.css?v=20261209b"><style>
 /* Production dimensions shared with the China simulator. */
 #panel-prod [data-prod-card] > :is(.sectionbar,.section-title-row) {
   display:flex;
@@ -1153,6 +1144,216 @@ h1{margin-bottom:12px}
   #panel-prod [data-prod-card] :is(.detail-open,.detail-open-btn,.section-actions > button,#resourceDetailOpen,#productDetailOpen) {min-width:76px;font-size:12px;}
 }
 </style>
+<style>
+/* Match the China wonder controls across the civilization simulators. */
+#panel-wonder [data-wonder-levels] {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px 24px;
+  margin-bottom:16px;
+}
+#panel-wonder [data-wonder-levels] .wonder-level-field {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+#panel-wonder [data-wonder-levels] .wonder-level-field label {
+  width:auto;
+  margin:0;
+  font-size:16px;
+  font-weight:600;
+  line-height:1.5;
+  white-space:nowrap;
+}
+#panel-wonder [data-wonder-levels] .wonder-level-field > :is(.number-step,.step-wrap) {
+  width:120px;
+  min-height:40px;
+  height:40px;
+}
+#panel-wonder [data-wonder-levels] .wonder-level-field > :is(.number-step,.step-wrap) input {
+  width:0;
+  flex:1 1 0;
+  min-width:0;
+  min-height:0;
+  height:100%;
+}
+#panel-wonder .wonder-level-field :is(.number-arrows,.step-controls) {
+  width:28px;
+  flex-basis:28px;
+}
+#panel-wonder [data-wonder-levels] #wonderContext {min-height:46px;padding:10px 14px;gap:16px;}
+#panel-wonder #wonderView {min-height:40px;height:40px;padding:8px 12px;font-size:16px;line-height:1.35;}
+@media(max-width:720px){
+  #panel-wonder [data-wonder-levels] {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+    margin-bottom:14px;
+  }
+  #panel-wonder [data-wonder-levels] .wonder-level-field {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(104px,42%);
+    gap:8px;
+    width:100%;
+  }
+  #panel-wonder [data-wonder-levels] .wonder-level-field label {font-size:14px;}
+  #panel-wonder [data-wonder-levels] .wonder-level-field > :is(.number-step,.step-wrap) {
+    width:100%;
+    max-width:none;
+    height:48px;
+    min-height:48px;
+  }
+  #panel-wonder .wonder-level-field :is(.number-arrows,.step-controls) {
+    width:38px;
+    flex-basis:38px;
+  }
+  #panel-wonder [data-wonder-levels] #wonderContext {grid-column:1/-1;min-height:42px;gap:12px;}
+  #panel-wonder #wonderView {height:44px;min-height:44px;padding:8px;font-size:14px;}
+}
+@media(max-width:359px){
+  #panel-wonder [data-wonder-levels] .wonder-level-field {
+    grid-template-columns:minmax(0,1fr) minmax(92px,40%);
+  }
+  #panel-wonder [data-wonder-levels] .wonder-level-field label {font-size:13px;}
+}
+@media(min-width:721px){
+  #panel-wonder :is(#tGoal,#tSleep,#tPower) {min-width:0;}
+}
+@media(max-width:359px){
+  #panel-wonder [data-wonder-options] > .wonder-option:not(:has(select)) {
+    grid-template-columns:minmax(0,1fr) minmax(92px,40%);
+  }
+}
+#panel-wonder [data-wonder-options] {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px 24px;
+  margin-bottom:14px;
+}
+#panel-wonder [data-wonder-options] > .wonder-option {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  margin:0;
+}
+#panel-wonder [data-wonder-options] .wonder-option > .number-step {
+  width:120px;
+  height:40px;
+  min-height:40px;
+}
+#panel-wonder [data-wonder-options] .wonder-option > select {
+  width:210px;
+  height:40px;
+  min-height:40px;
+}
+#panel-wonder [data-wonder-options] .number-step input {
+  width:0;
+  flex:1 1 0;
+  min-width:0;
+  min-height:0;
+  height:100%;
+}
+#panel-wonder [data-wonder-options] .number-arrows {width:28px;flex-basis:28px;}
+@media(max-width:720px){
+  #panel-wonder > .card {padding-inline:12px;}
+  #panel-wonder #wonderSettings .sectionbar {margin-bottom:12px;}
+  #panel-wonder #goalSummary {gap:12px;}
+  #panel-wonder [data-wonder-options] {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+    margin-bottom:12px;
+  }
+  #panel-wonder [data-wonder-options] > .wonder-option {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(104px,42%);
+    gap:8px;
+  }
+  #panel-wonder [data-wonder-options] > .wonder-option:has(select) {
+    grid-template-columns:minmax(0,1fr);
+    gap:6px;
+  }
+  #panel-wonder [data-wonder-options] .wonder-option > :is(.number-step,select) {
+    width:100%;
+    max-width:none;
+    height:48px;
+    min-height:48px;
+  }
+  #panel-wonder [data-wonder-options] .number-arrows {width:38px;flex-basis:38px;}
+  #panel-wonder :is(#tGoal,#tSleep,#tPower) tbody tr {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    margin-bottom:8px;
+  }
+  #panel-wonder :is(#tGoal,#tSleep,#tPower) tbody td:nth-child(n) {
+    grid-column:auto;
+    min-height:88px;
+    height:auto;
+    padding:8px;
+    font-size:16px;
+    line-height:1.4;
+  }
+  #panel-wonder :is(#tGoal,#tSleep,#tPower) tbody td:first-child {
+    grid-column:1/-1;
+    min-height:44px;
+    padding:10px 8px;
+  }
+  #panel-wonder.expanded :is(#tSleep,#tPower) tbody td:nth-child(2) {grid-column:1/-1;}
+  #panel-wonder:not(.expanded) :is(#tSleep,#tPower) tbody tr {
+    grid-template-columns:minmax(84px,35%) minmax(0,1fr);
+  }
+  #panel-wonder:not(.expanded) :is(#tSleep,#tPower) tbody td:first-child {
+    grid-column:1;
+    min-height:68px;
+    background:var(--soft,#f3e8cc);
+    color:var(--primary,#65542f);
+    font-size:15px;
+    border-right:1px solid var(--line,#cdbb91);
+  }
+  #panel-wonder:not(.expanded) :is(#tSleep,#tPower) tbody td:nth-child(2) {
+    grid-column:2;
+    min-height:68px;
+    border-right:0;
+  }
+  #panel-wonder #conversionCard .wrap {overflow-x:auto;overscroll-behavior-x:contain;}
+  #panel-wonder #tConvert {
+    width:500px;
+    min-width:100%;
+    table-layout:fixed;
+    border-collapse:separate;
+    border-spacing:0;
+    border-top:1px solid var(--line,#cdbb91);
+    border-left:1px solid var(--line,#cdbb91);
+  }
+  #panel-wonder #tConvert col {width:52px;}
+  #panel-wonder #tConvert col.conversion-name {width:108px;}
+  #panel-wonder #tConvert col.conversion-mode {width:80px;}
+  #panel-wonder #tConvert :is(th,td) {
+    height:42px;
+    min-height:0;
+    padding:7px 4px;
+    font-size:13px;
+    line-height:1.25;
+    border-top:0;
+    border-left:0;
+  }
+  #panel-wonder #tConvert thead th {height:40px;font-size:12px;}
+  #panel-wonder #tConvert thead th:first-child,
+  #panel-wonder #tConvert tbody td:first-child {
+    position:sticky;
+    left:0;
+    z-index:1;
+    box-shadow:2px 0 0 var(--line,#cdbb91);
+    white-space:normal;
+    word-break:keep-all;
+  }
+  #panel-wonder #tConvert thead th:first-child {z-index:2;}
+  #panel-wonder #tConvert tbody td:first-child {background:var(--calc-bg,#f6edd4);}
+}
+</style>
 </head><body><main><h1>이집트 문명 시뮬레이터</h1><div class="legend"><span class="chip"></span>노란 칸에 입력</div><nav class="tabs" aria-label="계산기 탭"><button class="tab active" data-tab="prod">생산 계산기</button><button class="tab" data-tab="wonder">불가사의 목표</button><button class="tab" data-tab="city">도시 관리</button></nav><section id="panel-prod" class="panel active"><nav class="mobile-section-nav" aria-label="생산 계산기 섹션 바로가기"><a href="#stage0">기초 자원</a><a href="#stage2">상품</a></nav><div class="card" id="prodSettings" data-prod-settings>
 <div class="sectionbar production-settings-head"><h2>생산 설정<button type="button" class="info-tip" data-tip="건물 구성과 운영 시간으로 생산량을 계산합니다. 건물 수는 소수점 입력이 가능합니다. 원료·일꾼 부족은 자동 반영되지 않으므로 잔여량과 도시 관리에서 확인하세요." data-help-extra="bonusBox" aria-label="생산 설정 설명">i</button></h2>
 <div class="production-settings-actions">
@@ -1183,14 +1384,14 @@ h1{margin-bottom:12px}
 <p id="questRewardUnavailable" class="quest-reward-unavailable" hidden>이 불가사의의 퀘스트 보상은 위키에서 확인되지 않았습니다.</p>
 <div class="wrap"><table class="prodtable" id="tProduct" data-prod-grid="standard"><thead><tr>
     <th>상품</th><th>레벨</th><th>생산 방식</th><th>건물 수</th><th>행복도(%)</th><th>운영 시간(h)</th><th>현재 보유량</th><th>예상 생산량</th><th>데벤 사용량</th><th>파피루스 사용량</th><th>금 사용량</th>
-  </tr></thead><tbody></tbody></table></div></div></div></section><section id="panel-wonder" class="panel"><nav class="mobile-section-nav" aria-label="불가사의 목표 섹션 바로가기"><a href="#goalCard">목표 현황</a><a href="#sleepCard">수면</a><a href="#powerCard">생산력</a><a href="#conversionCard">환산표</a></nav><div class="card" id="wonderSettings"><div class="sectionbar"><h2>불가사의 목표 <button type="button" class="info-tip" data-tip="현재 레벨 다음부터 목표 레벨까지 필요한 상품량을 계산합니다." aria-label="불가사의 목표 설명">i</button></h2><button id="wonderView" aria-controls="tGoal tSleep tPower" type="button">상세 보기</button></div><div class="bar area-settings"><label for="curLv">현재 레벨</label><input id="curLv" type="number" min="0" max="50"><label for="tgtLv">목표 레벨</label><input id="tgtLv" type="number" min="0" max="50"><span id="wonderContext" class="wonder-context"><span>불가사의</span><strong id="wonderContextName"></strong><span>보너스</span><strong id="wonderContextLevel"></strong></span><span id="wonderBaseHDisplay" hidden></span></div><div id="goalSummary" class="summary" role="status"></div></div><div class="card" id="goalCard"><div class="sectionbar"><h2>목표 달성 현황 <button type="button" class="info-tip" data-tip="잔여/부족은 입력한 운영 시간 기준입니다. 소요 시간은 현재 생산 설정으로 목표량을 확보할 때까지 계산하며, 원료·일꾼이 충분하다고 가정합니다. 운영 시간과 관계없이 설정한 건물 구성을 사용합니다." aria-label="목표 달성 현황 설명">i</button></h2></div>
+  </tr></thead><tbody></tbody></table></div></div></div></section><section id="panel-wonder" class="panel"><nav class="mobile-section-nav" aria-label="불가사의 목표 섹션 바로가기"><a href="#goalCard">목표 현황</a><a href="#sleepCard">수면</a><a href="#powerCard">생산력</a><a href="#conversionCard">환산표</a></nav><div class="card" id="wonderSettings"><div class="sectionbar"><h2>불가사의 목표 <button type="button" class="info-tip" data-tip="현재 레벨 다음부터 목표 레벨까지 필요한 상품량을 계산합니다." aria-label="불가사의 목표 설명">i</button></h2><button id="wonderView" aria-controls="tGoal tSleep tPower" type="button">상세 보기</button></div><div class="bar area-settings" data-wonder-levels><div class="wonder-level-field"><label for="curLv">현재 레벨</label><input id="curLv" type="number" min="0" max="50"></div><div class="wonder-level-field"><label for="tgtLv">목표 레벨</label><input id="tgtLv" type="number" min="0" max="50"></div><span id="wonderContext" class="wonder-context"><span>불가사의</span><strong id="wonderContextName"></strong><span>보너스</span><strong id="wonderContextLevel"></strong></span><span id="wonderBaseHDisplay" hidden></span></div><div id="goalSummary" class="summary" role="status"></div></div><div class="card" id="goalCard"><div class="sectionbar"><h2>목표 달성 현황 <button type="button" class="info-tip" data-tip="잔여/부족은 입력한 운영 시간 기준입니다. 소요 시간은 현재 생산 설정으로 목표량을 확보할 때까지 계산하며, 원료·일꾼이 충분하다고 가정합니다. 운영 시간과 관계없이 설정한 건물 구성을 사용합니다." aria-label="목표 달성 현황 설명">i</button></h2></div>
  <div id="goalRawNeeds" class="goal-raw-needs" role="status"></div>
  <div id="goalTable"><div class="wrap"><table class="result-table" id="tGoal"><thead><tr>
     <th>상품</th><th>잔여/부족</th><th>구간 필요량</th><th>현재 보유량</th><th>예상 생산량</th><th>예상 보유량</th><th>소요 시간</th>
-  </tr></thead><tbody></tbody></table></div></div></div><div class="card" id="sleepCard"><div class="sectionbar"><h2>수면 대비 자원 확보 <button type="button" class="info-tip" data-tip="취침 전까지 예약 생산에 필요한 원료를 확보할 수 있는지 확인합니다. 현재 보유량과 취침 전 생산·소비를 반영하며, 수면 중 자원 생산량은 포함하지 않습니다." aria-label="수면 대비 자원 확보 설명">i</button></h2></div><div class="bar area-settings"><label>수면까지 남은 시간(h)<input id="sleepPrepH" type="number" min="0" step="any" placeholder="기본"></label><label>예약 생산 주기<select id="sleepCycle"><option value="최장">레벨별 최장</option><option value="30분">30분</option><option value="1시간">1시간</option><option value="2시간">2시간</option></select>
-    </label><label>예약 횟수<input id="sleepCount" type="number" min="0"></label></div><p id="sleepActual" class="note" hidden></p><div id="sleepTable"><div class="wrap"><table class="result-table" id="tSleep"><thead><tr>
+  </tr></thead><tbody></tbody></table></div></div></div><div class="card" id="sleepCard"><div class="sectionbar"><h2>수면 대비 자원 확보 <button type="button" class="info-tip" data-tip="취침 전까지 예약 생산에 필요한 원료를 확보할 수 있는지 확인합니다. 현재 보유량과 취침 전 생산·소비를 반영하며, 수면 중 자원 생산량은 포함하지 않습니다." aria-label="수면 대비 자원 확보 설명">i</button></h2></div><div class="bar area-settings" data-wonder-options><label class="wonder-option"><span class="production-field-label">수면까지 남은 시간(h)</span><input id="sleepPrepH" type="number" min="0" step="any" placeholder="기본"></label><label class="wonder-option"><span class="production-field-label">예약 생산 주기</span><select id="sleepCycle"><option value="최장">레벨별 최장</option><option value="30분">30분</option><option value="1시간">1시간</option><option value="2시간">2시간</option></select>
+    </label><label class="wonder-option"><span class="production-field-label">예약 횟수</span><input id="sleepCount" type="number" min="0"></label></div><p id="sleepActual" class="note" hidden></p><div id="sleepTable"><div class="wrap"><table class="result-table" id="tSleep"><thead><tr>
     <th>자원</th><th>생산력 차이</th><th>현재 생산력</th><th>필요 생산력</th><th>필요량</th><th>예상 확보량</th><th>잔여/부족</th>
-  </tr></thead><tbody></tbody></table></div></div></div><div class="card" id="powerCard"><div class="sectionbar"><h2>목표 레벨 생산력 비교 <button type="button" class="info-tip" data-tip="현재 생산력과 목표 달성에 필요한 생산력을 비교합니다. 상세 설정의 운영 시간이 다르면 가장 긴 운영 시간을 비교 기준으로 삼고, 각 건물 생산량은 개별 운영 시간을 따릅니다. 원료 필요량은 부족한 상품만 Lv6·행복도 100%·선택한 주기로 환산합니다." aria-label="목표 레벨 생산력 비교 설명">i</button></h2></div><div class="bar"><label>필요량 환산 기준 주기<select id="productRawCycle"><option value="생산 계산기값">생산 계산기값</option><option value="30분">30분</option><option value="1시간">1시간</option><option value="2시간">2시간</option></select>
+  </tr></thead><tbody></tbody></table></div></div></div><div class="card" id="powerCard"><div class="sectionbar"><h2>목표 레벨 생산력 비교 <button type="button" class="info-tip" data-tip="현재 생산력과 목표 달성에 필요한 생산력을 비교합니다. 상세 설정의 운영 시간이 다르면 가장 긴 운영 시간을 비교 기준으로 삼고, 각 건물 생산량은 개별 운영 시간을 따릅니다. 원료 필요량은 부족한 상품만 Lv6·행복도 100%·선택한 주기로 환산합니다." aria-label="목표 레벨 생산력 비교 설명">i</button></h2></div><div class="bar" data-wonder-options><label class="wonder-option"><span class="production-field-label">필요량 환산 기준 주기</span><select id="productRawCycle"><option value="생산 계산기값">생산 계산기값</option><option value="30분">30분</option><option value="1시간">1시간</option><option value="2시간">2시간</option></select>
   </label></div><div id="powerTable"><div class="wrap"><table class="result-table" id="tPower"><thead><tr>
       <th>생산 항목</th><th>생산력 차이</th><th>현재 생산력</th><th>필요 생산력</th>
     </tr></thead><tbody></tbody></table></div></div></div><div class="card" id="conversionCard"><div class="sectionbar"><h2>생산력 환산표 <button type="button" class="info-tip" data-tip="생산력 100은 Lv6·행복도 100%인 건물 1채의 기준 생산력입니다. 상품은 30분 주기, 자원은 연속 생산을 기준으로 합니다." aria-label="생산력 환산표 설명">i</button></h2></div><button id="convertToggle" hidden>생산력 환산표 보기</button><div id="convertPanel"><div class="wrap"><table class="result-table" id="tConvert"><colgroup><col class="conversion-name"><col class="conversion-mode"><col span="6"></colgroup><thead><tr>
@@ -2264,7 +2465,7 @@ $('resetCityBuildings').onclick=()=>{
  renderAll();saveState();
  $('cityBuildingStatus').textContent='도시 관리의 건물 수를 기본값으로 복원했습니다.';
 };
-function syncViews(){for(const key of ['prod','wonder','city']){$('panel-'+key).classList.toggle('expanded',app.views[key]);$(key+'View').textContent=app.views[key]?'상세 닫기 ▲':'상세 보기 ▼';$(key+'View').setAttribute('aria-expanded',String(app.views[key]));}$('cityView').textContent=app.views.city?'생산 건물 닫기 ▲':'생산 건물 보기 ▼';$('cityCompositionActions').hidden=!app.views.city;document.querySelectorAll('[data-city-detail]').forEach(el=>el.hidden=!app.views.city);for(const [id,from]of [['tGoal',2],['tSleep',2],['tPower',2]])$(id).querySelectorAll('tr').forEach(row=>[...row.children].forEach((el,i)=>el.classList.toggle('detailcol',i>=from&&!((id==='tGoal'||id==='tSleep')&&i===6))));}
+function syncViews(){for(const key of ['prod','wonder','city']){$('panel-'+key).classList.toggle('expanded',app.views[key]);$(key+'View').textContent=app.views[key]?'상세 닫기 ▲':'상세 보기 ▼';$(key+'View').setAttribute('aria-expanded',String(app.views[key]));}$('cityView').textContent=app.views.city?'생산 건물 닫기 ▲':'생산 건물 보기 ▼';$('cityCompositionActions').hidden=!app.views.city;document.querySelectorAll('[data-city-detail]').forEach(el=>el.hidden=!app.views.city);for(const [id,from]of [['tGoal',2],['tSleep',2],['tPower',2]])$(id).querySelectorAll('tr').forEach(row=>[...row.children].forEach((el,i)=>el.classList.toggle('detailcol',i>=from&&!(id==='tGoal'&&i===6))));}
 function renderCityFollowup(){
  const panel=$('panel-city');
  renderCity();
