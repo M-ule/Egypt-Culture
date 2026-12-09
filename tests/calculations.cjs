@@ -11,6 +11,7 @@ function between(start, end) {
   return html.slice(a, b);
 }
 const runtime = [
+  readFileSync(join(__dirname, '..', 'resource-quests.js'), 'utf8'),
   between('const RAW=', 'function stepper('),
   between('function normalizeLoaded(', 'function syncSettingsInputs('),
   between('function sleepRecipe(', 'function adjustmentRow('),
@@ -190,6 +191,21 @@ test('reach adds actual resource schedules and bonuses without double counting p
   assert.equal(a.maxReachResourceLevel(),baseline,'selected goal does not change maximum');
   a.state.wonder.tgt=1;
   assert.equal(a.maxReachResourceLevel(),baseline);
+});
+
+test('resource quest selection behaves like the same stock in the wonder calculation', () => {
+  const a=load();a.reset();
+  a.state.wonder.tgt=50;
+  a.state.resources['파피루스'].stock=5000;
+  a.state.resources['금'].stock=3100;
+  const expected=[a.maxReachResourceLevel(),a.resourceTargetNeed('파피루스'),a.resourceTargetNeed('금')];
+  a.state.resources['파피루스'].stock=0;
+  a.state.resources['금'].stock=0;
+  a.state.settings.productQuestRewards['아부심벨']={'raw-5-complete':true};
+  assert.deepEqual([a.maxReachResourceLevel(),a.resourceTargetNeed('파피루스'),a.resourceTargetNeed('금')],expected);
+  assert.equal(a.state.resources['파피루스'].stock,0);
+  a.restore(a.state);
+  assert.equal(a.resourceTargetNeed('파피루스'),expected[1]);
 });
 
 test('reach follows reference cycle including mixed per-product cycle inheritance', () => {
