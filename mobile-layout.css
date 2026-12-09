@@ -1,5 +1,6 @@
 @media (max-width: 720px) {
-  .tabs .tab, .mobile-section-nav a { min-height: 44px; }
+  .tabs .tab { min-height: 48px; padding: 7px 4px; font-size: 13px; line-height: 1.4; }
+  .mobile-section-nav a { min-height: 40px; }
   .mobile-section-nav { gap: 6px; margin-block: 10px 12px; }
   .mobile-section-nav a { display: inline-flex; align-items: center; padding: 6px 10px; }
 

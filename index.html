@@ -546,7 +546,7 @@ button:hover{background:#f2ead4}
 button:disabled{cursor:not-allowed}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #aa8844;outline-offset:2px}
 input,select{border-color:var(--input-border);color:var(--text);accent-color:var(--primary)}
-.tabs{background:transparent;box-shadow:none;border-bottom:1px solid var(--border)}
+.tabs{background:#f5ecd6;box-shadow:0 10px 14px -14px rgba(73,53,29,.55)}
 .tabs button{background:#f5ecd6;border-color:var(--border);color:#756342;box-shadow:none}
 .tabs button.active{background:#7a6536;border-color:#7a6536;color:#fff}
 .tabs button:not(.active):hover{background:#ede0bd}
@@ -673,7 +673,7 @@ button.info-tip:hover,button.info-tip:focus{background:#17324f;color:#fff;border
 button.info-tip:focus-visible{box-shadow:0 0 0 2px #f4dbb9}
 :is(.sectionbar h2,.bar>h2,h3,.modalhead h2,.detail-head h3) button.info-tip{background:#fff;border-color:#a3875f;color:#17324f}
 :is(.sectionbar h2,.bar>h2,h3,.modalhead h2,.detail-head h3) button.info-tip:hover,:is(.sectionbar h2,.bar>h2,h3,.modalhead h2,.detail-head h3) button.info-tip:focus{background:#17324f;color:#fff;border-color:#17324f}
-@media(max-width:720px){button.info-tip{width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;max-width:19px;max-height:19px;flex-basis:19px;font-size:12px!important;cursor:pointer}}
+@media(max-width:720px){button.info-tip{width:var(--mobile-tip-size,19px)!important;height:var(--mobile-tip-size,19px)!important;min-width:var(--mobile-tip-size,19px)!important;min-height:var(--mobile-tip-size,19px)!important;max-width:var(--mobile-tip-size,19px);max-height:var(--mobile-tip-size,19px);flex-basis:var(--mobile-tip-size,19px);font-size:12px!important;cursor:pointer}}
 .sectionbar h2 .info-tip,.detail-head h3 .info-tip{margin-left:5px;vertical-align:middle}
 .mobilelabel .info-tip{margin-left:4px;vertical-align:middle}
 .term-help-dialog{width:min(440px,calc(100vw - 32px));max-height:80dvh;overflow:auto;padding:20px;border:1px solid #cdbb91;border-radius:12px;background:#fffdf7;color:#4a3f2c;box-shadow:0 12px 40px #37270b33}
@@ -709,12 +709,24 @@ button.info-tip:focus-visible{box-shadow:0 0 0 2px #f4dbb9}
 /* Named summaries and a single mobile label per field, matching Viking. */
 #bonusSummary{grid-template-columns:repeat(2,minmax(0,1fr))}
 #goalSummary{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}
+#bonusSummary{margin-top:14px}
 #bonusSummary .metric,#goalSummary .metric{height:auto;min-height:90px}
+#bonusSummary .metric{display:block;padding:12px 16px}
+#bonusSummary .metric>span{margin-bottom:7px;line-height:1.5}
+#bonusSummary .metric>strong{display:inline}
+#bonusSummary .bonus-staff{display:inline;color:inherit;font:inherit;margin:0}
+#bonusSummary .bonus-staff::before{content:" · "}
+#bonusSummary .metric-support{display:block;margin:6px 0 7px;color:var(--muted);font-size:13px;line-height:1.6}
+@media(max-width:850px){
+ #bonusSummary .bonus-staff::before{content:"\a";white-space:pre}
+}
 #bonusSummary .metric strong.bad,#goalSummary .metric strong.bad{color:var(--red)}
 #bonusSummary .metric strong,#goalSummary .metric strong{font-size:17px!important;line-height:1.55!important;word-break:keep-all}
 @media(max-width:1100px){#productionSections td:first-child>.mobilelabel{display:none!important}}
 @media(max-width:720px){
  #bonusSummary,#goalSummary{grid-template-columns:1fr}
+ #bonusSummary{gap:8px}
+ #bonusSummary .metric-support{margin-bottom:5px}
  #bonusSummary .metric,#goalSummary .metric{min-height:0;padding:10px 12px}
  #bonusSummary .metric>span,#goalSummary .metric>span{margin-bottom:5px}
  #bonusSummary .metric strong,#goalSummary .metric strong{font-size:16px!important}
@@ -766,22 +778,31 @@ button.detail-badge:hover{background:#eee2b3}
 }
 
 /* Shared production spacing and control sizes. */
+h1{margin-bottom:12px}
+.legend{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px}
+.legend .chip{margin:0}
+.tabs .tab{line-height:1.35}
 #panel-prod{--production-gap:8px}
 #panel-prod>.card,#productionSections>.card{margin:16px 0;padding:18px}
 #panel-prod .sectionbar{gap:16px;margin-bottom:16px;min-height:48px}
 #panel-prod .sectionbar h2{padding:10px 12px;line-height:28px}
 #panel-prod .sectionbar button:not(.info-tip){height:44px;min-height:44px;padding:8px 12px;white-space:nowrap}
 #prodSettings .production-settings-head{flex-wrap:nowrap}
-#prodSettings .production-settings-head h2{flex:0 1 auto;min-width:0;margin-right:auto}
-#prodSettings .production-settings-fields{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-bottom:16px}
+#prodSettings .production-settings-head h2{flex:0 1 auto;white-space:nowrap}
+#prodSettings h2 .info-tip{margin-left:9px}
+#prodSettings .production-settings-fields{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin:0 0 16px}
 #prodSettings .production-settings-fields label{display:flex;align-items:center;width:auto;min-width:0;gap:8px;white-space:nowrap}
-#prodSettings .production-field-label{display:inline-flex;flex:0 0 auto;align-items:center;gap:6px;min-height:24px}
-#prodSettings .production-settings-fields .number-step{width:120px;flex:0 0 120px;height:44px;min-height:44px;margin:0}
-#prodSettings #wonderName{width:210px;max-width:100%;min-width:0;flex:0 1 210px;height:44px;min-height:44px;margin:0}
-#prodSettings .production-settings-actions,#prodSettings .production-storage-actions{display:flex;align-items:center;gap:var(--production-gap);margin:0}
-#prodSettings #prodView{order:0;width:auto;margin:0}
-#prodSettings #resetBtn{flex:0 0 auto;margin:0}
-#prodSettings #resetStatus{display:block;margin-top:8px;font-size:13px}
+#prodSettings .production-field-label{line-height:1.5}
+#prodSettings .production-field-label .info-tip{margin-left:9px}
+#prodSettings .production-settings-fields .number-step{width:120px;flex:none;height:44px;margin:0}
+#prodSettings .number-step input{height:auto;min-height:0}
+#prodSettings .number-arrows{width:28px;flex-basis:28px}
+#prodSettings #wonderName{width:210px;min-width:0;flex:none;height:44px;margin:0}
+#prodSettings .production-settings-actions{display:flex;align-items:center;justify-content:flex-end;gap:var(--production-gap)}
+#prodSettings .production-settings-actions button{line-height:1.35}
+#prodSettings .production-settings-actions button:disabled{opacity:.45}
+#prodSettings :is(#prodView,#resetBtn){flex:0 0 auto;width:auto;margin:0}
+#prodSettings #resetStatus{display:block;font-size:16px}
 #prodSettings #resetStatus:empty{display:none}
 #productionSections .sectionbar>button{flex:0 0 auto}
 #productionSections .production-section-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;flex:1;min-width:0}
@@ -800,27 +821,49 @@ button.detail-badge:hover{background:#eee2b3}
 #resetChoiceModal p{margin:0;line-height:1.6;font-size:14px}
 #resetChoiceModal .reset-choice-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
 #resetChoiceModal button{min-width:72px;min-height:44px}
+@media(min-width:721px) and (max-width:1100px){
+ main{padding:18px 14px}
+}
 @media(max-width:1000px){
- #prodSettings .production-settings-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 8px}
- #prodSettings .production-settings-head h2{grid-column:1;grid-row:1;justify-self:start;margin:0}
+ #prodSettings .production-settings-head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
+ #prodSettings .production-settings-head h2{grid-area:1 / 1;justify-self:start}
  #prodSettings .production-settings-actions{display:contents}
- #prodSettings #photoImportBtn{grid-column:2;grid-row:1;justify-self:end}
- #prodSettings .production-storage-actions{grid-column:1/-1;grid-row:2;width:100%;margin:0;gap:8px}
- #prodSettings .production-storage-actions>button:not(.info-tip){flex:1;min-width:0;padding:8px;font-size:13px}
- #prodSettings #resetBtn{grid-column:1;grid-row:3;justify-self:start;margin:0;font-size:13px}
- #prodSettings #prodView{grid-column:2;grid-row:3;justify-self:end;width:auto;margin:0;font-size:13px}
+ #prodSettings .production-settings-actions button{min-width:0;font-size:13px}
+ #prodSettings #photoImportBtn{grid-area:1 / 2;font-size:16px}
+ #prodSettings #saveDefaultBtn{grid-area:2 / 1}
+ #prodSettings #loadDefaultBtn{grid-area:2 / 2}
+ #prodSettings #resetBtn{grid-area:3 / 1;justify-self:start}
+ #prodSettings #prodView{grid-area:3 / 2;justify-self:end}
 }
 @media(max-width:720px){
+ main{padding-top:12px}
+ .tabs{padding-top:6px}
  #panel-prod>.card,#productionSections>.card{padding:12px;margin:12px 0}
  #panel-prod .sectionbar{gap:8px;margin-bottom:16px}
  #panel-prod .sectionbar h2{padding:8px 10px;line-height:28px}
  #panel-prod .sectionbar button:not(.info-tip){padding:8px;font-size:13px}
- #prodSettings .production-settings-fields{display:grid;grid-template-columns:1fr;gap:12px}
- #prodSettings .production-settings-fields label{width:100%;flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
- #prodSettings .production-settings-fields .number-step{width:120px;flex:0 0 120px;height:48px;min-height:48px}
- #prodSettings #wonderName{width:58%;flex:0 1 58%;height:48px;min-height:48px;font-size:16px}
+ #prodSettings .production-settings-head{gap:8px;margin-bottom:14px}
+ #prodSettings .production-settings-head h2{grid-column:1/-1;padding:8px;line-height:1.5}
+ #prodSettings #photoImportBtn{grid-area:2 / 1;font-size:13px}
+ #prodSettings #saveDefaultBtn{grid-area:2 / 2}
+ #prodSettings #loadDefaultBtn{grid-area:3 / 1}
+ #prodSettings #resetBtn{grid-area:3 / 2}
+ #prodSettings #prodView{grid-area:4 / 1 / auto / -1}
+ #prodSettings .production-settings-head .production-settings-actions button:not(.info-tip){width:100%;padding:7px}
+ #prodSettings :is(#prodView,#resetBtn){width:100%;justify-self:stretch}
+ #prodSettings :is(h2,.production-field-label) .info-tip{--mobile-tip-size:22px;margin-left:8px}
+ #prodSettings .production-settings-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:12px}
+ #prodSettings .production-settings-fields label{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,42%);font-size:14px;white-space:normal}
+ #prodSettings .production-field-label{word-break:keep-all}
+ #prodSettings .production-settings-fields #wonderName{width:100%;max-width:none;height:48px;min-height:48px}
+ #prodSettings .production-settings-fields .number-step{width:100%;height:50px;font-size:16px}
+ #prodSettings .number-arrows{width:38px;flex-basis:38px}
+ #prodSettings .number-arrows button{min-height:0}
+ #prodSettings #wonderName{font-size:clamp(13px,4.1vw,16px);text-overflow:ellipsis}
  #productionSections .happiness-input,#productionSections .amount-input,#productionSections select{height:48px;min-height:48px}
- #prodSettings .production-settings-head{row-gap:12px}
+}
+@media(max-width:359px){
+ #prodSettings .production-settings-fields label{grid-template-columns:minmax(0,1fr) minmax(92px,40%);font-size:13px}
 }
 #panel-prod #tResource{min-width:0}
 #tResource input[data-k="hourlyRate"]{width:100%;min-width:0;text-align:center;font-size:16px}
@@ -925,7 +968,6 @@ button.detail-badge:hover{background:#eee2b3}
  #photoStatus{flex-basis:100%}
 }
 
-#prodSettings .metric-support{display:block;margin-top:5px;color:var(--muted);font-size:13px;line-height:1.5;font-weight:400}
 #wonderSettings .area-settings{gap:8px 10px}
 #wonderSettings .area-settings>label{font-size:14px;white-space:nowrap}
 #wonderSettings .area-settings>.number-step{width:84px}
@@ -934,16 +976,6 @@ button.detail-badge:hover{background:#eee2b3}
 #productionSections .production-section-title{min-width:0}
 #productionSections .sectionbar>button{flex:none}
 @media(max-width:720px){
- #prodSettings .production-settings-head{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- #prodSettings .production-settings-head h2{grid-column:1/-1;grid-row:1}
- #prodSettings .production-storage-actions{display:contents}
- #prodSettings #photoImportBtn{grid-column:1;grid-row:2}
- #prodSettings #saveDefaultBtn{grid-column:2;grid-row:2}
- #prodSettings #loadDefaultBtn{grid-column:1;grid-row:3}
- #prodSettings #resetBtn{grid-column:2;grid-row:3}
- #prodSettings #prodView{grid-column:1/-1;grid-row:4}
- #prodSettings .production-settings-head :is(#photoImportBtn,#saveDefaultBtn,#loadDefaultBtn,#resetBtn,#prodView){width:100%;min-height:44px;font-size:13px;margin:0}
- #prodSettings .production-settings-fields :is(#wonderName,.number-step){width:42%;flex:0 0 42%}
  #wonderSettings .area-settings{grid-template-columns:max-content minmax(0,1fr) max-content minmax(0,1fr);gap:9px 8px}
  #wonderSettings .area-settings>.number-step{width:min(100%,81px);height:46px;min-height:46px}
  #wonderSettings .area-settings .number-step input{height:100%;min-height:0}
@@ -953,13 +985,12 @@ button.detail-badge:hover{background:#eee2b3}
  #productionSections :is(#resourceDetailOpen,#productDetailOpen){min-width:84px;padding-inline:8px}
  #productionSections .production-section-title{gap:4px}
 }
-</style><link rel="stylesheet" href="mobile-layout.css?v=20261204c"></head><body><main><h1>이집트 문명 시뮬레이터</h1><div class="legend muted"><span class="chip"></span>노란 칸에 입력</div><nav class="tabs" aria-label="계산기 탭"><button class="tab active" data-tab="prod">생산 계산기</button><button class="tab" data-tab="wonder">불가사의 목표</button><button class="tab" data-tab="city">도시 관리</button></nav><section id="panel-prod" class="panel active"><nav class="mobile-section-nav" aria-label="생산 계산기 섹션 바로가기"><a href="#stage0">기초 자원</a><a href="#stage2">상품</a></nav><div class="card" id="prodSettings">
-<div class="sectionbar production-settings-head"><h2>생산 설정 <button type="button" class="info-tip" data-tip="건물 구성과 운영 시간으로 생산량을 계산합니다. 건물 수는 소수점 입력이 가능합니다. 원료·일꾼 부족은 자동 반영되지 않으므로 잔여량과 도시 관리에서 확인하세요." data-help-extra="bonusBox" aria-label="생산 설정 설명">i</button></h2>
+</style><link rel="stylesheet" href="mobile-layout.css?v=20261209a"></head><body><main><h1>이집트 문명 시뮬레이터</h1><div class="legend"><span class="chip"></span>노란 칸에 입력</div><nav class="tabs" aria-label="계산기 탭"><button class="tab active" data-tab="prod">생산 계산기</button><button class="tab" data-tab="wonder">불가사의 목표</button><button class="tab" data-tab="city">도시 관리</button></nav><section id="panel-prod" class="panel active"><nav class="mobile-section-nav" aria-label="생산 계산기 섹션 바로가기"><a href="#stage0">기초 자원</a><a href="#stage2">상품</a></nav><div class="card" id="prodSettings">
+<div class="sectionbar production-settings-head"><h2>생산 설정<button type="button" class="info-tip" data-tip="건물 구성과 운영 시간으로 생산량을 계산합니다. 건물 수는 소수점 입력이 가능합니다. 원료·일꾼 부족은 자동 반영되지 않으므로 잔여량과 도시 관리에서 확인하세요." data-help-extra="bonusBox" aria-label="생산 설정 설명">i</button></h2>
 <div class="production-settings-actions">
 <button id="photoImportBtn" type="button">사진으로 입력</button>
-<div class="production-storage-actions" role="group" aria-label="생산 입력값 저장 및 불러오기">
-<button id="saveDefaultBtn" type="button">생산 입력값 저장</button><button id="loadDefaultBtn" type="button">저장값 불러오기</button>
-</div>
+<button id="saveDefaultBtn" type="button">기준값 저장</button>
+<button id="loadDefaultBtn" type="button" disabled>기준값 불러오기</button>
 <button id="resetBtn" type="button" class="danger">초기화</button>
 <button id="prodView" aria-controls="tResource tProduct" type="button">상세 보기</button>
 </div></div>
@@ -968,8 +999,8 @@ button.detail-badge:hover{background:#eee2b3}
 <label><span class="production-field-label">보너스 적용 레벨</span><input id="bonusLv" type="number" min="0" max="50"></label>
 <label><span class="production-field-label">기본 운영 시간(h)</span><input id="baseH" type="number" min="0" step="any"></label>
 </div>
+<span id="resetStatus" role="status" class="status"></span>
 <div id="bonusSummary" class="summary"></div><div id="bonusBox" class="note" hidden></div>
-<span id="resetStatus" role="status"></span>
 </div><div id="productionSections"><div class="card" id="stage0"><div class="sectionbar"><div class="production-section-title"><h2>기초 자원 <button type="button" class="info-tip" data-tip="게임에 표시된 보너스 포함 시간당 생산량을 입력하세요. 건물별로 계산하려면 상세 설정을 적용하세요." aria-label="기초 자원 설명">i</button></h2><span id="resourceDetailSummary" class="muted"></span></div><button id="resourceDetailOpen" type="button" aria-label="기초 자원 상세 설정"><span class="detail-open-full">기초 자원 </span>상세 설정</button></div><div class="wrap"><table class="prodtable" id="tResource"><thead><tr>
     <th>자원</th><th>시간당 생산량</th><th>운영 시간(h)</th><th>현재 보유량</th><th>잔여/부족</th><th>예상 생산량</th><th>필요량</th><th>소요 시간</th>
   </tr></thead><tbody></tbody></table></div></div><div class="card" id="stage2"><div class="sectionbar"><div class="production-section-title"><h2>상품 <button type="button" class="info-tip" data-tip="완료한 생산 주기를 기준으로 생산량과 데벤·원료 사용량을 계산합니다." aria-label="상품 설명">i</button></h2><span id="productDetailSummary" class="muted"></span></div><button id="productDetailOpen" type="button" aria-label="상품 상세 설정"><span class="detail-open-full">상품 </span>상세 설정</button></div><div id="productQuestRewards" class="quest-rewards" hidden>
@@ -1613,7 +1644,7 @@ function hasSavedDefault(){try{return !!localStorage.getItem(DEFAULT_STORAGE_KEY
 function loadState(){try{const s=localStorage.getItem(STORAGE_KEY);app=s?normalizeLoaded(JSON.parse(s)):normalizeLoaded(app)}catch(e){app=normalizeLoaded(DEFAULTS)}normalizeDetails();normalizeResourceDetails();syncSettingsInputs();saveState()}
 function applySnapshot(snapshot,message){const selectedWonder=app.settings.wonder;app=normalizeLoaded(snapshot);app.settings.wonder=selectedWonder;normalizeDetails();normalizeResourceDetails();syncSettingsInputs();renderAll();saveState();showResetStatus(message)}
 function saveUserDefault(){let overwrite=false;try{overwrite=!!localStorage.getItem(DEFAULT_STORAGE_KEY)}catch(e){}if(overwrite&&!window.confirm('기존 저장값을 현재 입력값으로 덮어쓸까요?'))return;try{localStorage.setItem(DEFAULT_STORAGE_KEY,JSON.stringify(app));showResetStatus('저장 완료')}catch(e){showResetStatus('저장 실패')}}
-function restoreSavedDefault(){try{const s=localStorage.getItem(DEFAULT_STORAGE_KEY);if(!s){showResetStatus('저장값 없음');return false}applySnapshot(JSON.parse(s),'저장값 복원');return true}catch(e){showResetStatus('복원 실패');return false}}
+function restoreSavedDefault(){try{const s=localStorage.getItem(DEFAULT_STORAGE_KEY);if(!s){showResetStatus('저장한 기준값이 없습니다.');return false}applySnapshot(JSON.parse(s),'기준값 불러오기 완료');return true}catch(e){showResetStatus('복원 실패');return false}}
 function restoreFactoryDefault(){applySnapshot(DEFAULTS,'초기화 완료')}
 function openResetChoiceModal(){const modal=document.getElementById('resetChoiceModal');if(!modal.open)modal.showModal();modal.querySelector('[data-reset-close]').focus();}
 function closeResetChoiceModal(){document.getElementById('resetChoiceModal').close();document.getElementById('resetBtn')?.focus();}
@@ -1784,7 +1815,10 @@ wonderTime=function(name){
  return hi;
 };
 function duration(h){if(h===null||!Number.isFinite(h))return '생산 설정 확인';const m=Math.ceil(Math.max(0,h)*60-1e-7);return m>=60?Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':''):m+'분';}
-function metric(k,v,state='',tip=''){return '<div class="metric"><span>'+safeText(k)+(tip?' '+helpButton(k,tip):'')+'</span><strong class="'+safeText(state)+'">'+v+'</strong></div>';}
+function metric(k,v,state='',tip='',support=''){
+ return '<div class="metric"><span>'+safeText(k)+(tip?' '+helpButton(k,tip):'')+'</span><strong class="'+safeText(state)+'">'+v+'</strong>'+
+  (support?'<small class="metric-support">'+safeText(support)+'</small>':'')+'</div>';
+}
 const TOOLTIPS={"행복도(%)": "이집트의 관개 효과를 0~100%로 입력하세요. 원료 사용량에는 영향을 주지 않습니다.", "레벨": "생산 건물의 현재 레벨을 입력합니다.", "생산 방식": "자원은 연속 생산하며, 상품은 완료한 생산 주기만 계산합니다.", "운영 시간(h)": "비워 두면 항목별 시간, 기본 운영 시간 순으로 적용합니다. 0은 생산하지 않습니다.", "현재 보유량": "현재 가진 수량입니다. K, M 단위로 입력할 수 있습니다.", "예상 생산량": "현재 입력한 건물 구성과 운영 시간을 기준으로 예상되는 생산량입니다.", "잔여/부족": "현재 보유량 + 예상 생산량 − 소비량입니다. 양수는 잔여량, 음수는 부족량입니다.", "소요 시간(h)": "현재 건물 구성으로 부족한 원료를 확보하는 시간입니다. 운영 시간을 넘어도 계산하며, 생산 가능한 건물이 없으면 —로 표시합니다.", "생산력 차이": "현재 생산력 − 필요 생산력입니다. 0 이상이면 충분하고, 음수이면 부족합니다.", "현재 생산력": "목표 레벨에서는 가장 긴 건물 운영 시간 동안 각 건물이 실제 생산한 양을 환산합니다. 수면 영역은 취침 전 시간으로 환산합니다.", "필요 생산력": "목표까지 부족한 양을 현재 생산력과 동일한 비교 시간 안에 생산하기 위한 생산력입니다.", "화폐 사용량": "상품 생산에 사용하는 데벤입니다. 도시 관리의 데벤 잔액에서도 차감합니다.", "필요량": "입력한 상품 생산 계획에 필요한 원료량입니다.", "상세 설정": "건물마다 레벨·생산 방식·행복도·운영 시간이 다를 때 각각 나누어 입력합니다.", "목표 완료 시간(h)": "현재 생산 설정으로 목표 상품량을 확보하는 시간입니다. 입력한 운영 시간을 넘어도 계산하며, 운영 시간이 0인 구성도 포함하며, 원료 부족 대기 시간은 제외합니다.", "건물 수": "해당 생산에 사용하는 건물 수입니다. 0.5채는 1채의 생산량·소비량·일꾼·면적을 절반으로 계산합니다.", "구간 필요량": "현재 레벨 다음부터 목표 레벨까지 불가사의가 요구하는 상품량입니다."};
 TOOLTIPS['소요 시간']='현재 건물 구성과 생산 주기로 목표 상품량을 확보하는 시간입니다. 운영 시간을 넘어도 계산하며, 원료 부족 대기 시간은 제외합니다. 생산 가능한 건물이 없으면 —로 표시합니다.';
 TOOLTIPS['예상 보유량']='현재 보유량과 예상 생산량을 합친 수량입니다.';
@@ -1842,7 +1876,7 @@ function labelTables(root=document){
   for(const row of t.querySelectorAll('tbody tr'))[...row.cells].forEach((td,i)=>{td.dataset.label=headers[i]||'';td.querySelector(':scope > .mobilelabel')?.remove();if(i&&t.id!=='tConvert'){const span=document.createElement('span');span.className='mobilelabel';span.textContent=headers[i]||'';td.prepend(span);}td.querySelectorAll('input:not([data-home-mix],[data-con]),select:not([data-con])').forEach(el=>el.setAttribute('aria-label',(row.dataset.name||row.cells[0]?.querySelector('select')?.selectedOptions[0]?.textContent||row.cells[0]?.querySelector('strong')?.textContent||row.cells[0]?.textContent||'항목')+' '+headers[i]));});
  }
  const inputHelp={bonusLv:'현재 적용받는 불가사의 보너스 레벨입니다.',baseH:'항목별 시간을 비워 두면 적용됩니다. 상세 설정 → 항목별 시간 → 기본 운영 시간 순으로 우선하며, 0은 생산하지 않습니다.',sleepPrepH:'취침 전까지 남은 시간입니다. 건물별 운영 시간과 이 시간 중 짧은 시간을 적용하며, 비우면 기본 운영 시간을 사용합니다.',sleepCycle:'취침 전에 예약할 주기입니다. 해당 레벨에 없는 주기는 가장 가까운 주기로 적용합니다.',sleepCount:'건물 1채당 예약할 생산 횟수입니다. 모든 횟수에 필요한 원료를 취침 전까지 확보해야 합니다.',productRawCycle:'목표 상품 부족분을 Lv6·행복도 100% 기준으로 환산합니다. 생산 계산기값은 상품별 설정 주기를 따릅니다. 상세 설정은 건물 수·운영 시간·기준 생산량 비중으로 반영하며, 운영 시간이 모두 0이면 건물 수·기준 생산량 비중을 사용합니다. Lv6에 없는 주기는 가장 가까운 주기를 사용합니다.'};
- for(const [id,tip]of Object.entries(inputHelp)){const input=$(id),label=input?.closest('label');if(label&&!label.querySelector('.info-tip')){const title=label.querySelector('.production-field-label');if(title)title.insertAdjacentHTML('beforeend',' '+helpButton(title.textContent.trim(),tip));else input.insertAdjacentHTML('beforebegin',' '+helpButton(label.firstChild.textContent.trim(),tip)+' ');}}
+ for(const [id,tip]of Object.entries(inputHelp)){const input=$(id),label=input?.closest('label');if(label&&!label.querySelector('.info-tip')){const title=label.querySelector('.production-field-label');if(title)title.insertAdjacentHTML('beforeend',helpButton(title.textContent.trim(),tip));else input.insertAdjacentHTML('beforebegin',' '+helpButton(label.firstChild.textContent.trim(),tip)+' ');}}
 }
 function prepareAmountInputs(root=document){root.querySelectorAll('input[data-k="stock"],#debenStock,#debenRate').forEach(el=>{const exact=el.value;el.type='text';el.classList.add('amount-input');el.dataset.exact=exact;el.dataset.allowEmpty=String(el.id==='debenRate');el.value=exact===''?'':fmtAmount(Number(exact));el.inputMode='text';el.title=exact===''?'비워 두면 자동 계산':'정확한 수량: '+exactAmountText(Number(exact));});}
 const oldRenderTables=renderTables;
@@ -1856,8 +1890,9 @@ function renderProductionSummary(){
  const worker=workerInfo();
  const next=worker.next;
  const extraWorkers=next==null?0:num(WORKERS[app.settings.wonder]?.[String(next)]?.workers)-worker.workers;
- const nextWorker=next==null?'':'<small class="metric-support">다음 일꾼 추가 Lv.'+next+' (+'+fmtQty(extraWorkers)+'명)</small>';
- const bonuses=(values.length?values.join(' · ')+'<br>':'')+'일꾼 +'+fmtQty(worker.workers)+'명'+nextWorker;
+ const nextWorker=next==null?'다음 인력 추가 없음':'다음 일꾼 추가 Lv.'+next+' (+'+fmtQty(extraWorkers)+'명)';
+ const staffing='일꾼 +'+fmtQty(worker.workers)+'명';
+ const bonuses=values.length?values.join(' · ')+'<span class="bonus-staff">'+staffing+'</span>':staffing;
  const short=resourceOrder.filter(n=>resourceQuantityView(n).remain<0);
  const resourceRows=resourceOrder.flatMap(n=>resourceDetailEnabled(n)
    ?configs('resources',n).map(r=>({count:r.count,hours:configHours('resources',n,r)}))
@@ -1865,8 +1900,8 @@ function renderProductionSummary(){
  const rows=[...resourceRows,...productOrder.flatMap(n=>configs('products',n).map(r=>({count:r.count,hours:configHours('products',n,r)})))];
  const configured=rows.some(r=>r.count>0),operating=rows.some(r=>r.count>0&&r.hours>0);
  const status=!configured?metric('생산 설정 확인','시간당 생산량 또는 건물 수를 입력하세요.'):!operating?metric('생산 설정 확인','운영 시간을 입력하세요.') :itemSummary('조정 필요 생산 항목',short,short.length?'bad':'');
- $('bonusSummary').innerHTML=metric('불가사의 보너스',bonuses)+status;
- const load=$('loadDefaultBtn');if(load){load.disabled=!hasSavedDefault();load.title=load.disabled?'저장한 생산 입력값이 없습니다.':'이 기기에 저장한 생산 입력값을 불러옵니다.';}
+ $('bonusSummary').innerHTML=metric('불가사의 보너스',bonuses,'','',nextWorker)+status;
+ const load=$('loadDefaultBtn');if(load){load.disabled=!hasSavedDefault();load.title=load.disabled?'저장한 기준값이 없습니다.':'이 기기에 저장한 기준값을 불러옵니다.';}
 
 }
 renderWonder=function(){
@@ -1901,7 +1936,7 @@ function productionSnapshot(){return {settings:{wonder:app.settings.wonder,wLv:a
 applySnapshot=function(snapshot,message){const d=normalizeLoaded(snapshot);for(const k of ['wonder','wLv','baseH','productQuestRewards'])app.settings[k]=d.settings[k];for(const k of ['resources','products','details','resourceDetails'])app[k]=clone(d[k]);normalizeDetails();normalizeResourceDetails();renderAll();saveState();showResetStatus(message);};
 saveUserDefault=function(){
  const invalid=document.querySelector('#panel-prod [aria-invalid="true"]');if(invalid){invalid.focus();showResetStatus('입력 오류를 수정한 후 저장하세요.');return;}
- try{localStorage.setItem(DEFAULT_STORAGE_KEY,JSON.stringify(productionSnapshot()));$('loadDefaultBtn').disabled=false;$('loadDefaultBtn').title='이 기기에 저장한 생산 입력값을 불러옵니다.';showResetStatus('생산 입력값 저장 완료');}catch(e){showResetStatus('저장 실패');}
+ try{localStorage.setItem(DEFAULT_STORAGE_KEY,JSON.stringify(productionSnapshot()));$('loadDefaultBtn').disabled=false;$('loadDefaultBtn').title='이 기기에 저장한 기준값을 불러옵니다.';showResetStatus('기준값 저장 완료');}catch(e){showResetStatus('저장 실패');}
 };
 // Replace the previously bound handler with the production-only save flow.
 $('saveDefaultBtn').replaceWith($('saveDefaultBtn').cloneNode(true));$('saveDefaultBtn').onclick=saveUserDefault;
