@@ -1817,14 +1817,14 @@ body dialog :is(.term-help-head,.modalhead,.detail-head)+p {font-size:var(--type
 <div id="bonusSummary" class="summary"></div><div id="bonusBox" class="note" hidden></div>
 </div><div id="productionSections"><div class="card" id="stage0" data-prod-card><div class="sectionbar"><div class="production-section-title"><h2>기초 자원 <button type="button" class="info-tip" data-tip="게임에 표시된 보너스 포함 시간당 생산량을 입력하세요. 건물별로 계산하려면 상세 설정을 적용하세요." aria-label="기초 자원 설명">i</button></h2><span id="resourceDetailSummary" class="muted"></span></div><button id="resourceDetailOpen" type="button" aria-label="기초 자원 상세 설정"><span class="detail-open-full">기초 자원 </span>상세 설정</button></div><div class="quest-rewards" data-resource-quest-area="base" hidden>
  <div class="quest-reward-options" role="group" aria-label="기초 자원 퀘스트"></div>
- <button type="button" class="info-tip" data-tip="선택한 보상은 불가사의 목표 계산에 합산. 이미 받은 보상은 현재 보유량에 입력." data-help-label="기초 자원 퀘스트" aria-label="기초 자원 퀘스트 설명">i</button>
+ <button type="button" class="info-tip" data-tip="선택한 보상은 불가사의 목표 계산에 합산." data-help-label="기초 자원 퀘스트" aria-label="기초 자원 퀘스트 설명">i</button>
 </div>
 <div class="wrap"><table class="prodtable" id="tResource" data-prod-grid="standard"><thead><tr>
     <th>자원</th><th>시간당 생산량</th><th>운영 시간(h)</th><th>현재 보유량</th><th>잔여/부족</th><th>예상 생산량</th><th>필요량</th><th>소요 시간</th>
   </tr></thead><tbody></tbody></table></div></div><div class="card" id="stage2" data-prod-card><div class="sectionbar"><div class="production-section-title"><h2>상품 <button type="button" class="info-tip" data-tip="완료한 생산 주기를 기준으로 생산량과 데벤·원료 사용량을 계산합니다." aria-label="상품 설명">i</button></h2><span id="productDetailSummary" class="muted"></span></div><button id="productDetailOpen" type="button" aria-label="상품 상세 설정"><span class="detail-open-full">상품 </span>상세 설정</button></div><div id="productQuestRewards" class="quest-rewards" hidden>
  <div id="productQuestOptions" class="quest-reward-options" role="group" aria-label="상품 퀘스트" aria-describedby="productQuestHelp"></div>
- <button type="button" class="info-tip" data-tip="선택한 보상은 불가사의 목표 계산에 합산. 이미 받은 보상은 현재 보유량에 입력." aria-label="상품 퀘스트 설명">i</button>
- <span class="sr-only" id="productQuestHelp">선택한 보상은 불가사의 목표 계산에 합산. 이미 받은 보상은 현재 보유량에 입력.</span>
+ <button type="button" class="info-tip" data-tip="선택한 보상은 불가사의 목표 계산에 합산." aria-label="상품 퀘스트 설명">i</button>
+ <span class="sr-only" id="productQuestHelp">선택한 보상은 불가사의 목표 계산에 합산.</span>
 </div>
 <p id="questRewardUnavailable" class="quest-reward-unavailable" hidden>이 불가사의의 퀘스트 보상은 위키에서 확인되지 않았습니다.</p>
 <div class="wrap"><table class="prodtable" id="tProduct" data-prod-grid="standard"><thead><tr>
@@ -1843,7 +1843,7 @@ body dialog :is(.term-help-head,.modalhead,.detail-head)+p {font-size:var(--type
     </tr></thead><tbody></tbody></table></div></div></div></section><section id="panel-city" class="panel"><nav class="mobile-section-nav" aria-label="도시 관리 섹션 바로가기"><a href="#cityOverviewCard">도시 현황</a><a href="#cityCompositionCard">주택·건물</a><a href="#debenCard">데벤</a><a href="#constructionCard">건설</a><a href="#cityResearchCard">연구</a><a href="#cityQuestCard">퀘스트</a></nav><div class="card" id="cityOverviewCard"><div class="sectionbar"><h2>도시 현황 <button type="button" class="info-tip" data-tip="입력한 건물 구성의 일꾼과 영토 사용량을 비교합니다. 영토 1칸은 3×3이며, 실제 배치 모양은 고려하지 않습니다." aria-label="도시 현황 설명">i</button></h2><button id="cityReset" class="danger">초기화</button></div><div id="citySummary" class="summary city-summary"></div><details class="calculation-details"><summary>일꾼·관개 계산 내역</summary><div id="workerStatus" class="note"></div></details><div class="territory-section" id="cityTerritory"><h3>영토 현황</h3><div class="bar"><label>보유 영토(칸)<input id="landPlots" type="number" min="0" placeholder="직접 입력"></label></div><div id="territoryUsage"></div><p id="areaStatus" class="note"></p></div></div><div class="card" id="cityCompositionCard"><div class="sectionbar"><h2>주택·건물 구성 <button type="button" class="info-tip" data-tip="생산 건물 수는 생산 계산기와 연동됩니다. 압착소·금세공소는 상품별 배정 수를 합산하며, 직접 입력한 건물 수를 우선 적용합니다." aria-label="건물 구성 설명">i</button></h2><button id="cityView" aria-controls="cityBuildings">상세 보기</button></div><div id="cityCompositionActions" hidden><button type="button" class="danger" id="resetCityBuildings">건물 수 기본값 복원</button><span id="cityBuildingStatus" class="note" role="status"></span></div><div id="cityBuildings" class="wrap"></div></div><div class="card" id="debenCard"><div class="sectionbar"><h2>데벤 현황·사용 계획 <button type="button" class="info-tip" data-tip="현재 보유량에 운영 시간 동안의 생산량을 더하고, 상품 생산·건설·목표 연구 비용을 차감합니다. 시간당 생산량을 비우면 시청·주택과 보너스를 반영해 자동 계산합니다." aria-label="데벤 현황·사용 계획 설명">i</button></h2></div>
 <details id="currencyQuestPanel" class="currency-quests" data-resource-quest-area="currency" hidden>
  <summary>데벤 퀘스트</summary>
- <p class="currency-quest-help">선택한 보상은 도시 관리의 확보 금액에 반영. 이미 받은 보상은 현재 보유량에 입력.</p>
+ <p class="currency-quest-help">선택한 보상은 도시 관리의 확보 금액에 반영.</p>
  <div class="quest-rewards">
   <div class="quest-reward-options" role="group" aria-label="데벤 퀘스트"></div>
  </div>
