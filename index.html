@@ -1578,12 +1578,33 @@ body main .panel :is(.number-step,.step-wrap):has(> :is(#curLv,#tgtLv)) > :is(.n
  #photoImportDialog .photo-readings{grid-template-columns:minmax(0,1fr)}
 }
 </style>
+<style>
+#panel-prod :is(#prodSettings,#productionSettings)[data-prod-settings] button[data-setting-action="save"] {
+  box-sizing:border-box;
+  height:44px;
+  min-height:44px;
+  padding:8px 12px;
+  border-radius:8px;
+  font-size:14px;
+  line-height:1.35;
+}
+@media(max-width:720px) {
+  #panel-prod :is(#prodSettings,#productionSettings)[data-prod-settings] button[data-setting-action="save"] {
+    grid-area:2/1;
+    width:100%;
+    min-width:0;
+    padding:7px;
+    font-size:13px;
+    white-space:normal;
+  }
+}
+</style>
 </head><body><main><h1>이집트 문명 시뮬레이터</h1><div class="legend"><span class="chip"></span>노란 칸에 입력</div><nav class="tabs" aria-label="계산기 탭"><button class="tab active" data-tab="prod">생산 계산기</button><button class="tab" data-tab="wonder">불가사의 목표</button><button class="tab" data-tab="city">도시 관리</button></nav><section id="panel-prod" class="panel active"><nav class="mobile-section-nav" aria-label="생산 계산기 섹션 바로가기"><a href="#stage0">기초 자원</a><a href="#stage2">상품</a></nav><div class="card" id="prodSettings" data-prod-settings>
 <div class="sectionbar production-settings-head"><h2>생산 설정<button type="button" class="info-tip" data-tip="건물 구성과 운영 시간으로 생산량을 계산합니다. 건물 수는 소수점 입력이 가능합니다. 원료·일꾼 부족은 자동 반영되지 않으므로 잔여량과 도시 관리에서 확인하세요." data-help-extra="bonusBox" aria-label="생산 설정 설명">i</button></h2>
 <div class="production-settings-actions">
 <button id="photoImportBtn" data-setting-action="photo" type="button">사진으로 입력</button>
-<button id="saveDefaultBtn" data-setting-action="save" type="button">기준값 저장</button>
-<button id="loadDefaultBtn" data-setting-action="restore" type="button" disabled>기준값 불러오기</button>
+<button id="saveDefaultBtn" data-setting-action="save" type="button">생산 입력값 저장</button>
+<button id="loadDefaultBtn" data-setting-action="restore" type="button" disabled>저장값 불러오기</button>
 <button id="resetBtn" data-setting-action="reset" type="button" class="danger">초기화</button>
 <button id="prodView" data-setting-action="view" aria-controls="tResource tProduct" type="button">상세 보기</button>
 </div></div>
@@ -2257,7 +2278,7 @@ function hasSavedDefault(){try{return !!localStorage.getItem(DEFAULT_STORAGE_KEY
 function loadState(){try{const s=localStorage.getItem(STORAGE_KEY);app=s?normalizeLoaded(JSON.parse(s)):normalizeLoaded(app)}catch(e){app=normalizeLoaded(DEFAULTS)}normalizeDetails();normalizeResourceDetails();syncSettingsInputs();saveState()}
 function applySnapshot(snapshot,message){const selectedWonder=app.settings.wonder;app=normalizeLoaded(snapshot);app.settings.wonder=selectedWonder;normalizeDetails();normalizeResourceDetails();syncSettingsInputs();renderAll();saveState();showResetStatus(message)}
 function saveUserDefault(){let overwrite=false;try{overwrite=!!localStorage.getItem(DEFAULT_STORAGE_KEY)}catch(e){}if(overwrite&&!window.confirm('기존 저장값을 현재 입력값으로 덮어쓸까요?'))return;try{localStorage.setItem(DEFAULT_STORAGE_KEY,JSON.stringify(app));showResetStatus('저장 완료')}catch(e){showResetStatus('저장 실패')}}
-function restoreSavedDefault(){try{const s=localStorage.getItem(DEFAULT_STORAGE_KEY);if(!s){showResetStatus('저장한 기준값이 없습니다.');return false}applySnapshot(JSON.parse(s),'기준값 불러오기 완료');return true}catch(e){showResetStatus('복원 실패');return false}}
+function restoreSavedDefault(){try{const s=localStorage.getItem(DEFAULT_STORAGE_KEY);if(!s){showResetStatus('저장한 생산 입력값이 없습니다.');return false}applySnapshot(JSON.parse(s),'저장값 불러오기 완료');return true}catch(e){showResetStatus('복원 실패');return false}}
 function restoreFactoryDefault(){applySnapshot(DEFAULTS,'초기화 완료')}
 function openResetChoiceModal(){const modal=document.getElementById('resetChoiceModal');if(!modal.open)modal.showModal();modal.querySelector('[data-reset-close]').focus();}
 function closeResetChoiceModal(){document.getElementById('resetChoiceModal').close();document.getElementById('resetBtn')?.focus();}
@@ -2521,7 +2542,7 @@ function renderProductionSummary(){
  const configured=rows.some(r=>r.count>0),operating=rows.some(r=>r.count>0&&r.hours>0);
  const status=!configured?metric('생산 설정 확인','시간당 생산량 또는 건물 수를 입력하세요.'):!operating?metric('생산 설정 확인','운영 시간을 입력하세요.') :itemSummary('조정 필요 생산 항목',short,short.length?'bad':'');
  $('bonusSummary').innerHTML=metric('불가사의 보너스',bonuses,'','',nextWorker)+status;
- const load=$('loadDefaultBtn');if(load){load.disabled=!hasSavedDefault();load.title=load.disabled?'저장한 기준값이 없습니다.':'이 기기에 저장한 기준값을 불러옵니다.';}
+ const load=$('loadDefaultBtn');if(load){load.disabled=!hasSavedDefault();load.title=load.disabled?'저장한 생산 입력값이 없습니다.':'이 기기에 저장한 생산 입력값을 불러옵니다.';}
 
 }
 renderWonder=function(){
@@ -2556,7 +2577,7 @@ function productionSnapshot(){return {settings:{wonder:app.settings.wonder,wLv:a
 applySnapshot=function(snapshot,message){const d=normalizeLoaded(snapshot);for(const k of ['wonder','wLv','baseH','productQuestRewards'])app.settings[k]=d.settings[k];for(const k of ['resources','products','details','resourceDetails'])app[k]=clone(d[k]);normalizeDetails();normalizeResourceDetails();renderAll();saveState();showResetStatus(message);};
 saveUserDefault=function(){
  const invalid=document.querySelector('#panel-prod [aria-invalid="true"]');if(invalid){invalid.focus();showResetStatus('입력 오류를 수정한 후 저장하세요.');return;}
- try{localStorage.setItem(DEFAULT_STORAGE_KEY,JSON.stringify(productionSnapshot()));$('loadDefaultBtn').disabled=false;$('loadDefaultBtn').title='이 기기에 저장한 기준값을 불러옵니다.';showResetStatus('기준값 저장 완료');}catch(e){showResetStatus('저장 실패');}
+ try{localStorage.setItem(DEFAULT_STORAGE_KEY,JSON.stringify(productionSnapshot()));$('loadDefaultBtn').disabled=false;$('loadDefaultBtn').title='이 기기에 저장한 생산 입력값을 불러옵니다.';showResetStatus('생산 입력값 저장 완료');}catch(e){showResetStatus('저장 실패');}
 };
 // Replace the previously bound handler with the production-only save flow.
 $('saveDefaultBtn').replaceWith($('saveDefaultBtn').cloneNode(true));$('saveDefaultBtn').onclick=saveUserDefault;
