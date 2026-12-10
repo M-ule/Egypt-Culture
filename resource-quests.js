@@ -8,11 +8,11 @@ const RESOURCE_QUEST_CURRENCY = "데벤";
 // Completion requirements paraphrased from https://heroesofhistory.wiki/allied-cultures#quests
 const QUEST_CONDITIONS = {
   "raw-8-2": "영토 7칸 확보 및 Lv.4 건물 20개 보유.",
-  "raw-8-3": "이집트 기술 19개 연구 완료 및 Lv.5 관개 시설 5개 보유.",
-  "raw-8-5": "이집트 기술 23개 연구 완료 및 Lv.5 건물 25개 보유.",
+  "raw-8-3": "이집트 기술 19개를 연구하고 Lv.5 관개 시설 5개를 보유하세요.",
+  "raw-8-5": "이집트 기술 23개를 연구하고 Lv.5 건물 25개를 보유하세요.",
   "raw-8-6": "Lv.6 관개 시설 6개 보유.",
-  "nileCrossing": "나일강 다리 공사 3단계 모두 완료.",
-  "finalStretch": "전체 8단계 완료. 마지막 단계는 이집트 기술 27개 연구 완료 및 Lv.6 건물 34개 보유.",
+  "nileCrossing": "나일강 다리의 공사를 3단계까지 완료하세요.",
+  "finalStretch": "전체 8단계를 완료하세요. 마지막 단계에서는 이집트 기술 27개를 연구하고 Lv.6 건물 34개를 보유해야 합니다.",
 };
 
 function questRewardOption(id, title, amounts, checkboxMarkup) {
