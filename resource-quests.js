@@ -5,6 +5,27 @@ const RESOURCE_QUEST_GROUPS = [
 const RESOURCE_QUEST_LABELS = {};
 const RESOURCE_QUEST_CURRENCY = "데벤";
 
+// Completion requirements paraphrased from https://heroesofhistory.wiki/allied-cultures#quests
+const QUEST_CONDITIONS = {
+  "raw-8-2": "영토 7칸 확보 및 Lv.4 건물 20개 보유.",
+  "raw-8-3": "이집트 기술 19개 연구 완료 및 Lv.5 관개 시설 5개 보유.",
+  "raw-8-5": "이집트 기술 23개 연구 완료 및 Lv.5 건물 25개 보유.",
+  "raw-8-6": "Lv.6 관개 시설 6개 보유.",
+  "nileCrossing": "나일강 다리 공사 3단계 모두 완료.",
+  "finalStretch": "전체 8단계 완료. 마지막 단계는 이집트 기술 27개 연구 완료 및 Lv.6 건물 34개 보유.",
+};
+
+function questRewardOption(id, title, amounts, checkboxMarkup) {
+  const condition = QUEST_CONDITIONS[id];
+  const escape = value => value.replace(/[&"<>]/g, char => ({'&':'&amp;', '"':'&quot;', '<':'&lt;', '>':'&gt;'}[char]));
+  const help = condition
+    ? '<button type="button" class="info-tip" aria-label="' + escape(title + ' 완료 조건') +
+      '" data-tip="' + escape(condition) + '">i</button>'
+    : '';
+  return '<div class="quest-reward-option"><label>' + checkboxMarkup + '<span><strong>' +
+    escape(title) + '</strong><small>' + escape(amounts) + '</small></span></label>' + help + '</div>';
+}
+
 const RESOURCE_QUEST_ITEMS = Object.fromEntries(
   RESOURCE_QUEST_GROUPS.flatMap(([, entries]) => entries.map(([id, , items]) => [id, items]))
 );
@@ -44,8 +65,8 @@ function renderResourceQuests(selected, available = true, sharedRewards = []) {
     const options = panel.querySelector('.quest-reward-options');
     if (!options.hasChildNodes()) {
       options.innerHTML = rows.map(([id, title, amounts]) =>
-        '<label><input type="checkbox" data-resource-quest="' + id + '">' +
-        '<span><strong>' + title + '</strong><small>' + formatResourceQuestItems(amounts) + '</small></span></label>'
+        questRewardOption(id, title, formatResourceQuestItems(amounts),
+          '<input type="checkbox" data-resource-quest="' + id + '">')
       ).join('');
     }
     const selections = new Map(rows.map(([id, , , checked]) => [id, checked]));
